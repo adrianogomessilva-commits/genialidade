@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), ids=['A','B','C'];let datasets=[],lastReport='',deferredInstall=null;
-function parseNumbers(text){if(!text.trim())return [];const tokens=text.trim().split(/[\s;]+|,(?=\s*[-+]?\d)|(?<=\d),(?=\d)/).filter(Boolean);return tokens.map(t=>{let s=t.trim();if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');return Number(s)});}
+function parseNumbers(text){if(!text.trim())return [];const raw=text.trim();const hasStrongDelimiter=/[;\n\r\t ]/.test(raw);const tokens=(hasStrongDelimiter?raw.split(/[;\s]+/):raw.split(',')).filter(Boolean);return tokens.map(t=>{let s=t.trim();if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');return Number(s)});}
 function median(a){const n=a.length,m=Math.floor(n/2);return n%2?a[m]:(a[m-1]+a[m])/2}
 function quantile(a,p){if(!a.length)return NaN;const pos=(a.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return a[lo]+(a[hi]-a[lo])*(pos-lo)}
 function stats(values){const a=[...values].sort((x,y)=>x-y),n=a.length,mean=a.reduce((s,x)=>s+x,0)/n,ss=a.reduce((s,x)=>s+(x-mean)**2,0),freq=new Map();a.forEach(x=>freq.set(x,(freq.get(x)||0)+1));const maxf=Math.max(...freq.values()),modes=maxf===1?[]:[...freq].filter(x=>x[1]===maxf).map(x=>x[0]);return {n,mean,median:median(a),modes,min:a[0],max:a[n-1],range:a[n-1]-a[0],sum:a.reduce((s,x)=>s+x,0),q1:quantile(a,.25),q3:quantile(a,.75),varianceSample:n>1?ss/(n-1):null,sdSample:n>1?Math.sqrt(ss/(n-1)):null,variancePop:ss/n,sdPop:Math.sqrt(ss/n),cv:mean!==0?Math.sqrt(ss/(n-1))/Math.abs(mean)*100:null};}
