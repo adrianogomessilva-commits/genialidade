@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102544"><meta name="description" content="Calculadora estatística independente para análise e comparação de até três bases de dados.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>Calculadora Estatística</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">Σ</div><div><strong>CALCULADORA ESTATÍSTICA</strong><small>FERRAMENTA DE ANÁLISE DE DADOS</small></div></div><button id="installBtn" class="install" hidden>Instalar aplicativo</button></header>
+<main class="container">
+<section class="hero"><span class="eyebrow">VERSÃO 1.0 · APLICATIVO WEB</span><h1>Transforme dados<br><em>em conhecimento.</em></h1><p>Insira até três bases, execute cálculos estatísticos e compare resultados. Seus dados são processados localmente neste dispositivo.</p></section>
+<nav class="tabs" aria-label="Módulos"><button class="tab active" data-tab="dados">Dados</button><button class="tab" data-tab="descritiva">Estatística descritiva</button><button class="tab" data-tab="comparacao">Comparação</button><button class="tab" data-tab="associacao">Associação</button></nav>
+<section id="tab-dados" class="view active">
+<div class="section-head"><div><span class="eyebrow">01 / ENTRADA</span><h2>Suas bases de dados</h2><p>Digite ou cole números separados por vírgula, ponto e vírgula, espaço ou quebra de linha.</p></div><div class="actions"><button id="exampleBtn" class="btn light">Carregar exemplo</button><button id="clearBtn" class="btn ghost">Limpar</button></div></div>
+<div class="bases">
+<article class="base-card"><label for="baseA"><span class="dot a"></span> BASE A</label><textarea id="baseA" placeholder="Ex.: 12, 15, 18, 20, 22"></textarea><div class="base-foot"><span id="countA">0 valores</span><label class="file-label" for="fileA">Importar CSV</label><input id="fileA" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div></article>
+<article class="base-card"><label for="baseB"><span class="dot b"></span> BASE B</label><textarea id="baseB" placeholder="Opcional: segunda amostra"></textarea><div class="base-foot"><span id="countB">0 valores</span><label class="file-label" for="fileB">Importar CSV</label><input id="fileB" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div></article>
+<article class="base-card"><label for="baseC"><span class="dot c"></span> BASE C</label><textarea id="baseC" placeholder="Opcional: terceira amostra"></textarea><div class="base-foot"><span id="countC">0 valores</span><label class="file-label" for="fileC">Importar CSV</label><input id="fileC" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div></article>
+</div>
+<div class="notice"><strong>Privacidade:</strong> nesta versão, os cálculos são executados no próprio navegador. Os dados não são enviados a um servidor.</div>
+<div class="actions main-actions"><button id="runBtn" class="btn primary">Calcular minhas bases <span>→</span></button><span id="dataStatus" class="status" aria-live="polite">Aguardando dados.</span></div>
+</section>
+<section id="tab-descritiva" class="view">
+<div class="section-head"><div><span class="eyebrow">02 / RESUMO</span><h2>Estatística descritiva</h2><p>Medidas de tendência central, dispersão e posição para cada base válida.</p></div><button class="btn light" id="exportDesc">Exportar tabela CSV</button></div><div id="descResults" class="empty">Insira os dados e toque em “Calcular minhas bases”.</div>
+</section>
+<section id="tab-comparacao" class="view">
+<div class="section-head"><div><span class="eyebrow">03 / COMPARAÇÃO</span><h2>Comparar amostras</h2><p>Diferenças entre médias, correlação de Pearson e testes de comparação.</p></div></div><div id="compareResults" class="empty">São necessárias pelo menos duas bases válidas.</div>
+</section>
+<section id="tab-associacao" class="view">
+<div class="section-head"><div><span class="eyebrow">04 / RELATÓRIO</span><h2>Resumo da análise</h2><p>Gere um relatório textual com os resultados calculados.</p></div><button id="reportBtn" class="btn primary">Gerar relatório</button></div><pre id="report" class="report empty">O relatório aparecerá aqui após o cálculo.</pre><button id="copyReport" class="btn light" disabled>Copiar relatório</button>
+</section>
+<footer><span>CALCULADORA ESTATÍSTICA · VERSÃO 1.0</span><span>Ferramenta independente · Resultados para conferência técnica</span></footer>
+</main><div id="toast" role="status" class="toast"></div><script src="app.js"></script>
+</body></html>
