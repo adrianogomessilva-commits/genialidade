@@ -18,7 +18,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(6,20,38,.94);backdrop-fi
 <header><div class="wrap nav">
 <a class="brand" href="#inicio">GENIALIDADESYSTEM<small>UMA FRENTE DA GENIALIDADE</small></a>
 <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-<nav id="nav"><a href="../">GENIALIDADE</a><a href="../producoes/">GENIALIDADE PRODUÇÕES</a><a href="#inicio">Início</a><a href="#sobre">Institucional</a><a href="#solucoes">Soluções</a><a href="#principios">Princípios</a><a href="#contato">Contato</a></nav>
+<nav id="nav"><a href="../">GENIALIDADE</a><a href="../producoes/">GENIALIDADE PRODUÇÕES</a><a href="#inicio">Início</a><a href="#sobre">Institucional</a><a href="#solucoes">Soluções</a><a href="#calculadora">Calculadora estatística</a><a href="#principios">Princípios</a><a href="#contato">Contato</a></nav>
 </div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap">
@@ -43,6 +43,19 @@ header{position:sticky;top:0;z-index:10;background:rgba(6,20,38,.94);backdrop-fi
 <article class="card"><div class="icon">↗</div><div class="num">06 / CONSULTORIA DE PROJETO</div><h3>Planejamento tecnológico</h3><p>Organização de requisitos, definição de funcionalidades e planejamento de projetos digitais do conceito à primeira versão.</p></article>
 </div>
 </div></section>
+
+<section class="band" id="calculadora"><div class="wrap">
+<div class="kicker">Ferramenta em desenvolvimento</div><h2 class="title">Calculadora estatística</h2>
+<p class="intro">Ferramenta independente para inserir conjuntos de números e obter medidas estatísticas descritivas. Digite os valores separados por espaço, vírgula ou ponto e vírgula. Os cálculos são realizados neste navegador.</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+  <article class="card"><div class="num">BASE A</div><h3>Conjunto A</h3><textarea id="dataA" rows="4" placeholder="Ex.: 10, 12, 15, 18, 20" style="width:100%;padding:12px;background:#061426;color:#f5f3ed;border:1px solid var(--line);border-radius:4px;font:inherit"></textarea></article>
+  <article class="card"><div class="num">BASE B</div><h3>Conjunto B</h3><textarea id="dataB" rows="4" placeholder="Ex.: 8, 11, 13, 17, 19" style="width:100%;padding:12px;background:#061426;color:#f5f3ed;border:1px solid var(--line);border-radius:4px;font:inherit"></textarea></article>
+  <article class="card"><div class="num">BASE C</div><h3>Conjunto C</h3><textarea id="dataC" rows="4" placeholder="Ex.: 5, 9, 14, 16, 21" style="width:100%;padding:12px;background:#061426;color:#f5f3ed;border:1px solid var(--line);border-radius:4px;font:inherit"></textarea></article>
+</div>
+<div class="actions"><button class="btn primary" id="calcBtn" type="button">Calcular estatísticas</button><button class="btn secondary" id="clearBtn" type="button">Limpar dados</button></div>
+<div id="calcOutput" aria-live="polite" style="margin-top:26px"></div>
+<p class="note">Versão inicial: soma, média, mediana, moda, mínimo, máximo, amplitude, quartis, variância e desvio-padrão populacionais e amostrais. Resultados dependem dos dados inseridos; confira a consistência da entrada.</p>
+</div></section>
 <section id="principios"><div class="wrap cols">
 <div><div class="kicker">03 / Princípios</div><h2 class="title">Inovação responsável.</h2><p class="intro">A tecnologia precisa ser útil, compreensível e desenvolvida com responsabilidade. Valorizamos a transparência sobre capacidades, limites e estágio de cada projeto.</p></div>
 <ul class="list"><li>Ética e integridade no desenvolvimento.</li><li>Privacidade e cuidado com informações.</li><li>Clareza sobre o que cada solução realiza.</li><li>Aprendizado contínuo e rigor técnico.</li><li>Tecnologia orientada a necessidades reais.</li></ul>
@@ -58,5 +71,16 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const calcButton=document.getElementById('calcBtn');
+const output=document.getElementById('calcOutput');
+const parseValues=(id)=>{const raw=document.getElementById(id).value.trim();if(!raw)return [];return raw.split(/[\\s,;]+/).filter(Boolean).map(Number)};
+const median=(arr)=>{const n=arr.length,m=Math.floor(n/2);return n%2?arr[m]:(arr[m-1]+arr[m])/2};
+const fmt=(n)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:4}):'—';
+const stats=(values)=>{const x=[...values].sort((a,b)=>a-b),n=x.length,sum=x.reduce((s,v)=>s+v,0),mean=sum/n,med=median(x),freq=new Map();x.forEach(v=>freq.set(v,(freq.get(v)||0)+1));const maxFreq=Math.max(...freq.values()),modes=maxFreq===1?[]:[...freq].filter(([,f])=>f===maxFreq).map(([v])=>v);const lower=x.slice(0,Math.floor(n/2)),upper=x.slice(Math.ceil(n/2)),q1=lower.length?median(lower):x[0],q3=upper.length?median(upper):x[n-1],ss=x.reduce((s,v)=>s+(v-mean)**2,0);return {n,sum,mean,median:med,mode:modes,min:x[0],max:x[n-1],range:x[n-1]-x[0],q1,q3,varPop:ss/n,sdPop:Math.sqrt(ss/n),varSample:n>1?ss/(n-1):NaN,sdSample:n>1?Math.sqrt(ss/(n-1)):NaN};};
+const renderStats=(label,s)=>'<article class="card" style="min-height:auto;margin-top:16px"><div class="num">'+label+' · '+s.n+' valores</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px">'+[['Soma',s.sum],['Média',s.mean],['Mediana',s.median],['Moda',s.mode.length?s.mode.join(', '):'Sem moda única'],['Mínimo',s.min],['Máximo',s.max],['Amplitude',s.range],['Q1',s.q1],['Q2',s.median],['Q3',s.q3],['Variância populacional',s.varPop],['Desvio populacional',s.sdPop],['Variância amostral',s.varSample],['Desvio amostral',s.sdSample]].map(([k,v])=>'<div><small style="color:var(--muted)">'+k+'</small><br><strong>'+ (typeof v==='number'?fmt(v):v) +'</strong></div>').join('')+'</div></article>';
+calcButton.addEventListener('click',()=>{const sets=[['BASE A',parseValues('dataA')],['BASE B',parseValues('dataB')],['BASE C',parseValues('dataC')]];let html='';const means=[];for(const [name,values] of sets){if(!values.length)continue;if(values.some(v=>!Number.isFinite(v))){output.innerHTML='<p role="alert">Há um valor inválido. Use apenas números separados por espaço, vírgula ou ponto e vírgula.</p>';return;}const s=stats(values);means.push(name+': '+fmt(s.mean));html+=renderStats(name,s);}if(!html){output.innerHTML='<p>Insira números em pelo menos uma das bases para calcular.</p>';return;}html+='<article class="card" style="min-height:auto;margin-top:16px"><h3>Comparação das médias</h3><p>'+means.join(' · ')+'</p></article>';output.innerHTML=html;});
+document.getElementById('clearBtn').addEventListener('click',()=>{['dataA','dataB','dataC'].forEach(id=>document.getElementById(id).value='');output.innerHTML='';});
+
 </script>
 </body></html>
