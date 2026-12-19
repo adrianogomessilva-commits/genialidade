@@ -1,34 +1,31 @@
-name: Publicar site GENIALIDADE no GitHub Pages
+name: Verificar qualidade e segurança do GENIALIDADE
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: verificar-site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
+    name: Validar páginas, segurança e JavaScript
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar arquivos do repositório
+      - name: Baixar código do repositório
         uses: actions/checkout@v4
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Preparar arquivos do site
-        uses: actions/upload-pages-artifact@v3
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
         with:
-          path: .
-      - name: Publicar site
-        id: deployment
-        uses: actions/deploy-pages@v4
+          node-version: "22"
+
+      - name: Validar links, acessibilidade e cabeçalhos
+        run: python3 .github/scripts/validate_site.py
