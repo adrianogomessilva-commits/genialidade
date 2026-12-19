@@ -29,8 +29,13 @@
 :where(a, button, summary) {
   -webkit-tap-highlight-color: rgba(231, 196, 119, .22);
 }
-@media (max-width: 640px) {
-  :where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], summary) {
+@media (max-width: 760px) {
+  :where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], summary, .btn) {
+    min-height: 44px;
+  }
+  :where(nav a, .navlinks a) {
+    display: flex;
+    align-items: center;
     min-height: 44px;
   }
 }
