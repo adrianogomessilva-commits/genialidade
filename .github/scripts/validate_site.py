@@ -25,6 +25,8 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if any(re.fullmatch(r"on[a-z]+", name.lower()) for name in values):
+            ERRORS.append("Atributo JavaScript inline detectado; use listeners em arquivo .js.")
         element_id = values.get("id")
         if element_id:
             self.ids.add(element_id)
@@ -85,6 +87,9 @@ for page in pages:
     parser = parsed_pages[page.resolve()]
     for tag, raw_url in parser.references:
         parts = urlsplit(raw_url.strip())
+        if parts.scheme.lower() == "javascript":
+            ERRORS.append(f"{page.relative_to(ROOT)}: URL javascript: não permitida: {raw_url}")
+            continue
         if parts.scheme or parts.netloc or raw_url.startswith("//"):
             continue
         local_path = unquote(parts.path)
@@ -141,6 +146,8 @@ else:
             ERRORS.append("_headers: script-src deve permitir apenas scripts da própria origem.")
         if "unsafe-eval" in csp.group(1):
             ERRORS.append("_headers: unsafe-eval não deve ser permitido.")
+        if "script-src-attr 'none'" not in csp.group(1):
+            ERRORS.append("_headers: script-src-attr deve bloquear manipuladores inline.")
 
 js_files = sorted(p for p in ROOT.rglob("*.js") if ".git" not in p.parts)
 for js_file in js_files:
