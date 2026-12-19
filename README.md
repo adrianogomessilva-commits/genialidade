@@ -1,6 +1,6 @@
 # GENIALIDADE — GLOBAL TECHNOLOGY & SECURITY SYSTEM
 
-Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM** e **GENIALIDADE PRODUÇÕES**.
+Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADE SISTEMA** e **GENIALIDADE PRODUÇÕES**.\n\n## Identidade institucional oficial\n\n- **Nome institucional:** GENIALIDADE GLOBAL TECHNOLOGY & SECURITY SYSTEM\n- **Identificação:** SYSTEM OF INTELLIGENCE, SECURITY & TECHNOLOGY\n- **Descritor arquitetônico:** Advanced Intelligent Security Architecture\n- **Lema:** One Intelligence. Multiple Dimensions. A Unified Global Security Architecture.\n- **Criador e idealizador:** Adriano Gomes da Silva.
 
 ## 🌐 Site oficial
 
@@ -11,7 +11,7 @@ Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM*
 | Área | Endereço | Conteúdo |
 |---|---|---|
 | GENIALIDADE | [Abrir site](https://genialidade-system.pages.dev/) | Página institucional e apresentação geral |
-| GENIALIDADESYSTEM | [Abrir área System](https://genialidade-system.pages.dev/system/) | Inteligência, tecnologia, segurança e projetos digitais |
+| GENIALIDADE SISTEMA | [Abrir área System](https://genialidade-system.pages.dev/system/) | Inteligência, tecnologia, segurança e projetos digitais |
 | Calculadora Estatística | [Abrir calculadora](https://genialidade-system.pages.dev/calculadora/) | Análise descritiva e comparação de conjuntos de dados |
 | GENIALIDADE PRODUÇÕES | [Abrir Produções](https://genialidade-system.pages.dev/producoes/) | Espaço de criação, arte e cultura |
 
