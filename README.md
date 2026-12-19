@@ -92,3 +92,15 @@ Contato institucional: [WhatsApp](https://wa.me/5511988446539)
 ---
 
 © GENIALIDADE. Conteúdo e projetos apresentados conforme seu estágio efetivo de desenvolvimento.
+
+
+## Aplicativo Android
+
+O projeto inclui uma configuração de empacotamento Android baseada em Capacitor 8. O fluxo de CI prepara os arquivos web locais e gera um APK de depuração como artefato do GitHub Actions. Essa entrega é um contêiner Android híbrido para o site e suas frentes; não é uma publicação assinada na Google Play.
+
+- Configuração: `capacitor.config.json`
+- Preparação dos arquivos locais: `scripts/prepare-android-web.sh`
+- Compilação: `.github/workflows/android.yml`
+- Artefato esperado: `GENIALIDADE-Android-debug`
+
+O APK de depuração só será considerado disponível depois que o workflow terminar com sucesso. A versão de distribuição exigirá assinatura de release e testes em dispositivos físicos.
