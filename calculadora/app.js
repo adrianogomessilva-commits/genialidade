@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id), ids=['A','B','C'];let datasets=[],lastR
 function parseNumbers(text){const raw=String(text||'').replace(/^\uFEFF/,'').trim();if(!raw)return [];const tokens=[];raw.split(/\r?\n/).forEach(line=>{const row=line.trim();if(!row)return;if(row.includes(';'))tokens.push(...row.split(';'));else if(row.includes('\t'))tokens.push(...row.split('\t'));else if(/\s/.test(row))tokens.push(...row.split(/\s+/));else if((row.match(/,/g)||[]).length>1)tokens.push(...row.split(','));else tokens.push(row)});return tokens.filter(v=>v.trim()!=='').map(token=>{let value=token.trim().replace(/^['"]|['"]$/g,'').trim();if(/^[+-]?\d+,$/.test(value))value=value.slice(0,-1);if(/^[+-]?\d+,\d+$/.test(value))value=value.replace(',','.');return Number(value)});}
 function median(a){const n=a.length,m=Math.floor(n/2);return n%2?a[m]:(a[m-1]+a[m])/2}
 function quantile(a,p){if(!a.length)return NaN;const pos=(a.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return a[lo]+(a[hi]-a[lo])*(pos-lo)}
-function stats(values){const a=[...values].sort((x,y)=>x-y),n=a.length,mean=a.reduce((s,x)=>s+x,0)/n,ss=a.reduce((s,x)=>s+(x-mean)**2,0),freq=new Map();a.forEach(x=>freq.set(x,(freq.get(x)||0)+1));const maxf=Math.max(...freq.values()),modes=maxf===1?[]:[...freq].filter(x=>x[1]===maxf).map(x=>x[0]),q1=quantile(a,.25),q3=quantile(a,.75),iqr=q3-q1,lowerFence=q1-1.5*iqr,upperFence=q3+1.5*iqr,outliers=a.filter(x=>x<lowerFence||x>upperFence),tcrit=n>1?tCritical95(n-1):null,ci95=tcrit===null||ss===0?null:{lower:mean-tcrit*Math.sqrt(ss/(n-1))/Math.sqrt(n),upper:mean+tcrit*Math.sqrt(ss/(n-1))/Math.sqrt(n),confidence:0.95};return {n,mean,median:median(a),modes,min:a[0],max:a[n-1],range:a[n-1]-a[0],sum:a.reduce((s,x)=>s+x,0),uniqueCount:freq.size,q1,q3,iqr,lowerFence,upperFence,outliers,ci95,varianceSample:n>1?ss/(n-1):null,sdSample:n>1?Math.sqrt(ss/(n-1)):null,variancePop:ss/n,sdPop:Math.sqrt(ss/n),cv:n>1&&mean!==0?Math.sqrt(ss/(n-1))/Math.abs(mean)*100:null};}
+function stats(values){const a=[...values].sort((x,y)=>x-y),n=a.length,mean=a.reduce((s,x)=>s+x,0)/n,ss=a.reduce((s,x)=>s+(x-mean)**2,0),freq=new Map();a.forEach(x=>freq.set(x,(freq.get(x)||0)+1));const maxf=Math.max(...freq.values()),modes=maxf===1?[]:[...freq].filter(x=>x[1]===maxf).map(x=>x[0]),q1=quantile(a,.25),q3=quantile(a,.75),iqr=q3-q1,lowerFence=q1-1.5*iqr,upperFence=q3+1.5*iqr,outliers=a.filter(x=>x<lowerFence||x>upperFence),tcrit=n>1?tCritical95(n-1):null,ci95=tcrit===null||ss===0?null:{lower:mean-tcrit*Math.sqrt(ss/(n-1))/Math.sqrt(n),upper:mean+tcrit*Math.sqrt(ss/(n-1))/Math.sqrt(n),confidence:0.95};return {n,mean,median:median(a),modes,modeFrequency:modes.length?maxf:0,min:a[0],max:a[n-1],range:a[n-1]-a[0],sum:a.reduce((s,x)=>s+x,0),uniqueCount:freq.size,q1,q3,iqr,lowerFence,upperFence,outliers,ci95,varianceSample:n>1?ss/(n-1):null,sdSample:n>1?Math.sqrt(ss/(n-1)):null,variancePop:ss/n,sdPop:Math.sqrt(ss/n),cv:n>1&&mean!==0?Math.sqrt(ss/(n-1))/Math.abs(mean)*100:null};}
 const fmt=x=>x===null||!Number.isFinite(x)?'—':Number(x).toLocaleString('pt-BR',{maximumFractionDigits:5});
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function updateCounts(){ids.forEach(id=>{const n=parseNumbers($('base'+id).value).length;$('count'+id).textContent=n+' '+(n===1?'valor':'valores')});}
@@ -19,6 +19,7 @@ function renderDescriptive(data){
    metric('Média',fmt(s.mean))+
    metric('Mediana',fmt(s.median))+
    metric('Moda(s)',modes)+
+   metric('Frequência da moda',s.modes.length?String(s.modeFrequency)+' ocorrência(s)':'Sem repetição')+
    metric('Desvio-padrão amostral',fmt(s.sdSample))+
    metric('Desvio-padrão populacional',fmt(s.sdPop))+
    metric('IC 95% da média',s.ci95?fmt(s.ci95.lower)+' a '+fmt(s.ci95.upper):'Não disponível (n<2)')+
@@ -35,7 +36,7 @@ function renderDescriptive(data){
  const rows=[
   ['n',d=>d.s.n],['Valores únicos',d=>d.s.uniqueCount],['Soma',d=>fmt(d.s.sum)],
   ['Média',d=>fmt(d.s.mean)],['IC 95% da média',d=>d.s.ci95?fmt(d.s.ci95.lower)+' a '+fmt(d.s.ci95.upper):'Não disponível'],
-  ['Mediana',d=>fmt(d.s.median)],['Moda(s)',d=>d.s.modes.length?d.s.modes.map(fmt).join(', '):'Sem moda'],
+  ['Mediana',d=>fmt(d.s.median)],['Moda(s)',d=>d.s.modes.length?d.s.modes.map(fmt).join(', '):'Sem moda'],['Frequência da moda',d=>d.s.modes.length?d.s.modeFrequency+' ocorrência(s)':'Sem repetição'],
   ['Mínimo',d=>fmt(d.s.min)],['Máximo',d=>fmt(d.s.max)],['Amplitude',d=>fmt(d.s.range)],
   ['Q1',d=>fmt(d.s.q1)],['Q3',d=>fmt(d.s.q3)],['Intervalo interquartil',d=>fmt(d.s.iqr)],
   ['Possíveis valores atípicos (IQR)',d=>d.s.outliers.length?d.s.outliers.map(fmt).join(', '):'Nenhum identificado'],
