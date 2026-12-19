@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://genialidade-system.pages.dev/sitemap.xml
