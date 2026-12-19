@@ -1,6 +1,6 @@
 # GENIALIDADE — GLOBAL TECHNOLOGY & SECURITY SYSTEM
 
-Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM** e **GENIALIDADE PRODUÇÕES**.
+Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADE SISTEMA** e **GENIALIDADE PRODUÇÕES**.\n\n## Identidade institucional oficial\n\n- **Nome institucional:** GENIALIDADE GLOBAL TECHNOLOGY & SECURITY SYSTEM\n- **Identificação:** SYSTEM OF INTELLIGENCE, SECURITY & TECHNOLOGY\n- **Descritor arquitetônico:** Advanced Intelligent Security Architecture\n- **Lema:** One Intelligence. Multiple Dimensions. A Unified Global Security Architecture.\n- **Criador e idealizador:** Adriano Gomes da Silva.
 
 ## 🌐 Site oficial
 
@@ -11,7 +11,7 @@ Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM*
 | Área | Endereço | Conteúdo |
 |---|---|---|
 | GENIALIDADE | [Abrir site](https://genialidade-system.pages.dev/) | Página institucional e apresentação geral |
-| GENIALIDADESYSTEM | [Abrir área System](https://genialidade-system.pages.dev/system/) | Inteligência, tecnologia, segurança e projetos digitais |
+| GENIALIDADE SISTEMA | [Abrir área System](https://genialidade-system.pages.dev/system/) | Inteligência, tecnologia, segurança e projetos digitais |
 | Calculadora Estatística | [Abrir calculadora](https://genialidade-system.pages.dev/calculadora/) | Análise descritiva e comparação de conjuntos de dados |
 | GENIALIDADE PRODUÇÕES | [Abrir Produções](https://genialidade-system.pages.dev/producoes/) | Espaço de criação, arte e cultura |
 
@@ -92,15 +92,3 @@ Contato institucional: [WhatsApp](https://wa.me/5511988446539)
 ---
 
 © GENIALIDADE. Conteúdo e projetos apresentados conforme seu estágio efetivo de desenvolvimento.
-
-
-## Aplicativo Android
-
-O projeto inclui uma configuração de empacotamento Android baseada em Capacitor 8. O fluxo de CI prepara os arquivos web locais e gera um APK de depuração como artefato do GitHub Actions. Essa entrega é um contêiner Android híbrido para o site e suas frentes; não é uma publicação assinada na Google Play.
-
-- Configuração: `capacitor.config.json`
-- Preparação dos arquivos locais: `scripts/prepare-android-web.sh`
-- Compilação: `.github/workflows/android.yml`
-- Artefato esperado: `GENIALIDADE-Android-debug`
-
-O APK de depuração só será considerado disponível depois que o workflow terminar com sucesso. A versão de distribuição exigirá assinatura de release e testes em dispositivos físicos.
