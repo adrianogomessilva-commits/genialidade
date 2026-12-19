@@ -54,6 +54,7 @@
 <article class="base-card"><label for="baseB"><span class="dot b"></span> BASE B</label><textarea id="baseB" placeholder="Opcional: segunda amostra"></textarea><div class="base-foot"><span id="countB">0 valores</span><label class="file-label" for="fileB">Importar CSV</label><input id="fileB" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div></article>
 <article class="base-card"><label for="baseC"><span class="dot c"></span> BASE C</label><textarea id="baseC" placeholder="Opcional: terceira amostra"></textarea><div class="base-foot"><span id="countC">0 valores</span><label class="file-label" for="fileC">Importar CSV</label><input id="fileC" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></div></article>
 </div>
+<div class="confidence-control"><label for="confidenceLevel"><strong>Nível de confiança do intervalo da média</strong><select id="confidenceLevel"><option value="90">90%</option><option value="95" selected>95% (padrão)</option><option value="99">99%</option></select></label><p>Escolha 90%, 95% ou 99%. Quanto maior o nível de confiança, mais amplo tende a ser o intervalo.</p></div>
 <div class="notice"><strong>Privacidade:</strong> nesta versão, os cálculos são executados no próprio navegador. Os dados não são enviados a um servidor.</div>
 <div class="actions main-actions"><button id="runBtn" class="btn primary">Calcular minhas bases <span>→</span></button><span id="dataStatus" class="status" aria-live="polite">Aguardando dados.</span></div>
 </section>
