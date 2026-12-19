@@ -13,37 +13,113 @@
 <meta property="og:description" content="Um espaço independente para música, livros, arte, fotografia, audiovisual e projetos autorais.">
 <meta property="og:url" content="https://genialidade-system.pages.dev/producoes/">
 <link rel="canonical" href="https://genialidade-system.pages.dev/producoes/">
+<link rel="stylesheet" href="/acessibilidade.css">
 <style>
-:root{--bg:#071426;--panel:#10233b;--gold:#d8b568;--text:#f4f0e7;--muted:#b9c3d0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit}.wrap{width:min(1100px,92%);margin:auto}header{border-bottom:1px solid #ffffff20;background:#071426ee;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:2px;color:var(--gold);text-decoration:none}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:.92rem}.hero{padding:100px 0 86px;background:radial-gradient(ellipse at 80% 20%,#203b5a 0,transparent 48%),linear-gradient(135deg,#071426,#0b1c31)}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.78rem;font-weight:bold}.hero h1{font-size:clamp(2.5rem,7vw,5.3rem);line-height:1.02;max-width:850px;margin:18px 0}.hero p{font-size:1.15rem;color:var(--muted);max-width:680px}.btn{display:inline-block;margin-top:18px;padding:13px 22px;border:1px solid var(--gold);border-radius:5px;text-decoration:none;color:var(--gold);font-weight:bold}.btn:hover{background:var(--gold);color:var(--bg)}section{padding:72px 0}.section-title{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 12px}.lead{color:var(--muted);max-width:720px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}.card{background:var(--panel);border:1px solid #ffffff18;border-radius:10px;padding:24px;min-height:190px}.card .symbol{font-size:1.5rem;color:var(--gold)}.card h3{margin:10px 0 8px;color:var(--gold)}.card p{margin:0;color:var(--muted)}.feature{background:#0b1c31;border-block:1px solid #ffffff15}.portfolio{border:1px dashed #8d9bad;border-radius:10px;padding:30px;color:var(--muted);margin-top:24px}.contact{background:linear-gradient(135deg,#10233b,#071426)}footer{padding:26px 0;border-top:1px solid #ffffff20;color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:650px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column}.navlinks{gap:12px}.hero{padding:72px 0 62px}section{padding:55px 0}}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
-.btn:focus-visible,.navlinks a:focus-visible{background:var(--gold);color:var(--bg)}
+:root{color-scheme:dark;--bg:#050e1c;--bg2:#091a2e;--panel:#0d223a;--panel2:#102a46;--gold:#dfbd75;--gold2:#f3d99c;--white:#f7f4ed;--muted:#b7c4d3;--line:rgba(223,189,117,.22);--max:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,rgba(31,75,116,.24),transparent 35%),radial-gradient(ellipse at 92% 48%,rgba(174,132,61,.09),transparent 32%)}
+a{color:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,14,28,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-family:Georgia,serif;font-size:25px;box-shadow:inset 0 0 18px rgba(223,189,117,.12)}
+.brand-name{display:block;font-weight:800;letter-spacing:2.1px;font-size:13px;color:var(--gold2)}
+.brand-sub{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.navlinks{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.navlinks a{text-decoration:none;color:#d3dce6;font-size:12px;font-weight:650;transition:color .2s}
+.navlinks a:hover{color:var(--gold2)}
+.navlinks .nav-cta{border:1px solid var(--line);padding:10px 15px;border-radius:999px;color:var(--gold2)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(82px,11vw,145px) 0 100px;border-bottom:1px solid var(--line);background:linear-gradient(112deg,rgba(5,14,28,.98) 5%,rgba(8,28,49,.93) 58%,rgba(11,36,59,.8)),radial-gradient(ellipse at 82% 36%,#1d4565,transparent 52%)}
+.hero:after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-160px;top:-185px;border:1px solid rgba(223,189,117,.15);border-radius:50%;box-shadow:0 0 0 48px rgba(223,189,117,.025),0 0 0 96px rgba(223,189,117,.02)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:55px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,7.1vw,88px);font-weight:500;line-height:.99;letter-spacing:-2.8px;margin:24px 0}
+h1 span{color:var(--gold2);font-style:italic}
+.hero-copy{max-width:620px;color:#c3cfdb;font-size:clamp(15px,1.6vw,18px);line-height:1.85}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 21px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#f0d79b,#cba45a);color:#111b28;box-shadow:0 10px 30px rgba(203,164,90,.18)}
+.btn-outline{border:1px solid rgba(223,189,117,.48);color:var(--gold2);background:rgba(7,20,36,.35)}
+.hero-panel{position:relative;min-height:350px;border:1px solid rgba(223,189,117,.34);border-radius:28px;background:linear-gradient(145deg,rgba(20,51,78,.9),rgba(5,14,28,.9));padding:34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.28)}
+.hero-panel:before{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(223,189,117,.2);border-radius:50%;right:-80px;top:-80px;box-shadow:0 0 0 28px rgba(223,189,117,.035),0 0 0 56px rgba(223,189,117,.025)}
+.panel-symbol{font-family:Georgia,serif;font-size:100px;line-height:1;color:var(--gold2);text-shadow:0 0 45px rgba(223,189,117,.2)}
+.panel-label{position:relative;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.panel-title{position:relative;font-family:Georgia,serif;font-size:32px;line-height:1.12;margin:10px 0 12px}
+.panel-note{position:relative;color:var(--muted);font-size:13px;max-width:270px;margin:0}
+.panel-line{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:25px 0 18px}
+section{padding:clamp(72px,9vw,112px) 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.section-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,55px);font-weight:500;line-height:1.08;letter-spacing:-1px;margin:14px 0 18px}
+.lead{color:var(--muted);font-size:16px;line-height:1.85;max-width:760px;margin:0}
+.intro-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.intro-quote{border-left:2px solid var(--gold);padding:8px 0 8px 24px;color:var(--gold2);font-family:Georgia,serif;font-size:25px;line-height:1.35}
+.intro-copy p{color:var(--muted);margin:0 0 16px}
+.intro-copy strong{color:var(--white)}
+.feature{background:linear-gradient(180deg,rgba(10,29,49,.72),rgba(5,14,28,.45));border-block:1px solid rgba(223,189,117,.12)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;min-height:235px;padding:27px;border:1px solid rgba(223,189,117,.17);border-radius:16px;background:linear-gradient(145deg,rgba(16,42,70,.88),rgba(8,24,42,.92));overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(223,189,117,.55);background:linear-gradient(145deg,#153858,#0a1b30)}
+.card-number{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
+.card-icon{display:grid;place-items:center;width:46px;height:46px;margin:23px 0 18px;border:1px solid rgba(223,189,117,.35);border-radius:13px;color:var(--gold2);font-size:22px}
+.card h3{font-family:Georgia,serif;font-size:23px;font-weight:500;margin:0 0 9px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.portfolio-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding:clamp(28px,5vw,48px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(16,42,70,.9),rgba(7,20,36,.96));box-shadow:0 22px 60px rgba(0,0,0,.18)}
+.portfolio-panel p{color:var(--muted);max-width:650px;margin:0}
+.contact{position:relative;overflow:hidden;background:linear-gradient(120deg,#102b46,#071426 72%);border-top:1px solid var(--line)}
+.contact-box{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:clamp(30px,5vw,54px);border:1px solid rgba(223,189,117,.3);border-radius:22px;background:rgba(4,13,25,.42)}
+.contact-box .section-title{max-width:600px;margin-bottom:12px}
+.contact-box .lead{font-size:14px}
+.contact-actions{display:flex;flex-direction:column;gap:12px;min-width:205px}
+.contact-actions a{text-align:center}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#9eacbb;font-size:11px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-brand{color:var(--gold);font-weight:800;letter-spacing:1.5px}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-panel{min-height:290px;max-width:540px}.intro-layout{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-box{align-items:flex-start;flex-direction:column}.contact-actions{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav{min-height:72px;align-items:flex-start;flex-direction:column;justify-content:center;gap:10px;padding:13px 0}.navlinks{width:100%;overflow-x:auto;gap:18px;padding:2px 0 5px;white-space:nowrap}.navlinks a{font-size:11px}.navlinks .nav-cta{padding:7px 12px}.hero{padding:68px 0 72px}.hero-grid{gap:32px}h1{font-size:clamp(45px,13vw,66px);letter-spacing:-1.8px}.hero-panel{min-height:260px;padding:25px;border-radius:20px}.panel-symbol{font-size:78px}.panel-title{font-size:27px}.cards{grid-template-columns:1fr}.card{min-height:0}.portfolio-panel{grid-template-columns:1fr}.portfolio-panel .btn{width:100%}.contact-actions{width:100%;flex-direction:column}.contact-actions .btn{width:100%}section{padding:66px 0}.foot{align-items:flex-start;flex-direction:column}}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-.producoes-artwork{max-width:760px;margin:34px 0 0;border:1px solid rgba(216,181,104,.5);border-radius:14px;overflow:hidden;background:#040c18;box-shadow:0 20px 55px rgba(0,0,0,.32)}
-.producoes-artwork img{display:block;width:100%;height:auto}
-
 </style>
-  <link rel="stylesheet" href="/acessibilidade.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
-<header><div class="wrap nav"><a class="brand" href="#inicio">GENIALIDADE PRODUÇÕES <small style="display:block;font-size:9px;letter-spacing:2px;color:#b9c3d0;font-weight:500">UMA FRENTE DA GENIALIDADE</small></a><nav class="navlinks" aria-label="Navegação principal"><a href="../">GENIALIDADE</a><a href="../system/">GENIALIDADESYSTEM</a><a href="#universo">O universo</a><a href="#criacoes">Criações</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav></div></header>
+<header><div class="wrap nav">
+<a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">G</span><span><span class="brand-name">GENIALIDADE PRODUÇÕES</span><span class="brand-sub">UMA FRENTE DA GENIALIDADE</span></span></a>
+<nav class="navlinks" aria-label="Navegação principal"><a href="../">GENIALIDADE</a><a href="../system/">SYSTEM</a><a href="#universo">O universo</a><a href="#criacoes">Criações</a><a href="#projetos">Projetos</a><a class="nav-cta" href="#contato">Contato</a></nav>
+</div></header>
 <main id="main-content">
-<section class="hero" id="inicio"><div class="wrap"><div class="eyebrow">Ideias que ganham forma</div><h1>Um espaço para criar, imaginar e transformar.</h1><p>GENIALIDADE PRODUÇÕES reúne expressão artística, criação intelectual e projetos autorais. Música, palavras, imagens e novas possibilidades em um mesmo universo criativo.</p><figure class="producoes-artwork"><img src="genialidade-producoes.svg" alt="Identidade visual GENIALIDADE PRODUÇÕES com símbolo dourado de lâmpada, livro aberto e pena, sobre fundo azul tecnológico."></figure><a class="btn" href="#criacoes">Conheça nossas áreas</a></div></section>
-<section id="universo"><div class="wrap"><div class="eyebrow">Nossa essência</div><h2 class="section-title">Criatividade sem fronteiras.</h2><p class="lead">Mais do que uma produtora em sentido tradicional, somos um espaço independente dedicado à criação e ao desenvolvimento de ideias, obras e experiências em diferentes linguagens.</p></div></section>
-<section class="feature" id="criacoes"><div class="wrap"><div class="eyebrow">Campos de criação</div><h2 class="section-title">O que faz parte deste universo</h2><div class="grid">
-<article class="card"><div class="symbol">♫</div><h3>Música</h3><p>Composições originais, letras, conceitos e projetos musicais.</p></article>
-<article class="card"><div class="symbol">▤</div><h3>Livros e publicações</h3><p>Livros, e-books, textos, artigos e conteúdos autorais.</p></article>
-<article class="card"><div class="symbol">✧</div><h3>Arte e criação visual</h3><p>Imagens, ilustrações, conceitos visuais e experimentações criativas.</p></article>
-<article class="card"><div class="symbol">◎</div><h3>Fotografia</h3><p>Ensaios, registros, coleções e galerias de imagens.</p></article>
-<article class="card"><div class="symbol">▶</div><h3>Vídeo e audiovisual</h3><p>Roteiros, ideias, narrativas e desenvolvimento de projetos audiovisuais.</p></article>
-<article class="card"><div class="symbol">✦</div><h3>Projetos autorais</h3><p>Pesquisas criativas, novas ideias e obras que atravessam diferentes áreas.</p></article>
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+<div><div class="eyebrow">Ideias que ganham forma</div><h1>O poder de criar.<br><span>A liberdade de imaginar.</span></h1><p class="hero-copy">Um universo independente onde música, palavras, imagens e ideias se encontram. A GENIALIDADE PRODUÇÕES transforma inspiração em projetos, expressão e novas possibilidades.</p><div class="hero-actions"><a class="btn btn-gold" href="#criacoes">Explorar criações <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#universo">Conheça nossa essência</a></div></div>
+<div class="hero-panel" aria-label="Identidade conceitual da GENIALIDADE PRODUÇÕES"><div class="panel-symbol" aria-hidden="true">✦</div><div><div class="panel-label">Criatividade sem fronteiras</div><div class="panel-title">Arte. Cultura.<br>Conhecimento.</div><p class="panel-note">Um espaço para dar vida a ideias e projetos autorais.</p><div class="panel-line"></div><div class="panel-label">GENIALIDADE · PRODUÇÕES</div></div></div>
+</div></section>
+<section id="universo"><div class="wrap intro-layout">
+<div><div class="section-kicker">Nossa essência</div><h2 class="section-title">Criatividade com identidade e propósito.</h2><div class="intro-quote">“Toda grande criação começa com uma ideia que merece ganhar o mundo.”</div></div>
+<div class="intro-copy"><p>Mais do que uma produtora em sentido tradicional, somos um espaço independente dedicado à criação e ao desenvolvimento de ideias, obras e experiências em diferentes linguagens.</p><p>A GENIALIDADE PRODUÇÕES reúne expressão artística, criação intelectual e projetos autorais. Música, palavras, imagens e novas possibilidades em um mesmo universo criativo.</p><p><strong>Projeto idealizado por Adriano Gomes Da Silva.</strong></p></div>
+</div></section>
+<section class="feature" id="criacoes"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Campos de criação</div><h2 class="section-title">Diferentes linguagens.<br>Uma só força criativa.</h2><p class="lead">Cada área é uma porta de entrada para novas histórias, experiências e formas de expressão.</p></div>
+<div class="cards">
+<article class="card"><div class="card-number">01 / SOM</div><div class="card-icon" aria-hidden="true">♫</div><h3>Música</h3><p>Composições originais, letras, conceitos e projetos musicais.</p></article>
+<article class="card"><div class="card-number">02 / PALAVRA</div><div class="card-icon" aria-hidden="true">▤</div><h3>Livros e publicações</h3><p>Livros, e-books, textos, artigos e conteúdos autorais.</p></article>
+<article class="card"><div class="card-number">03 / IMAGINAÇÃO</div><div class="card-icon" aria-hidden="true">✧</div><h3>Arte e criação visual</h3><p>Imagens, ilustrações, conceitos visuais e experimentações criativas.</p></article>
+<article class="card"><div class="card-number">04 / OLHAR</div><div class="card-icon" aria-hidden="true">◎</div><h3>Fotografia</h3><p>Ensaios, registros, coleções e galerias de imagens.</p></article>
+<article class="card"><div class="card-number">05 / MOVIMENTO</div><div class="card-icon" aria-hidden="true">▶</div><h3>Vídeo e audiovisual</h3><p>Roteiros, ideias, narrativas e desenvolvimento de projetos audiovisuais.</p></article>
+<article class="card"><div class="card-number">06 / ORIGINALIDADE</div><div class="card-icon" aria-hidden="true">✦</div><h3>Projetos autorais</h3><p>Pesquisas criativas, novas ideias e obras que atravessam diferentes áreas.</p></article>
 </div></div></section>
-<section id="projetos"><div class="wrap"><div class="eyebrow">Portfólio</div><h2 class="section-title">Um universo em construção.</h2><p class="lead">Este espaço será atualizado com obras, lançamentos, experiências e projetos desenvolvidos pela GENIALIDADE PRODUÇÕES.</p><div class="portfolio">Novos trabalhos e conteúdos autorais serão apresentados aqui. A página está preparada para receber o portfólio.</div></div></section>
-<section class="contact" id="contato"><div class="wrap"><div class="eyebrow">Vamos conversar</div><h2 class="section-title">Toda criação começa com uma ideia.</h2><p class="lead">Projeto idealizado por <strong>Adriano Gomes Da Silva</strong>.<br>Telefone / WhatsApp: <a href="tel:+5511988446539">+55 (11) 98844-6539</a>.</p><p class="lead">Entre em contato para conversar sobre projetos, colaborações e possibilidades criativas.</p><a class="btn" href="https://wa.me/5511988446539" target="_blank" rel="noopener">Falar pelo WhatsApp</a></div></section>
+<section id="projetos"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Portfólio</div><h2 class="section-title">Um universo em constante construção.</h2><p class="lead">Novas ideias merecem espaço para crescer. Este portfólio será atualizado com obras, lançamentos, experiências e projetos desenvolvidos pela GENIALIDADE PRODUÇÕES.</p></div>
+<div class="portfolio-panel"><div><div class="section-kicker">Próximos capítulos</div><h3 style="font-family:Georgia,serif;font-size:26px;font-weight:500;margin:10px 0">O próximo projeto pode começar aqui.</h3><p>Estamos preparando este espaço para apresentar trabalhos e conteúdos autorais. Acompanhe a evolução deste universo criativo.</p></div><a class="btn btn-outline" href="#contato">Fale com a produção ↗</a></div>
+</div></section>
+<section class="contact" id="contato"><div class="wrap contact-box">
+<div><div class="section-kicker">Conexões e parcerias</div><h2 class="section-title">Toda criação começa com uma conversa.</h2><p class="lead">Projeto idealizado por <strong>Adriano Gomes Da Silva</strong>.<br>Telefone / WhatsApp: <a href="tel:+5511988446539">+55 (11) 98844-6539</a>.<br>Entre em contato para conversar sobre projetos, colaborações e possibilidades criativas.</p></div>
+<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/5511988446539" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp ↗</a><a class="btn btn-outline" href="../">Voltar à GENIALIDADE</a></div>
+</div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year">2026</span> GENIALIDADE PRODUÇÕES — uma frente da GENIALIDADE</span><span>Criação • Arte • Cultura • Ideias</span></div></footer>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<footer><div class="wrap foot"><span>© 2026 <span class="foot-brand">GENIALIDADE PRODUÇÕES</span> — uma frente da GENIALIDADE</span><span>Criação · Arte · Cultura · Ideias</span></div></footer>
 </body></html>
