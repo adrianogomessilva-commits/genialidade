@@ -22,6 +22,7 @@ class PageParser(HTMLParser):
         self._script_parts: list[str] = []
         self.has_main = False
         self.has_skip_link = False
+        self.has_accessibility_stylesheet = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -34,6 +35,8 @@ class PageParser(HTMLParser):
             self.has_main = True
         if tag == "a" and "skip-link" in (values.get("class") or "").split():
             self.has_skip_link = values.get("href") == "#main-content"
+        if tag == "link" and values.get("href") == "/acessibilidade.css":
+            self.has_accessibility_stylesheet = True
         for key in ("href", "src"):
             value = values.get(key)
             if value:
@@ -80,6 +83,8 @@ for page in pages:
         ERRORS.append(f"{relative}: falta <main id='main-content'>.")
     if not parser.has_skip_link:
         ERRORS.append(f"{relative}: falta link para pular ao conteúdo principal.")
+    if not parser.has_accessibility_stylesheet:
+        ERRORS.append(f"{relative}: falta a folha compartilhada de acessibilidade.")
     if parser.inline_scripts:
         ERRORS.append(f"{relative}: há JavaScript inline; use arquivo .js local para respeitar a CSP.")
 
