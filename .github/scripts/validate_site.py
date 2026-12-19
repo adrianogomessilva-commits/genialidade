@@ -136,6 +136,38 @@ for page in pages:
             if unquote(parts.fragment) not in target_parser.ids:
                 ERRORS.append(f"{page.relative_to(ROOT)}: âncora inexistente em {raw_url}")
 
+# Institutional identity guard: detect accidental removal or naming drift.
+identity_requirements = {
+    ROOT / "index.html": [
+        "GENIALIDADE GLOBAL TECHNOLOGY",
+        "SYSTEM OF INTELLIGENCE, SECURITY",
+        "Advanced Intelligent Security Architecture",
+        "One Intelligence. Multiple Dimensions. A Unified Global Security Architecture.",
+        "GENIALIDADE SISTEMA",
+    ],
+    ROOT / "system" / "index.html": [
+        "GENIALIDADE GLOBAL TECHNOLOGY",
+        "SYSTEM OF INTELLIGENCE, SECURITY",
+        "Advanced Intelligent Security Architecture",
+        "One Intelligence. Multiple Dimensions. A Unified Global Security Architecture.",
+        "GENIALIDADE SISTEMA",
+    ],
+}
+for identity_page, required_phrases in identity_requirements.items():
+    if not identity_page.is_file():
+        ERRORS.append(f"{identity_page.relative_to(ROOT)}: página institucional obrigatória ausente.")
+        continue
+    identity_text = identity_page.read_text(encoding="utf-8")
+    for phrase in required_phrases:
+        if phrase not in identity_text:
+            ERRORS.append(
+                f"{identity_page.relative_to(ROOT)}: elemento obrigatório da identidade institucional ausente: {phrase}"
+            )
+    if "GENIALIDADESYSTEM" in identity_text:
+        ERRORS.append(
+            f"{identity_page.relative_to(ROOT)}: nome legado GENIALIDADESYSTEM; use GENIALIDADE SISTEMA."
+        )
+
 headers_path = ROOT / "_headers"
 if not headers_path.is_file():
     ERRORS.append("Arquivo _headers ausente.")
