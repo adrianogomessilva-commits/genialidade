@@ -1,0 +1,38 @@
+name: Build Android APK
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-apk-v1.0.0
+          name: GENIALIDADE Calculadora Android 1.0
+          body: APK Android da Calculadora Estatística GENIALIDADE. Esta versão usa a calculadora web oficial.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
