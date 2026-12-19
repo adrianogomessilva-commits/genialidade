@@ -20,6 +20,7 @@ class PageParser(HTMLParser):
         self.inline_scripts: list[str] = []
         self._script_src = False
         self._script_parts: list[str] = []
+        self._script_executable = False
         self.has_main = False
         self.has_skip_link = False
         self.has_accessibility_stylesheet = False
