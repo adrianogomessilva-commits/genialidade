@@ -74,7 +74,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 const calcButton=document.getElementById('calcBtn');
 const output=document.getElementById('calcOutput');
-const parseValues=(id)=>{const raw=document.getElementById(id).value.trim();if(!raw)return [];return raw.split(/[\\s,;]+/).filter(Boolean).map(Number)};
+const parseValues=(id)=>{const raw=document.getElementById(id).value.trim();if(!raw)return [];return raw.split(/[\s,;]+/).filter(Boolean).map(Number)};
 const median=(arr)=>{const n=arr.length,m=Math.floor(n/2);return n%2?arr[m]:(arr[m-1]+arr[m])/2};
 const fmt=(n)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:4}):'—';
 const stats=(values)=>{const x=[...values].sort((a,b)=>a-b),n=x.length,sum=x.reduce((s,v)=>s+v,0),mean=sum/n,med=median(x),freq=new Map();x.forEach(v=>freq.set(v,(freq.get(v)||0)+1));const maxFreq=Math.max(...freq.values()),modes=maxFreq===1?[]:[...freq].filter(([,f])=>f===maxFreq).map(([v])=>v);const lower=x.slice(0,Math.floor(n/2)),upper=x.slice(Math.ceil(n/2)),q1=lower.length?median(lower):x[0],q3=upper.length?median(upper):x[n-1],ss=x.reduce((s,v)=>s+(v-mean)**2,0);return {n,sum,mean,median:med,mode:modes,min:x[0],max:x[n-1],range:x[n-1]-x[0],q1,q3,varPop:ss/n,sdPop:Math.sqrt(ss/n),varSample:n>1?ss/(n-1):NaN,sdSample:n>1?Math.sqrt(ss/(n-1)):NaN};};
