@@ -8,4 +8,4 @@ A autoria e a titularidade aqui declaradas identificam a contribuição de ideal
 
 Este arquivo é uma declaração informativa de autoria no âmbito do projeto. Não substitui registro formal, contrato, depósito ou orientação jurídica quando tais medidas forem necessárias.
 
-**Contato:** canal comercial a ser informado pelo titular. Dados pessoais como CPF, RG e telefone não devem ser publicados sem decisão expressa do titular.
+**Contato público autorizado:** +55 (11) 98844-6539 — [WhatsApp](https://wa.me/5511988446539).
