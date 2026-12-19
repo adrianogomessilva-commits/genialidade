@@ -71,7 +71,7 @@ Depois, abra `http://localhost:8000` no navegador. Também é possível abrir os
 O projeto aplica camadas de proteção e verificações contínuas:
 
 - O arquivo _headers configura Content Security Policy (CSP), restringindo scripts à própria origem e bloqueando scripts inline, objetos incorporados e enquadramento por outros sites.
-- Cabeçalhos adicionais ativam proteção contra MIME sniffing, política de referência restrita, HSTS e bloqueio de permissões de câmera, microfone, geolocalização, pagamentos e USB.
+- Cabeçalhos adicionais ativam proteção contra MIME sniffing, política de referência restrita, HSTS, isolamento de origem e bloqueio de permissões de câmera, microfone, geolocalização, pagamentos e USB.
 - Os scripts do site são servidos em arquivos JavaScript locais; a política não permite unsafe-eval.
 - A folha acessibilidade.css oferece foco de teclado visível, atalho para pular ao conteúdo, alvos de toque maiores em telas pequenas e respeito à preferência por movimento reduzido.
 - O GitHub Actions executa verificações em pushes e pull requests: links e recursos locais, âncoras, texto alternativo de imagens, links externos seguros, política CSP e sintaxe dos arquivos JavaScript.
