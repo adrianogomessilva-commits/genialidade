@@ -31,7 +31,7 @@ Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADE SISTEM
 ├── assets/
 │   └── genialidade-quinta-revolucao.svg # Arte institucional da Quinta Revolução
 ├── system/
-│   └── index.html              # Área GENIALIDADESYSTEM
+│   └── index.html              # Área GENIALIDADE SISTEMA
 ├── producoes/
 │   └── index.html              # Área GENIALIDADE PRODUÇÕES
 ├── calculadora/
