@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">GENIALIDADE PRODUÇÕES</title><desc id="desc">Identidade visual azul e dourada com lâmpada, livro aberto e pena, representando criação, arte e conhecimento.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#030914"/><stop offset=".5" stop-color="#09284b"/><stop offset="1" stop-color="#020916"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".48" stop-color="#efc34d"/><stop offset="1" stop-color="#a96a13"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#83e7ff"/><stop offset=".5" stop-color="#117fe0"/><stop offset="1" stop-color="#071e43"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#0c8df1" stop-opacity=".5"/><stop offset="1" stop-color="#06172b" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/><circle cx="620" cy="365" r="420" fill="url(#shine)"/>
+<g stroke="#178ed8" stroke-opacity=".25" fill="none"><path d="M0 180H1200M0 240H1200M0 620H1200M0 680H1200"/><path d="M100 0V900M1100 0V900"/></g>
+<g fill="#54cfff" filter="url(#glow)"><circle cx="90" cy="160" r="4"/><circle cx="190" cy="250" r="3"/><circle cx="1030" cy="170" r="4"/><circle cx="1110" cy="300" r="3"/><circle cx="100" cy="700" r="3"/><circle cx="1080" cy="720" r="4"/></g>
+<g font-family="Georgia,serif" fill="#f6d575" font-style="italic">
+ <text x="72" y="78" font-size="27">Conhecimento</text><text x="100" y="116" font-size="27">Inovação</text><text x="72" y="154" font-size="27">Tecnologia para um mundo melhor.</text>
+</g>
+<g transform="translate(600 300)" filter="url(#glow)">
+ <path d="M-130 -20C-130 -116 -55 -174 0 -174S130 -116 130 -20C130 40 88 75 68 112H-68C-88 75 -130 40 -130 -20Z" fill="#061426" stroke="url(#gold)" stroke-width="10"/>
+ <path d="M-54 115H54M-48 137H48M-39 159H39" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M-85 -40L-12 -88L4 -68L-55 -4Z" fill="url(#gold)" stroke="#ffe99a" stroke-width="3"/>
+ <path d="M-72 -5Q-22 -36 25 -3L55 34Q5 5 -40 39L-72 22Z" fill="#f8e3a0" stroke="#c18a24" stroke-width="3"/>
+ <path d="M-5 42C20 -16 57 -83 102 -130C91 -68 48 6 1 63Z" fill="url(#gold)" stroke="#fff0aa" stroke-width="3"/>
+ <path d="M0 65L-7 86" stroke="#fff0aa" stroke-width="5"/>
+ <path d="M-160 -10C-95 -205 80 -225 175 -108" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M-174 4C-125 110 -40 170 0 177" fill="none" stroke="#159bff" stroke-width="3"/>
+ <path d="M145 -167L159 -194L173 -167L198 -153L173 -139L159 -114L145 -139L120 -153Z" fill="url(#gold)"/>
+</g>
+<g font-family="Georgia,serif" text-anchor="middle">
+ <text x="600" y="535" fill="url(#gold)" font-size="83" font-weight="bold" letter-spacing="4">GENIALIDADE</text>
+ <path d="M165 558H1035" stroke="url(#gold)" stroke-width="2"/>
+ <text x="600" y="625" fill="url(#gold)" font-size="72" font-weight="bold" letter-spacing="7">PRODUÇÕES</text>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+ <text x="600" y="668" fill="#e5f2ff" font-size="22" font-weight="700" letter-spacing="1">CRIANDO SOLUÇÕES  •  INSPIRANDO IDEIAS  •  CONSTRUINDO O AMANHÃ</text>
+ <g fill="#071a31" stroke="url(#gold)" stroke-width="2.5">
+  <rect x="35" y="704" width="270" height="112" rx="16"/><rect x="320" y="704" width="270" height="112" rx="16"/>
+  <rect x="605" y="704" width="270" height="112" rx="16"/><rect x="890" y="704" width="275" height="112" rx="16"/>
+ </g>
+ <g fill="#f7d36c" font-size="20" font-weight="800">
+  <text x="170" y="752">MÚSICA</text><text x="455" y="752">LIVROS E PUBLICAÇÕES</text><text x="740" y="752">ARTE E IMAGEM</text><text x="1027" y="752">AUDIOVISUAL</text>
+ </g>
+ <g fill="#dcecff" font-size="15"><text x="170" y="785">Composição e expressão</text><text x="455" y="785">Ideias que permanecem</text><text x="740" y="785">Criação e identidade</text><text x="1027" y="785">Histórias em movimento</text></g>
+ <text x="600" y="856" fill="url(#gold)" font-size="28" font-weight="700">Adriano Gomes Da Silva</text>
+ <text x="600" y="884" fill="#edf5ff" font-size="18">Criador e idealizador · GENIALIDADE PRODUÇÕES</text>
+</g>
+</svg>

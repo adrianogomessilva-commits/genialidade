@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">GENIALIDADE — Quinta Revolução</title><desc id="desc">Arte institucional em azul profundo e dourado com cérebro conectado, globo digital e quatro eixos de inovação e proteção.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#030914"/><stop offset=".52" stop-color="#08284b"/><stop offset="1" stop-color="#020916"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#0879d8" stop-opacity=".55"/><stop offset="1" stop-color="#06172c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2a8"/><stop offset=".42" stop-color="#f6c84d"/><stop offset="1" stop-color="#a86b13"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#b5f8ff"/><stop offset=".45" stop-color="#16b9ff"/><stop offset="1" stop-color="#1767db"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<circle cx="595" cy="340" r="420" fill="url(#halo)"/>
+<g stroke="#168bd7" stroke-opacity=".23" stroke-width="1">
+ <path d="M0 150L1200 150M0 210L1200 210M0 270L1200 270M0 690L1200 690M0 750L1200 750"/>
+ <path d="M120 0V900M240 0V900M960 0V900M1080 0V900"/>
+</g>
+<g fill="#4acbff" opacity=".75">
+ <circle cx="85" cy="170" r="3"/><circle cx="190" cy="255" r="3"/><circle cx="1030" cy="165" r="3"/><circle cx="1110" cy="280" r="3"/><circle cx="90" cy="600" r="3"/><circle cx="1100" cy="620" r="3"/>
+</g>
+<g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+ <text x="600" y="78" fill="url(#gold)" font-size="62" font-weight="900" letter-spacing="7">GENIALIDADE</text>
+ <text x="600" y="119" fill="#f5d77f" font-size="25" font-weight="700" letter-spacing="3">SYSTEM OF INTELLIGENCE, SECURITY &amp; TECHNOLOGY</text>
+ <path d="M110 145H1090" stroke="url(#gold)" stroke-width="2"/>
+</g>
+<g transform="translate(0 4)">
+ <circle cx="600" cy="345" r="210" fill="none" stroke="#0ba9ff" stroke-opacity=".22" stroke-width="2"/>
+ <circle cx="600" cy="345" r="178" fill="none" stroke="#e3bc57" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 13"/>
+ <g stroke="url(#cyan)" stroke-width="3" fill="none" filter="url(#glow)" stroke-linecap="round">
+  <path d="M600 190C548 152 478 180 468 239C422 251 412 319 454 348C425 399 468 449 515 435C545 472 584 445 600 420"/>
+  <path d="M600 190C652 152 722 180 732 239C778 251 788 319 746 348C775 399 732 449 685 435C655 472 616 445 600 420"/>
+  <path d="M600 190V420M468 239L532 278L476 347L535 390L600 420M732 239L668 278L724 347L665 390L600 420"/>
+  <path d="M468 239L535 214L600 190L665 214L732 239M454 348L535 330L600 345L665 330L746 348"/>
+ </g>
+ <g fill="#b8f7ff" filter="url(#glow)">
+  <circle cx="468" cy="239" r="7"/><circle cx="535" cy="214" r="6"/><circle cx="600" cy="190" r="8"/><circle cx="665" cy="214" r="6"/><circle cx="732" cy="239" r="7"/>
+  <circle cx="454" cy="348" r="7"/><circle cx="535" cy="330" r="6"/><circle cx="600" cy="345" r="8"/><circle cx="665" cy="330" r="6"/><circle cx="746" cy="348" r="7"/>
+  <circle cx="515" cy="435" r="6"/><circle cx="600" cy="420" r="8"/><circle cx="685" cy="435" r="6"/>
+ </g>
+ <ellipse cx="600" cy="485" rx="245" ry="32" fill="none" stroke="#12aaff" stroke-width="3" opacity=".75" filter="url(#glow)"/>
+ <ellipse cx="600" cy="485" rx="190" ry="20" fill="none" stroke="url(#gold)" stroke-width="2"/>
+</g>
+<g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+ <text x="600" y="570" fill="#ffffff" font-size="54" font-weight="900" letter-spacing="3">QUINTA REVOLUÇÃO</text>
+ <text x="600" y="619" fill="url(#gold)" font-size="37" font-weight="900" letter-spacing="2">SEGURANÇA PREVENTIVA</text>
+ <text x="600" y="658" fill="#d9edff" font-size="27" font-weight="700" letter-spacing="1.6">E ARQUITETURA DINÂMICA MULTIESCALAR</text>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+ <g fill="#071a31" stroke="url(#gold)" stroke-width="2.5">
+  <rect x="38" y="690" width="270" height="112" rx="17"/><rect x="323" y="690" width="270" height="112" rx="17"/>
+  <rect x="608" y="690" width="270" height="112" rx="17"/><rect x="893" y="690" width="270" height="112" rx="17"/>
+ </g>
+ <g fill="url(#cyan)" filter="url(#glow)" font-size="34" font-weight="700">
+  <text x="173" y="742">◈</text><text x="458" y="742">⚛</text><text x="743" y="742">⌘</text><text x="1028" y="742">⬡</text>
+ </g>
+ <g fill="#f8d66e" font-size="18" font-weight="800">
+  <text x="173" y="777">ARQUITETURA QUÂNTICA</text><text x="458" y="777">ESCALA ATÔMICA</text>
+  <text x="743" y="777">SEGURANÇA DE REDES</text><text x="1028" y="777">PROTEÇÃO SOCIAL</text>
+ </g>
+ <text x="600" y="842" fill="#f5d77f" font-size="23" font-weight="700">TECNOLOGIA PARA PROTEGER O FUTURO</text>
+ <text x="600" y="873" fill="#e7eef8" font-size="17">Adriano Gomes Da Silva · Criador e proponente</text>
+</g>
+</svg>
