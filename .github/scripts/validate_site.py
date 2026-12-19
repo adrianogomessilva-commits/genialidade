@@ -20,6 +20,7 @@ class PageParser(HTMLParser):
         self.inline_scripts: list[str] = []
         self._script_src = False
         self._script_parts: list[str] = []
+        self._script_executable = False
         self.has_main = False
         self.has_skip_link = False
         self.has_accessibility_stylesheet = False
@@ -49,10 +50,19 @@ class PageParser(HTMLParser):
                 ERRORS.append("Link com target=_blank sem rel=noopener.")
         if tag == "script":
             self._script_src = bool(values.get("src"))
+            script_type = (values.get("type") or "").split(";", 1)[0].strip().lower()
+            self._script_executable = script_type in {
+                "",
+                "text/javascript",
+                "application/javascript",
+                "text/ecmascript",
+                "application/ecmascript",
+                "module",
+            }
             self._script_parts = []
 
     def handle_data(self, data: str) -> None:
-        if self._script_parts is not None and not self._script_src:
+        if self._script_parts is not None and not self._script_src and self._script_executable:
             self._script_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
@@ -61,6 +71,7 @@ class PageParser(HTMLParser):
                 self.inline_scripts.append("".join(self._script_parts))
             self._script_parts = []
             self._script_src = False
+            self._script_executable = False
 
 
 def parse_page(path: Path) -> PageParser:
