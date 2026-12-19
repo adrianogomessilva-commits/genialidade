@@ -131,7 +131,7 @@ else:
     for item in required:
         if item not in header_text:
             ERRORS.append(f"_headers: cabeçalho obrigatório ausente: {item}")
-    csp = re.search(r"(?im)^\\s*Content-Security-Policy:\\s*(.+)$", header_text)
+    csp = re.search(r"(?im)^\s*Content-Security-Policy:\s*(.+)$", header_text)
     if not csp:
         ERRORS.append("_headers: Content-Security-Policy inválida ou ausente.")
     else:
