@@ -1,6 +1,6 @@
 # Autoria e titularidade dos projetos
 
-**Idealizador e titular declarado:** Adriano Gomes da Silva.
+**Idealizador e titular declarado:** Adriano Gomes Da Silva.
 
 Este repositório reúne o projeto institucional **GENIALIDADE — System of Intelligence, Security & Technology** e a ferramenta independente **Calculadora Estatística**.
 
