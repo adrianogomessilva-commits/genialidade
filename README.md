@@ -97,6 +97,6 @@ Contato institucional: [WhatsApp](https://wa.me/5511988446539)
 
 A área GENIALIDADESYSTEM já apresenta a identidade institucional **GENIALIDADE — Quinta Revolução**. O ecossistema está estruturando uma iniciativa própria para a **Quinta Revolução Industrial**, com a GENIALIDADESYSTEM como frente de tecnologia, sistemas, segurança digital, dados e prototipagem.
 
-O programa está em preparação documental no GENIALIDADE-PRATA. Seu repositório independente ainda aguarda criação. A participação será desenvolvida por escopos verificáveis, sem anunciar integração, parceria, data global ou resultado ainda não confirmado.
+O programa possui repositório independente: [QUINTA-REVOLUCAO-INDUSTRIAL](https://github.com/adrianogomessilva-commits/QUINTA-REVOLUCAO-INDUSTRIAL). A página GENIALIDADESYSTEM e sua arte institucional são uma representação visual e simbólica da visão: apresentam temas e possibilidades, mas não significam que a infraestrutura completa, agentes de IA próprios, robôs ou unidades físicas já estejam construídos. A evolução real será documentada por etapas, distinguindo visão, especificação, protótipo, teste, piloto e operação.
 
 A GENIALIDADE PRODUÇÕES poderá contribuir com comunicação, arte e conteúdos criativos, preservando sua finalidade própria.
