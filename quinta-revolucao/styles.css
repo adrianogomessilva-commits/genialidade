@@ -212,3 +212,39 @@ h1 span, h2 span { color: var(--gold-bright); }
 .protocol-guard .button { flex-shrink: 0; }
 @media (max-width: 900px) { .protocol-flow { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .protocol-flow { grid-template-columns: 1fr; } .protocol-step { min-height: auto; } .protocol-guard { align-items: flex-start; flex-direction: column; } }
+
+
+/* Princípio autoral GENIALIDADE SYSTEM */
+.brand-principle {
+  max-width: 650px;
+  margin: 22px 0 25px;
+  padding: 17px 20px;
+  border: 1px solid rgba(216,182,110,.42);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 5px;
+  background: linear-gradient(100deg, rgba(216,182,110,.10), rgba(6,20,38,.28));
+}
+.principle-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold-bright);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+.brand-principle p {
+  margin: 0;
+  color: #fff5d8;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 750;
+  line-height: 1.35;
+}
+.brand-principle cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+}
+.hero-art { width: min(100%, 450px); justify-self: center; }
+.hero-art img { width: 100%; height: auto; }

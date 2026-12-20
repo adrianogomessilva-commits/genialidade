@@ -48,3 +48,10 @@ Antes de qualquer evolução para agentes reais, deverão existir identidade por
 ## Especificação técnica
 
 - [Protocolo da IA coordenadora e agentes v0.1](https://github.com/adrianogomessilva-commits/QUINTA-REVOLUCAO-INDUSTRIAL/blob/visao/arquitetura-ia-coordenada-industrial/docs/ESPECIFICACAO_PROTOCOLO_AGENTES_V0_1.md) — contratos, identidades, permissões, auditoria, limites e testes de aceitação.
+
+
+## Princípio autoral da GENIALIDADE SYSTEM
+
+> **Do simples ao mágico, do mágico à própria genialidade.**
+
+Frase e conceito criados por **Adriano Gomes da Silva**. A frase expressa a passagem da simplicidade para a imaginação, da imaginação para a criação e da criação para soluções que ampliem capacidades humanas. É uma referência conceitual da identidade GENIALIDADE SYSTEM.
