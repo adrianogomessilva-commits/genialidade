@@ -42,3 +42,32 @@ Esse canal é uma idealização didática. Não modela todos os ruídos, não si
 - As portas são ideais; o canal incluído representa apenas um tipo específico de ruído.
 - Resultados são calculados em computador clássico e servem para aprendizagem e validação de conceitos.
 - Projeto exclusivamente civil, pacífico e educativo.
+
+
+## Decoerência e modelos de materiais — etapa seguinte
+
+O módulo `quantum_noise.py` contém o canal didático phase-flip em matrizes densidade. Ele ilustra como coerências fora da diagonal podem diminuir; não descreve todos os mecanismos físicos de decoerência.
+
+O módulo `materials.py` contém um exemplo **toy** unidimensional do potencial de Lennard-Jones em unidades reduzidas. É útil para testar código e discutir energia de interação entre pares, mas não representa um material real, não inclui temperatura, estrutura eletrônica ou condições de contorno periódicas e não substitui DFT ou dinâmica molecular validada.
+
+### Reproduzir o experimento demonstrativo
+
+Na raiz do repositório:
+
+```bash
+python -m quantum_lab.reproducible_experiment
+python -m unittest discover -s tests -v
+```
+
+O script grava `quantum_lab/results/material_scan.json`, incluindo parâmetros, valores calculados e limitações. A execução é determinística. O arquivo versionado em `results/` é um exemplo de saída; para reproduzir, execute o comando no ambiente local.
+
+### Painel científico
+
+Abra `quantum_lab/dashboard.html` em um navegador. O painel apresenta o estado dos modelos, caminhos dos códigos e limites de validade. Ele é estático e não coleta dados nem se conecta a equipamentos.
+
+### Critérios de interpretação
+
+- Resultados do simulador quântico e do potencial toy são computacionais, não medições físicas.
+- Não extrapolar o modelo 1D para propriedades de materiais reais.
+- Qualquer comparação científica futura deverá citar método, versão, conjunto de dados, unidades e referências.
+- Validação física exige laboratório apropriado, profissionais qualificados e revisão independente.
