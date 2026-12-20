@@ -65,3 +65,42 @@ def density_trace(density: Sequence[Sequence[complex]]) -> complex:
     if not density or any(len(row) != len(density) for row in density):
         raise ValueError("A matriz deve ser quadrada e não vazia")
     return sum(density[index][index] for index in range(len(density)))
+
+
+def apply_phase_damping(
+    density: Sequence[Sequence[complex]],
+    gamma: float,
+    target: int,
+    num_qubits: int,
+) -> DensityMatrix:
+    """Aplica amortecimento de fase por Kraus em um qubit.
+
+    Convenção: K0=diag(1, sqrt(1-gamma)) e
+    K1=diag(0, sqrt(gamma)). Assim, coerências entre estados que
+    diferem no qubit alvo são multiplicadas por sqrt(1-gamma).
+    gamma=0 mantém a matriz; gamma=1 elimina essas coerências.
+    """
+    if not isinstance(num_qubits, int) or isinstance(num_qubits, bool) or num_qubits < 1:
+        raise ValueError("num_qubits deve ser um inteiro >= 1")
+    if not isinstance(target, int) or isinstance(target, bool) or not 0 <= target < num_qubits:
+        raise ValueError("target fora do intervalo de qubits")
+    if not isinstance(gamma, (int, float)) or isinstance(gamma, bool):
+        raise ValueError("gamma deve ser um número entre 0 e 1")
+    if not 0 <= gamma <= 1:
+        raise ValueError("gamma deve estar entre 0 e 1")
+
+    dimension = 1 << num_qubits
+    if len(density) != dimension or any(len(row) != dimension for row in density):
+        raise ValueError("A matriz densidade deve ter dimensão 2**n por 2**n")
+
+    mask = 1 << (num_qubits - 1 - target)
+    coherence_factor = (1 - gamma) ** 0.5
+    result = []
+    for row_index, row in enumerate(density):
+        new_row = []
+        for column_index, value in enumerate(row):
+            if bool(row_index & mask) != bool(column_index & mask):
+                value = value * coherence_factor
+            new_row.append(complex(value))
+        result.append(tuple(new_row))
+    return tuple(result)
