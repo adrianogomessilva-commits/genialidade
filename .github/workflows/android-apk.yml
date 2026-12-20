@@ -31,11 +31,18 @@ jobs:
           gradle-version: '8.7'
       - name: Build APK
         run: gradle --no-daemon -p android :app:assembleDebug
+      - name: Validate APK package and signature
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='br.com.genialidade.calculadora'"
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-apk-v1.0.0
-          name: GENIALIDADE Calculadora Android 1.0
-          body: APK Android da Calculadora Estatística GENIALIDADE. Esta versão usa a calculadora web oficial.
+          tag_name: android-apk-v1.0.1
+          name: GENIALIDADE Calculadora Android 1.0.1
+          body: APK Android da Calculadora Estatística GENIALIDADE. Versão 1.0.1 com verificação de integridade e assinatura.
           files: android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
