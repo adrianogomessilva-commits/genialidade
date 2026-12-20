@@ -43,3 +43,8 @@ Antes de qualquer evolução para agentes reais, deverão existir identidade por
 3. Especificar os contratos de entrada e saída entre agentes.
 4. Implementar um protótipo computacional sem conexão com máquinas.
 5. Somente depois, avaliar armazenamento e serviços gerenciados para uma prova de conceito.
+
+
+## Especificação técnica
+
+- [Protocolo da IA coordenadora e agentes v0.1](https://github.com/adrianogomessilva-commits/QUINTA-REVOLUCAO-INDUSTRIAL/blob/visao/arquitetura-ia-coordenada-industrial/docs/ESPECIFICACAO_PROTOCOLO_AGENTES_V0_1.md) — contratos, identidades, permissões, auditoria, limites e testes de aceitação.
