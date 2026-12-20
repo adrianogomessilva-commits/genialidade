@@ -96,3 +96,16 @@ Cada entrega deverá registrar: hipótese, método, dados de entrada, versão do
 - Dados, resultados e limitações devem ser documentados; resultados simulados devem ser identificados como simulados.
 - Revisão humana e avaliação de segurança antes de qualquer etapa experimental.
 
+
+
+## Laboratório computacional quântico — primeira entrega
+
+Foi iniciado um módulo didático em `quantum_lab/`, com implementação clássica de estados de poucos qubits, portas X e H, porta CNOT, probabilidades de medição e construção de um estado de Bell ideal. O módulo não acessa hardware quântico e não representa experimento físico.
+
+Os testes automatizados correspondentes estão em `tests/test_quantum_basics.py`. Para executar na raiz do repositório:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+A documentação e os limites do simulador estão em [quantum_lab/README.md](../quantum_lab/README.md). Esta primeira entrega cria uma base reproduzível para estudar fundamentos antes de avançar para ruído, decoerência e modelos de materiais em escala atômica.
