@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from quantum_basics import State, validate_state
+from .quantum_basics import State, validate_state
 
 
 DensityMatrix = tuple[tuple[complex, ...], ...]
