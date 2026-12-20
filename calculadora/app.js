@@ -22,7 +22,7 @@ function renderDescriptive(data){
    metric('Frequência da moda',s.modes.length?String(s.modeFrequency)+' ocorrência(s)':'Sem repetição')+
    metric('Desvio-padrão amostral',fmt(s.sdSample))+
    metric('Desvio-padrão populacional',fmt(s.sdPop))+
-   metric('IC selecionado ('+s.ciSelected?.confidence*100+'%)',s.ciSelected?fmt(s.ciSelected.lower)+' a '+fmt(s.ciSelected.upper):'Não disponível (n<2 ou variância zero)')+
+   metric('IC selecionado ('+Number($('confidenceLevel').value)+'%)',s.ciSelected?fmt(s.ciSelected.lower)+' a '+fmt(s.ciSelected.upper):'Não disponível (n<2 ou variância zero)')+
    metric('IC 95% da média',s.ci95?fmt(s.ci95.lower)+' a '+fmt(s.ci95.upper):'Não disponível (n<2)')+
    metric('IC 99% da média',s.ci99?fmt(s.ci99.lower)+' a '+fmt(s.ci99.upper):'Não disponível (n<2)')+
    metric('Variância amostral',fmt(s.varianceSample))+
