@@ -2,7 +2,7 @@
 
 Esta pasta contém uma demonstração web estática da visão da Quinta Revolução Industrial GENIALIDADE.
 
-## O que a página demonstra
+## O que a página demonstra\n\n- Visão de grande escala: centros de dados e servidores, computação avançada e pesquisa quântica, inteligência própria, defesa, robótica, laboratórios, instalações integradas e impacto social.
 
 - Uma inteligência coordenadora e agentes especialistas.
 - Funções separadas para pesquisa, processos, defesa, avaliação adversária, robótica em simulação e auditoria.
