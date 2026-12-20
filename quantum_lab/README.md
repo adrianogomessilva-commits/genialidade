@@ -71,3 +71,14 @@ Abra `quantum_lab/dashboard.html` em um navegador. O painel apresenta o estado d
 - Não extrapolar o modelo 1D para propriedades de materiais reais.
 - Qualquer comparação científica futura deverá citar método, versão, conjunto de dados, unidades e referências.
 - Validação física exige laboratório apropriado, profissionais qualificados e revisão independente.
+
+
+### Decoerência por amortecimento de fase
+
+Além do canal phase-flip, `quantum_noise.py` agora inclui `apply_phase_damping`, um canal de amortecimento de fase descrito por operadores de Kraus. Na convenção adotada, as coerências entre estados que diferem no qubit alvo são multiplicadas por `sqrt(1 - gamma)`.
+
+- `gamma = 0`: estado inalterado.
+- `gamma = 1`: coerências associadas ao qubit alvo são eliminadas.
+- O canal preserva o traço e, pela construção de Kraus, é completamente positivo.
+
+Este parâmetro é um controle matemático idealizado, não uma taxa experimental medida. Não confundir phase-flip com phase-damping: são canais diferentes e suas parametrizações não são intercambiáveis.
