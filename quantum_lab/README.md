@@ -25,11 +25,20 @@ print("Probabilidades:", measurement_probabilities(bell_state(), 2))
 PY
 ```
 
-A saída esperada tem probabilidades próximas de 0,5 para |00> e |11>, e zero para |01> e |10>. Isso ilustra correlação em um estado emaranhado ideal.
+## Estudar um modelo simples de ruído de fase
+
+O arquivo `quantum_noise.py` acrescenta uma representação por matriz densidade e o canal matemático phase-flip:
+`rho' = (1-p)rho + p Z rho Z`.
+
+- `p = 0`: nenhum erro de fase neste modelo.
+- `p = 0.5`: as coerências entre os subespaços 0 e 1 do qubit escolhido são anuladas.
+- O traço da matriz é preservado.
+
+Esse canal é uma idealização didática. Não modela todos os ruídos, não simula um dispositivo real e não deve ser interpretado como caracterização experimental.
 
 ## Limitações e uso responsável
 
-- O vetor de estado cresce exponencialmente: são necessários (2^n) números complexos para n qubits.
-- O simulador considera estados puros e portas ideais; não modela ruído, decoerência nem hardware real.
-- Resultados são calculados em computador clássico e servem apenas para aprendizagem e validação de conceitos.
+- O vetor de estado e a matriz densidade crescem exponencialmente com o número de qubits.
+- As portas são ideais; o canal incluído representa apenas um tipo específico de ruído.
+- Resultados são calculados em computador clássico e servem para aprendizagem e validação de conceitos.
 - Projeto exclusivamente civil, pacífico e educativo.
