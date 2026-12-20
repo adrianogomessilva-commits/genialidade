@@ -82,3 +82,19 @@ Além do canal phase-flip, `quantum_noise.py` agora inclui `apply_phase_damping`
 - O canal preserva o traço e, pela construção de Kraus, é completamente positivo.
 
 Este parâmetro é um controle matemático idealizado, não uma taxa experimental medida. Não confundir phase-flip com phase-damping: são canais diferentes e suas parametrizações não são intercambiáveis.
+
+
+### Comparação reproduzível dos canais de decoerência
+
+O módulo `decoherence_sweep.py` compara phase-flip e phase-damping no estado de Bell ideal, usando cinco valores de parâmetro entre 0 e 1. Para cada valor, registra o módulo da coerência `rho[0][3]` e o traço da matriz.
+
+Execute na raiz do repositório:
+
+```bash
+python -m quantum_lab.decoherence_sweep
+python -m unittest discover -s tests -v
+```
+
+A saída é gravada em `quantum_lab/results/decoherence_sweep.json`. O arquivo versionado é uma tabela demonstrativa calculada pelas expressões analíticas do modelo. No phase-flip, o módulo da coerência pode voltar a crescer após o parâmetro 0,5 porque o fator muda de sinal; isso não significa recuperação espontânea de coerência em um sistema físico. Os parâmetros dos dois canais não são intercambiáveis.
+
+A varredura é pequena e determinística. Ela valida o comportamento do código, não valida um material, dispositivo ou processo físico.
