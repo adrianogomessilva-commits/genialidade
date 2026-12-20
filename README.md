@@ -92,3 +92,11 @@ Contato institucional: [WhatsApp](https://wa.me/5511988446539)
 ---
 
 © GENIALIDADE. Conteúdo e projetos apresentados conforme seu estágio efetivo de desenvolvimento.
+
+## Quinta Revolução Industrial — programa GENIALIDADE
+
+A área GENIALIDADESYSTEM já apresenta a identidade institucional **GENIALIDADE — Quinta Revolução**. O ecossistema está estruturando uma iniciativa própria para a **Quinta Revolução Industrial**, com a GENIALIDADESYSTEM como frente de tecnologia, sistemas, segurança digital, dados e prototipagem.
+
+O programa está em preparação documental no GENIALIDADE-PRATA. Seu repositório independente ainda aguarda criação. A participação será desenvolvida por escopos verificáveis, sem anunciar integração, parceria, data global ou resultado ainda não confirmado.
+
+A GENIALIDADE PRODUÇÕES poderá contribuir com comunicação, arte e conteúdos criativos, preservando sua finalidade própria.
