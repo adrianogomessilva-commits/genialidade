@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'calculadora-estatistica-v19';
+const CACHE_NAME = 'calculadora-estatistica-v20';
 const APP_CACHE_PREFIX = 'calculadora-estatistica-';
 const PRECACHE_URLS = [
   './',
