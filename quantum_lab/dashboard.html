@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel científico | GENIALIDADE</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--gold:#d9b45b;--ink:#eef3fa;--muted:#b7c5d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 18px}h1,h2{line-height:1.2}h1{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+article{background:var(--panel);border:1px solid #29425e;border-radius:14px;padding:18px}small,.muted{color:var(--muted)}code{overflow-wrap:anywhere}.value{font-size:1.7rem;color:var(--gold);font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #29425e}
+.notice{border-left:4px solid var(--gold);padding:12px 16px;background:#172b40;margin:18px 0}
+a{color:var(--gold)}footer{margin-top:28px;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<p class="muted">GENIALIDADE · QUINTA REVOLUÇÃO · LABORATÓRIO DIDÁTICO</p>
+<h1>Painel científico</h1>
+<p>Monitoramento de modelos, experimentos computacionais e evidências. Este painel não representa sensores nem laboratório físico.</p>
+<section class="grid" aria-label="Frentes de pesquisa">
+<article><h2>Decoerência</h2><div class="value">Phase-flip</div><p class="muted">Canal idealizado de ruído de fase, implementado em matriz densidade.</p><p><a href="README.md">Método e limites</a></p></article>
+<article><h2>Escala atômica</h2><div class="value">LJ · 1D</div><p class="muted">Potencial de Lennard-Jones em unidades reduzidas, para ensino.</p><p><a href="materials.py">Código do modelo</a></p></article>
+<article><h2>Reprodutibilidade</h2><div class="value">JSON</div><p class="muted">Parâmetros, resultados e limitações registrados em arquivo.</p><p><a href="results/material_scan.json">Abrir resultado demonstrativo</a></p></article>
+</section>
+<div class="notice"><strong>Limitação fundamental:</strong> o modelo LJ é um exemplo toy unidimensional. Não é DFT, não prediz propriedades reais e não substitui dados, literatura ou validação experimental.</div>
+<h2>Indicadores de maturidade</h2>
+<table><thead><tr><th>Frente</th><th>Estado</th><th>Evidência</th></tr></thead><tbody>
+<tr><td>Ruído/decoerência</td><td>Modelo didático</td><td><code>quantum_noise.py</code> e testes</td></tr>
+<tr><td>Materiais atômicos</td><td>Modelo toy 1D</td><td><code>materials.py</code></td></tr>
+<tr><td>Experimentos</td><td>Reproduzível localmente</td><td><code>reproducible_experiment.py</code></td></tr>
+<tr><td>Validação física</td><td>Não realizada</td><td>Exige laboratório e revisão independente</td></tr>
+</tbody></table>
+<h2>Como gerar resultados</h2>
+<pre><code>python -m quantum_lab.reproducible_experiment
+python -m unittest discover -s tests -v</code></pre>
+<footer>Projeto civil, pacífico e educativo. Resultados simulados são identificados como simulados. Nenhum controle de hardware é realizado.</footer>
+</main></body></html>
