@@ -198,3 +198,17 @@ h1 span, h2 span { color: var(--gold-bright); }
 .scale-footnote strong { color: var(--safe); }
 .scale-footnote p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
 @media (max-width: 700px) { .scale-grid { grid-template-columns: 1fr; } .scale-card p { min-height: 0; } }
+
+
+.protocol-section { background: linear-gradient(180deg, #07182a, #091d32); border-block: 1px solid var(--line); }
+.protocol-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: protocol; }
+.protocol-step { min-height: 160px; padding: 18px; border: 1px solid var(--line); border-radius: 7px; background: linear-gradient(145deg, #102840, #08192b); }
+.protocol-step > span { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-bright); font-size: 10px; font-weight: 900; }
+.protocol-step strong { display: block; margin: 15px 0 6px; font-size: 14px; }
+.protocol-step p { margin: 0; color: var(--muted); font-size: 11px; }
+.protocol-guard { display: flex; justify-content: space-between; align-items: center; gap: 22px; margin-top: 15px; padding: 21px; border: 1px solid rgba(119,215,177,.3); border-radius: 7px; background: rgba(22,78,73,.15); }
+.protocol-guard strong { color: var(--safe); }
+.protocol-guard p { max-width: 720px; margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.protocol-guard .button { flex-shrink: 0; }
+@media (max-width: 900px) { .protocol-flow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .protocol-flow { grid-template-columns: 1fr; } .protocol-step { min-height: auto; } .protocol-guard { align-items: flex-start; flex-direction: column; } }
