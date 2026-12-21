@@ -29,6 +29,11 @@ Cron Triggers usam UTC:
 - `0 22 * * *`: consolidação perto de 19:00 em Brasília (UTC−3).
 São janelas do coletor, não horários oficiais de bolsa. A rotina de ingestão diária é operacional; cada fonte futura precisará de frequência e calendário próprios.
 
+## Endereços de desenvolvimento
+- Worker de coleta: `https://radar-global-collector-dev.genialidadesystem.workers.dev`.
+- Painel de séries históricas no Pages Preview: `/radar-global/dados/`.
+- Banco D1: `radar-global-dev` (ambiente isolado de desenvolvimento).
+
 ## API somente leitura
 - `GET /health`
 - `GET /api/regions`
