@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {classifyFreshness,normalizeObservation} from "../../services/radar-global-collector/src/index.mjs";
+import {classifyFreshness,normalizeObservation,fetchWithRetry,isRetryableHttpStatus,retryDelayMs,regionsForJob} from "../../services/radar-global-collector/src/index.mjs";
 import {REGIONS,INDICATORS,CRON_JOBS} from "../../services/radar-global-collector/src/catalog.mjs";
 test("recent successful collection is current",()=>{const r=classifyFreshness({status:"success",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"current");});
 test("failed latest run with previous success is delayed",()=>{const r=classifyFreshness({status:"failed",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"delayed");});
@@ -12,3 +12,63 @@ test("rejects indicator outside source catalog",()=>assert.throws(()=>normalizeO
 test("regional coverage is explicit and uses annual series",()=>{assert.deepEqual(REGIONS.map(x=>x.id),["asia","europe","usa","brazil"]);assert.equal(INDICATORS.length,3);assert.ok(INDICATORS.every(x=>x.frequency==="annual"));assert.deepEqual(Object.values(CRON_JOBS).sort(),["americas","consolidate","europe","asia"].sort());});
 
 test("rejects malformed reference periods",()=>{assert.throws(()=>normalizeObservation({date:"20XX",value:1,indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"}));});
+
+test("retries a temporary HTTP 503 and accepts a successful response",async()=>{
+ let attempts=0;const pauses=[];
+ const response=await fetchWithRetry("https://source.invalid/data",{},async()=>{
+  attempts++;
+  return attempts===1?{status:503,headers:{get:()=>null}}:{status:200,headers:{get:()=>null}};
+ },async(ms)=>pauses.push(ms));
+ assert.equal(response.status,200);
+ assert.equal(attempts,2);
+ assert.deepEqual(pauses,[250]);
+});
+test("does not retry permanent HTTP 404",async()=>{
+ let attempts=0;
+ const response=await fetchWithRetry("https://source.invalid/data",{},async()=>{
+  attempts++;return{status:404,headers:{get:()=>null}};
+ },async()=>{throw new Error("No retry expected");});
+ assert.equal(response.status,404);
+ assert.equal(attempts,1);
+});
+test("retries network failures and then succeeds",async()=>{
+ let attempts=0;const pauses=[];
+ const response=await fetchWithRetry("https://source.invalid/data",{},async()=>{
+  attempts++;if(attempts===1)throw new TypeError("network failure");
+  return{status:200,headers:{get:()=>null}};
+ },async(ms)=>pauses.push(ms));
+ assert.equal(response.status,200);
+ assert.equal(attempts,2);
+ assert.deepEqual(pauses,[250]);
+});
+test("retries HTTP 429 and respects a bounded Retry-After",async()=>{
+ let attempts=0;const pauses=[];
+ const response=await fetchWithRetry("https://source.invalid/data",{},async()=>{
+  attempts++;return attempts===1
+   ?{status:429,headers:{get:()=> "0.5"}}
+   :{status:200,headers:{get:()=>null}};
+ },async(ms)=>pauses.push(ms));
+ assert.equal(response.status,200);
+ assert.deepEqual(pauses,[500]);
+});
+test("limits HTTP retries to three attempts",async()=>{
+ let attempts=0;
+ const response=await fetchWithRetry("https://source.invalid/data",{},async()=>{
+  attempts++;return{status:503,headers:{get:()=>null}};
+ },async()=>{});
+ assert.equal(response.status,503);
+ assert.equal(attempts,3);
+});
+test("continues to define both Americas independently",()=>{
+ assert.deepEqual(regionsForJob("americas"),["usa","brazil"]);
+ assert.deepEqual(regionsForJob("asia"),["asia"]);
+ assert.deepEqual(regionsForJob("europe"),["europe"]);
+ assert.deepEqual(regionsForJob("consolidate"),[]);
+});
+test("retries only rate limiting and server-side failures",()=>{
+ assert.equal(isRetryableHttpStatus(429),true);
+ assert.equal(isRetryableHttpStatus(503),true);
+ assert.equal(isRetryableHttpStatus(404),false);
+ assert.equal(isRetryableHttpStatus(400),false);
+ assert.equal(retryDelayMs(0,"0.5"),500);
+});

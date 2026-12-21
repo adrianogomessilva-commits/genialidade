@@ -37,16 +37,56 @@ function apiUrl(region,page){
  u.searchParams.set("page",String(page));u.searchParams.set("date","1960:"+new Date().getUTCFullYear());
  return u;
 }
+export function isRetryableHttpStatus(status){
+ return status===429||(status>=500&&status<=599);
+}
+export function retryDelayMs(attempt,retryAfter){
+ const numeric=Number(retryAfter);
+ if(retryAfter!==null&&retryAfter!==undefined&&String(retryAfter).trim()!==""&&Number.isFinite(numeric)&&numeric>=0){
+  return Math.min(2000,numeric*1000);
+ }
+ const date=retryAfter?Date.parse(retryAfter):NaN;
+ if(Number.isFinite(date))return Math.max(0,Math.min(2000,date-Date.now()));
+ return [250,750][attempt]??1000;
+}
+export async function fetchWithRetry(url,options={},fetcher=fetch,pause=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))){
+ let lastError=null;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetcher(url,options);
+   if(!isRetryableHttpStatus(response.status)||attempt===2)return response;
+   const delay=retryDelayMs(attempt,response.headers?.get?.("retry-after"));
+   console.warn(JSON.stringify({event:"radar_source_http_retry",status:response.status,attempt:attempt+1,delayMs:delay}));
+   await pause(delay);
+  }catch(error){
+   lastError=error;
+   if(attempt===2)throw error;
+   const delay=retryDelayMs(attempt,null);
+   console.warn(JSON.stringify({event:"radar_source_network_retry",attempt:attempt+1,delayMs:delay,errorClass:error?.name||"Error"}));
+   await pause(delay);
+  }
+ }
+ if(lastError)throw lastError;
+ throw new Error("A fonte não respondeu após as tentativas permitidas.");
+}
+export function regionsForJob(job){
+ if(job==="americas")return ["usa","brazil"];
+ if(job==="asia"||job==="europe")return [job];
+ return [];
+}
 async function fetchRecords(region){
  const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;let sourceDataLastUpdated=null;
  for(let page=1;page<=pages;page++){
-  const response=await fetch(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}});
+  const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}});
   httpStatus=response.status;etag=response.headers.get("etag");lastModified=response.headers.get("last-modified");
   if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
   const payload=await response.json();
-  if(!Array.isArray(payload)||!payload[0]||!Array.isArray(payload[1]))throw new Error("Formato inesperado na resposta da API World Bank.");
-  pages=Number(payload[0].pages||1);sourceDataLastUpdated=payload[0].lastupdated||sourceDataLastUpdated;records.push(...payload[1]);
+  if(!Array.isArray(payload)||!payload[0]||(payload[1]!==null&&payload[1]!==undefined&&!Array.isArray(payload[1])))throw new Error("Formato inesperado na resposta da API World Bank.");
+  const reportedPages=Number(payload[0].pages||1);
+  if(!Number.isInteger(reportedPages)||reportedPages<1||reportedPages>100)throw new Error("Paginação inválida ou excessiva retornada pela fonte.");
+  pages=reportedPages;sourceDataLastUpdated=payload[0].lastupdated||sourceDataLastUpdated;records.push(...(Array.isArray(payload[1])?payload[1]:[]));
  }
+ if(records.length===0)throw new Error("A fonte retornou zero registros para o escopo esperado.");
  return{records,httpStatus,etag,lastModified,sourceDataLastUpdated};
 }
 async function batchChunks(db,statements){
@@ -169,8 +209,14 @@ export default{
   if(!job){console.log(JSON.stringify({event:"radar_cron_unmapped",cron:controller.cron}));return;}
   try{
    if(job==="consolidate"){const report=await makeDailyReport(env.DB);console.log(JSON.stringify({event:"radar_daily_report_created",reportDate:report.reportDate,status:report.overallCollectionStatus}));return;}
-   const regions=job==="americas"?["usa","brazil"]:[job];
-   for(const regionId of regions){const result=await collectRegion(env.DB,regionId,scheduled);console.log(JSON.stringify({event:"radar_region_collected",...result}));if(result.status!=="success")throw new Error("Coleta da região "+regionId+" terminou com estado "+result.status+".");}
+   const regions=regionsForJob(job);
+   const failures=[];
+   for(const regionId of regions){
+    const result=await collectRegion(env.DB,regionId,scheduled);
+    console.log(JSON.stringify({event:"radar_region_collected",...result}));
+    if(result.status!=="success")failures.push(regionId+":"+result.status);
+   }
+   if(failures.length)throw new Error("Uma ou mais regiões falharam; as demais tentativas foram executadas: "+failures.join(", "));
   }catch(error){console.error(JSON.stringify({event:"radar_scheduled_job_failed",cron:controller.cron,message:error instanceof Error?error.message:String(error)}));throw error;}
  }
 };
