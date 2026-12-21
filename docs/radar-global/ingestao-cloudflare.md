@@ -22,12 +22,12 @@ Um valor nulo publicado pela fonte é guardado como `not_available`, com justifi
 Esses limites avaliam o coletor, não o ciclo econômico nem o atraso de publicação da fonte. O painel separa último ano com valor (`latestReferencePeriod`), última atualização informada pela API (`source_data_last_updated`) e horário da última coleta bem-sucedida. Se a API não informar a data de atualização, o campo permanece nulo.
 
 ## Horários
-Cron Triggers usam UTC:
-- `0 0 * * *`: Ásia (09:00 em Tóquio).
-- `0 6 * * *`: Europa (06:00 UTC; hora local varia no horário de verão).
-- `0 14 * * *`: Estados Unidos e Brasil (hora local varia conforme o fuso/horário de verão).
+Cron Triggers ativos usam UTC:
+- `0 6 * * *`: Ásia (03:00 em Brasília; 15:00 em Tóquio).
+- `0 10 * * *`: Europa (07:00 em Brasília; horário local europeu varia com horário de verão).
+- `0 14 * * *`: Estados Unidos e Brasil (11:00 em Brasília; horário dos EUA varia com horário de verão).
 - `0 22 * * *`: consolidação perto de 19:00 em Brasília (UTC−3).
-São janelas do coletor, não horários oficiais de bolsa. A rotina de ingestão diária é operacional; cada fonte futura precisará de frequência e calendário próprios.
+São janelas do coletor, não horários oficiais de abertura/fechamento de bolsas. A rotina do piloto é diária; cada fonte futura exigirá frequência e calendário próprios.
 
 ## Endereços de desenvolvimento
 - Worker de coleta: `https://radar-global-collector-dev.genialidadesystem.workers.dev`.
@@ -39,6 +39,7 @@ São janelas do coletor, não horários oficiais de bolsa. A rotina de ingestão
 - `GET /api/regions`
 - `GET /api/status`
 - `GET /api/series?region=asia&country=CHN&indicator=NY.GDP.MKTP.KD.ZG`
+- `GET /api/versions?region=asia&country=CHN&indicator=NY.GDP.MKTP.KD.ZG`
 - `GET /api/report/latest`
 A API pública não oferece gravação; somente o cron escreve no banco.
 

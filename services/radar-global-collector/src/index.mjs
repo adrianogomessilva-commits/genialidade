@@ -140,6 +140,17 @@ async function route(request,env){
   const rows=await env.DB.prepare(sql).bind(...params).all();
   return json({regionId,coverageNote:REGION_BY_ID[regionId].coverageNote,source:SOURCE,indicators:INDICATORS,count:rows.results?.length||0,observations:rows.results||[]},200,{"Cache-Control":"public, max-age=300"});
  }
+ if(path==="/api/versions"){
+  const regionId=u.searchParams.get("region"),countryCode=u.searchParams.get("country"),indicatorCode=u.searchParams.get("indicator");
+  if(!regionId||!REGION_BY_ID[regionId])return json({error:"Informe uma região válida."},400);
+  if(countryCode&&!REGION_BY_ID[regionId].countries.some(x=>x.code===countryCode))return json({error:"País fora da amostra da região selecionada."},400);
+  if(indicatorCode&&!INDICATOR_BY_CODE[indicatorCode])return json({error:"Indicador fora do catálogo."},400);
+  let sql="SELECT v.indicator_code,v.country_code,rc.country_name,v.reference_period,v.version,v.value,v.value_status,v.missing_reason,v.captured_at,v.payload_hash FROM observation_versions v JOIN region_countries rc ON rc.region_id=? AND rc.country_code=v.country_code WHERE 1=1";
+  const params=[regionId];if(countryCode){sql+=" AND v.country_code=?";params.push(countryCode);}if(indicatorCode){sql+=" AND v.indicator_code=?";params.push(indicatorCode);}
+  sql+=" ORDER BY v.captured_at DESC,v.country_code,v.indicator_code,v.reference_period DESC LIMIT 500";
+  const rows=await env.DB.prepare(sql).bind(...params).all();
+  return json({regionId,count:rows.results?.length||0,versions:rows.results||[],historyMeaning:"Cada linha é uma captura arquivada. A versão 1 é a primeira observação registrada; versões posteriores representam alterações detectadas no registro retornado pela fonte."},200,{"Cache-Control":"no-store"});
+ }
  return json({error:"Endpoint não encontrado."},404);
 }
 export default{

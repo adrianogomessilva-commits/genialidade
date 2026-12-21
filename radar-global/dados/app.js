@@ -42,13 +42,37 @@ async function loadSeries(){
   }
  }catch(error){body.replaceChildren();const tr=el("tr");const td=el("td","", "Não foi possível consultar as séries: "+error.message);td.colSpan=6;tr.append(td);body.append(tr);$("result-count").textContent="Consulta indisponível.";}
 }
+async function loadVersions(){
+ const region=$("region").value;const country=$("country").value;const indicator=$("indicator").value;
+ const params=new URLSearchParams({region});if(country)params.set("country",country);if(indicator)params.set("indicator",indicator);
+ const body=$("versions");body.replaceChildren();
+ try{
+  const data=await get("/api/versions?"+params.toString());
+  $("version-count").textContent=data.count+" capturas arquivadas · "+data.historyMeaning;
+  if(!data.versions.length){const tr=el("tr");const td=el("td","","Nenhuma versão foi coletada ainda.");td.colSpan=6;tr.append(td);body.append(tr);return;}
+  for(const row of data.versions){
+   const tr=el("tr");
+   tr.append(el("td","",row.country_name||row.country_code));
+   const indicatorInfo=state.indicators.find(x=>x.code===row.indicator_code);
+   tr.append(el("td","",indicatorInfo?.name||row.indicator_code));
+   tr.append(el("td","",row.reference_period));
+   tr.append(el("td","",String(row.version)));
+   tr.append(el("td","",row.value===null||row.value_status!=="available"?"Indisponível":Number(row.value).toLocaleString("pt-BR",{maximumFractionDigits:4})+" "+(indicatorInfo?.unit||"")));
+   tr.append(el("td","",fmtDate(row.captured_at)));
+   body.append(tr);
+  }
+ }catch(error){
+  const tr=el("tr");const td=el("td","","Não foi possível consultar o histórico: "+error.message);td.colSpan=6;tr.append(td);body.append(tr);
+  $("version-count").textContent="Histórico indisponível.";
+ }
+}
 async function load(){
  try{
   const [catalog,status]=await Promise.all([get("/api/regions"),get("/api/status")]);
   state.regions=catalog.regions||[];state.indicators=catalog.indicators||[];state.source=catalog.source;
   $("connection").textContent="API conectada · fonte "+(state.source?.name||"World Bank WDI")+" · consulta somente leitura.";
   const indicatorSelect=$("indicator");for(const indicator of state.indicators){const option=el("option","",indicator.name);option.value=indicator.code;indicatorSelect.append(option);}
-  renderRegions(status.regions||[]);updateCountries();await loadSeries();
+  renderRegions(status.regions||[]);updateCountries();await Promise.all([loadSeries(),loadVersions()]);
   $("region").addEventListener("change",()=>{updateCountries();loadSeries();});
   $("country").addEventListener("change",loadSeries);$("indicator").addEventListener("change",loadSeries);
  }catch(error){$("connection").textContent="API ainda não respondeu: "+error.message+". O painel não exibirá dados fictícios."; $("result-count").textContent="Sem conexão com o coletor.";}
