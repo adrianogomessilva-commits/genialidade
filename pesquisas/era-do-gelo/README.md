@@ -6,6 +6,10 @@
 **Núcleo:** GENIALIDADE — Centro independente de inteligência, pesquisa e tecnologia  
 **Coordenação do projeto:** Adriano Gomes da Silva
 
+## Acesso ao observatório visual
+
+Abra a [página do Observatório A Era do Gelo](./index.html) para consultar as três frentes de pesquisa e o primeiro painel de declarações públicas.
+
 ## Pergunta central
 
 Estamos entrando em uma “Era do Gelo” na economia mundial, no mercado de criptoativos e na inteligência artificial — ou as narrativas de colapso misturam sinais reais, cenários extremos e exageros?
