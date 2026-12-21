@@ -31,14 +31,24 @@
       "maxLength": 128
     },
     "value": {
-      "type": ["number", "string", "null"]
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
     },
     "unit": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 64
     },
     "currency": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[A-Z]{3}$"
     },
     "reference_period": {
@@ -47,11 +57,17 @@
       "maxLength": 128
     },
     "event_time": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
     "publication_time": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
     "collection_time": {
@@ -59,13 +75,19 @@
       "format": "date-time"
     },
     "verification_time": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "type"],
+      "required": [
+        "name",
+        "type"
+      ],
       "properties": {
         "name": {
           "type": "string",
@@ -85,11 +107,17 @@
           ]
         },
         "reference": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "maxLength": 2048
         },
         "accessed_at": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date-time"
         }
       }
@@ -107,7 +135,10 @@
       ]
     },
     "coverage": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 512
     },
     "limitations": {
@@ -119,31 +150,52 @@
       "maxItems": 50
     },
     "missing_data_reason": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 512
     },
     "method_version": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 64
     },
     "calculation_version": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 64
     },
     "reviewer": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 256
     },
     "supersedes": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 128
     },
     "revision_reason": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 1024
     },
     "evidence_digest": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[a-fA-F0-9]{64}$"
     }
   },
@@ -155,13 +207,22 @@
             "const": "unavailable"
           }
         },
-        "required": ["verification_status"]
+        "required": [
+          "verification_status"
+        ]
       },
       "then": {
-        "required": ["missing_data_reason"],
+        "required": [
+          "missing_data_reason"
+        ],
         "properties": {
           "value": {
             "type": "null"
+          },
+          "missing_data_reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
           }
         }
       }
@@ -173,10 +234,27 @@
             "const": "revised"
           }
         },
-        "required": ["verification_status"]
+        "required": [
+          "verification_status"
+        ]
       },
       "then": {
-        "required": ["supersedes", "revision_reason"]
+        "required": [
+          "supersedes",
+          "revision_reason"
+        ],
+        "properties": {
+          "supersedes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision_reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        }
       }
     }
   ]
