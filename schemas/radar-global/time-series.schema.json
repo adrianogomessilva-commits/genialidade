@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genialidade-system.pages.dev/schemas/radar-global/time-series.schema.json",
+  "title": "RADAR GLOBAL — Time Series Metadata and Observations",
+  "description": "Contract for a source-traceable time series. Structural validity does not establish source authenticity or analytical meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "series_id",
+    "indicator_name",
+    "publisher",
+    "dataset_name",
+    "source_reference",
+    "license_status",
+    "geography",
+    "coverage",
+    "frequency",
+    "unit",
+    "seasonal_adjustment",
+    "collection_status",
+    "observations",
+    "limitations"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "indicator_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "dataset_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_reference": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "license_status": {
+      "type": "string",
+      "enum": [
+        "verified_permits_use",
+        "review_required",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "license_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "geography": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "coverage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "annual",
+        "irregular",
+        "unknown"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "seasonal_adjustment": {
+      "type": "string",
+      "enum": [
+        "seasonally_adjusted",
+        "not_seasonally_adjusted",
+        "not_applicable",
+        "unknown"
+      ]
+    },
+    "collection_status": {
+      "type": "string",
+      "enum": [
+        "metadata_only",
+        "available",
+        "partially_available",
+        "unavailable",
+        "not_connected"
+      ]
+    },
+    "last_source_update": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_collected_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "methodology_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "maxItems": 100000
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "minItems": 1,
+      "maxItems": 50
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_period",
+        "value",
+        "status"
+      ],
+      "properties": {
+        "reference_period": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "revised",
+            "estimated",
+            "missing",
+            "not_yet_published",
+            "not_collected"
+          ]
+        },
+        "publication_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "revision_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "missing_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "not_yet_published",
+                  "not_collected"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "missing_reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "missing_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "revised"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "revision_note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "revision_note"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
