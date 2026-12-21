@@ -156,3 +156,12 @@ Dados de bolsas, índices comerciais e criptoativos não devem ser raspados nem 
 Este documento é uma arquitetura conceitual. Não há, por meio dele, dados em tempo real conectados, relações causais demonstradas, mapa de risco quantitativo, previsão, classificação de países ou entidades, nem alerta operacional. Qualquer protótipo visual deve exibir claramente **modelo conceitual / dados simulados** até que a integração e a validação sejam comprovadas.
 
 **Princípio:** mapear o mecanismo sem inventar o acontecimento; acompanhar o sistema sem acusar indivíduos; mostrar a incerteza sem escondê-la.
+
+
+## 11. Contrato de dados e testes
+
+O contrato estrutural de cada ligação está em [schemas/radar-global/shock-link.schema.json](../../schemas/radar-global/shock-link.schema.json), com testes em [tests/radar_global/test_shock_link_schema.py](../../tests/radar_global/test_shock_link_schema.py).
+
+O contrato exige mecanismo, classe de evidência, limitações e explicações alternativas. Ligações classificadas como observação ou evidência corroborada precisam de fonte, período de referência e cobertura. Uma ligação marcada como sustentada exige evidência e revisão humana registrada. Hipóteses e cenários não podem receber o estado sustentado.
+
+A validação JSON Schema 2020-12 verifica apenas a estrutura. Não autentica fontes, não comprova a qualidade da evidência e não demonstra causalidade. O teste usa referências sintéticas e não representa dados reais.
