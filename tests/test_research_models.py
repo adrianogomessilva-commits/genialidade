@@ -1,7 +1,11 @@
 import math
 import unittest
 
-from atomic_lab.harmonic_chain import harmonic_energy, normal_mode_frequencies
+from atomic_lab.harmonic_chain import (
+    harmonic_energy,
+    normal_mode_frequencies,
+    normal_mode_shapes,
+)
 from quantum_lab.decoherence import apply_pure_dephasing
 from quantum_lab.quantum_noise import density_trace, state_to_density_matrix
 from quantum_lab.quantum_basics import H, apply_single_qubit_gate, zero_state
@@ -74,6 +78,37 @@ class AtomicModelTests(unittest.TestCase):
             with self.subTest(amplitude=amplitude, spring_constant=spring_constant):
                 with self.assertRaises(ValueError):
                     harmonic_energy(amplitude, spring_constant)
+
+    def test_mode_shapes_are_normalized_and_orthogonal(self):
+        shapes = normal_mode_shapes(6)
+        self.assertEqual(len(shapes), 6)
+        for i, mode_i in enumerate(shapes):
+            self.assertAlmostEqual(sum(value * value for value in mode_i), 1.0)
+            for j, mode_j in enumerate(shapes):
+                dot = sum(a * b for a, b in zip(mode_i, mode_j))
+                self.assertAlmostEqual(dot, 1.0 if i == j else 0.0)
+
+    def test_mode_shapes_satisfy_fixed_end_eigenvalue_equation(self):
+        atoms, spring, mass = 5, 2.5, 1.7
+        shapes = normal_mode_shapes(atoms)
+        frequencies = normal_mode_frequencies(atoms, spring, mass)
+
+        for shape, frequency in zip(shapes, frequencies):
+            for site, displacement in enumerate(shape):
+                left = shape[site - 1] if site > 0 else 0.0
+                right = shape[site + 1] if site + 1 < atoms else 0.0
+                restoring_term = (spring / mass) * (
+                    2.0 * displacement - left - right
+                )
+                self.assertAlmostEqual(
+                    restoring_term, frequency**2 * displacement, places=12
+                )
+
+    def test_mode_shapes_validate_site_count(self):
+        for invalid in (0, -1, True, 2.5):
+            with self.subTest(atoms=invalid):
+                with self.assertRaises(ValueError):
+                    normal_mode_shapes(invalid)
 
 
 if __name__ == "__main__":
