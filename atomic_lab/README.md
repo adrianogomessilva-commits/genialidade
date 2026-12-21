@@ -1,28 +1,28 @@
 # Cadeia harmônica 1D — laboratório atômico didático
 
-Este módulo implementa um modelo **clássico** de pequenas oscilações: (N) sítios móveis de massa igual (m), conectados por molas idênticas de constante (k), com apoios fixos nas duas extremidades.
+Este módulo implementa um modelo **clássico** de pequenas oscilações: N sítios móveis de massa igual m, conectados por molas idênticas de constante k, com apoios fixos nas duas extremidades.
 
 O modelo é útil para estudar modos normais, ortogonalidade e relações entre massa, rigidez e frequência. Não representa a estrutura eletrônica de átomos, não simula um material real e não inclui temperatura, defeitos, interações de longo alcance nem efeitos quânticos.
 
 ## Grandezas calculadas
 
-Para (r=1,ldots,N), a frequência angular do modo (r) é
+Para cada modo r = 1, ..., N, a frequência angular é:
 
-[
-omega_r = 2sqrt{rac{k}{m}},
-sinleft(rac{rpi}{2(N+1)}ight).
-]
+```text
+omega_r = 2 * sqrt(k / m) * sin(r * pi / (2 * (N + 1)))
+```
 
-O perfil normalizado de deslocamento no sítio (j) é
+O deslocamento normalizado no sítio j é:
 
-[
-phi_j^{(r)} =
-sqrt{rac{2}{N+1}},
-sinleft(rac{rpi j}{N+1}ight),
-quad j=1,ldots,N.
-]
+```text
+phi[j, r] = sqrt(2 / (N + 1)) * sin(r * pi * j / (N + 1))
+```
 
-Os apoios fixos satisfazem (phi_0^{(r)}=phi_{N+1}^{(r)}=0). Os perfis são ortonormais: a soma dos quadrados de cada modo é 1, e o produto interno entre modos diferentes é 0.
+com j = 1, ..., N. Os apoios fixos satisfazem phi[0, r] = phi[N + 1, r] = 0.
+
+Os perfis são ortonormais:
+- a soma dos quadrados dos deslocamentos em cada modo é 1;
+- o produto interno entre dois modos diferentes é 0.
 
 ## Reproduzir
 
@@ -47,8 +47,8 @@ Os testes verificam a normalização e a ortogonalidade dos perfis, além da equ
 
 ## Limites de interpretação
 
-- (k) e (m) devem ser positivos e finitos; os cálculos rejeitam entradas inválidas.
-- As frequências são angulares e dependem das unidades escolhidas para (k) e (m).
+- k e m devem ser positivos e finitos; os cálculos rejeitam entradas inválidas.
+- As frequências são angulares e dependem das unidades escolhidas para k e m.
 - O modelo é analítico e determinístico; os testes validam a implementação matemática, não uma medição física.
 - Não extrapolar os resultados para propriedades de materiais reais sem modelo apropriado, dados documentados e validação independente.
 
