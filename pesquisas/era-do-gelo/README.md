@@ -49,6 +49,13 @@ As três frentes serão estudadas em conjunto quando houver mecanismos verificá
 - [Metodologia e critérios de classificação](METODOLOGIA.md)
 - [Plano de trabalho e indicadores](PLANO-DE-TRABALHO.md)
 - [Registro de fontes](FONTES.md)
+- [Monitoramento de declarações de líderes, investidores e pesquisadores](MONITORAMENTO-DE-DECLARACOES.md)
+
+## Acompanhamento de declarações públicas
+
+A pesquisa registra declarações públicas de dirigentes de empresas, investidores, pesquisadores, autoridades eleitas, chefes de Estado e instituições multilaterais. Cada fala é ligada à sua data, fonte original, contexto, ressalvas, evidências independentes e interesses relevantes. A fama ou o cargo do declarante não substituem a verificação.
+
+Consulte o [monitoramento inicial de declarações](MONITORAMENTO-DE-DECLARACOES.md), que já diferencia o caso patrimonial de Larry Ellison dos alertas de segurança de IA feitos por Dario Amodei e outros especialistas.
 
 ## Como o projeto será atualizado
 
