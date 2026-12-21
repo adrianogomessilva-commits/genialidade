@@ -61,6 +61,7 @@ As três frentes serão estudadas em conjunto quando houver mecanismos verificá
 
 - [Pesquisa inicial e quadro de evidências](PESQUISA-INICIAL-2026-12-21.md)
 - [Relação entre a Era do Gelo Cripto e a Era do Gelo da Economia Mundial](RELACAO-CRIPTO-ECONOMIA.md)
+- [Choques sistêmicos: guerras, pandemias, desastres, risco nuclear, crises financeiras e desinformação](CHOQUES-SISTEMICOS-E-CRISE-MAIOR-QUE-1929.md)
 - [Metodologia e critérios de classificação](METODOLOGIA.md)
 - [Plano de trabalho e indicadores](PLANO-DE-TRABALHO.md)
 - [Registro de fontes](FONTES.md)
