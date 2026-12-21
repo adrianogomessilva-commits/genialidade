@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genialidade-system.pages.dev/schemas/radar-global/observation.schema.json",
+  "title": "RADAR GLOBAL — Observation Record",
+  "description": "Schema for traceable observations. A valid record proves structural conformity, not the truth of its contents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "subject",
+    "indicator",
+    "reference_period",
+    "collection_time",
+    "verification_status",
+    "source"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "indicator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "value": {
+      "type": ["number", "string", "null"]
+    },
+    "unit": {
+      "type": ["string", "null"],
+      "maxLength": 64
+    },
+    "currency": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "reference_period": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "event_time": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "publication_time": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "collection_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verification_time": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "regulatory_audited",
+            "official",
+            "company_disclosure",
+            "independent_research",
+            "estimate",
+            "press",
+            "unverified_claim"
+          ]
+        },
+        "reference": {
+          "type": ["string", "null"],
+          "maxLength": 2048
+        },
+        "accessed_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "source_identified",
+        "corroborated",
+        "divergent",
+        "revised",
+        "unavailable",
+        "contested"
+      ]
+    },
+    "coverage": {
+      "type": ["string", "null"],
+      "maxLength": 512
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      },
+      "maxItems": 50
+    },
+    "missing_data_reason": {
+      "type": ["string", "null"],
+      "maxLength": 512
+    },
+    "method_version": {
+      "type": ["string", "null"],
+      "maxLength": 64
+    },
+    "calculation_version": {
+      "type": ["string", "null"],
+      "maxLength": 64
+    },
+    "reviewer": {
+      "type": ["string", "null"],
+      "maxLength": 256
+    },
+    "supersedes": {
+      "type": ["string", "null"],
+      "maxLength": 128
+    },
+    "revision_reason": {
+      "type": ["string", "null"],
+      "maxLength": 1024
+    },
+    "evidence_digest": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "unavailable"
+          }
+        },
+        "required": ["verification_status"]
+      },
+      "then": {
+        "required": ["missing_data_reason"],
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "revised"
+          }
+        },
+        "required": ["verification_status"]
+      },
+      "then": {
+        "required": ["supersedes", "revision_reason"]
+      }
+    }
+  ]
+}
