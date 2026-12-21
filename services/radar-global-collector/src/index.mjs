@@ -69,6 +69,19 @@ export async function fetchWithRetry(url,options={},fetcher=fetch,pause=(ms)=>ne
  if(lastError)throw lastError;
  throw new Error("A fonte não respondeu após as tentativas permitidas.");
 }
+export async function collectRegionsIndependently(regionIds,collector){
+ const results=[];
+ for(const regionId of regionIds){
+  try{
+   results.push(await collector(regionId));
+  }catch(error){
+   const message=error instanceof Error?error.message:"Falha não classificada.";
+   console.error(JSON.stringify({event:"radar_region_unhandled_failure",regionId,message}));
+   results.push({regionId,status:"failed",error:message});
+  }
+ }
+ return results;
+}
 export function regionsForJob(job){
  if(job==="americas")return ["usa","brazil"];
  if(job==="asia"||job==="europe")return [job];
@@ -210,12 +223,12 @@ export default{
   try{
    if(job==="consolidate"){const report=await makeDailyReport(env.DB);console.log(JSON.stringify({event:"radar_daily_report_created",reportDate:report.reportDate,status:report.overallCollectionStatus}));return;}
    const regions=regionsForJob(job);
-   const failures=[];
-   for(const regionId of regions){
+   const results=await collectRegionsIndependently(regions,async(regionId)=>{
     const result=await collectRegion(env.DB,regionId,scheduled);
     console.log(JSON.stringify({event:"radar_region_collected",...result}));
-    if(result.status!=="success")failures.push(regionId+":"+result.status);
-   }
+    return result;
+   });
+   const failures=results.filter(result=>result.status!=="success").map(result=>result.regionId+":"+result.status);
    if(failures.length)throw new Error("Uma ou mais regiões falharam; as demais tentativas foram executadas: "+failures.join(", "));
   }catch(error){console.error(JSON.stringify({event:"radar_scheduled_job_failed",cron:controller.cron,message:error instanceof Error?error.message:String(error)}));throw error;}
  }

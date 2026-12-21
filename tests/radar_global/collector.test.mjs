@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {classifyFreshness,normalizeObservation,fetchWithRetry,isRetryableHttpStatus,retryDelayMs,regionsForJob} from "../../services/radar-global-collector/src/index.mjs";
+import {classifyFreshness,normalizeObservation,fetchWithRetry,isRetryableHttpStatus,retryDelayMs,regionsForJob,collectRegionsIndependently} from "../../services/radar-global-collector/src/index.mjs";
 import {REGIONS,INDICATORS,CRON_JOBS} from "../../services/radar-global-collector/src/catalog.mjs";
 test("recent successful collection is current",()=>{const r=classifyFreshness({status:"success",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"current");});
 test("failed latest run with previous success is delayed",()=>{const r=classifyFreshness({status:"failed",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"delayed");});
@@ -71,4 +71,22 @@ test("retries only rate limiting and server-side failures",()=>{
  assert.equal(isRetryableHttpStatus(404),false);
  assert.equal(isRetryableHttpStatus(400),false);
  assert.equal(retryDelayMs(0,"0.5"),500);
+});
+
+test("attempts Brazil even when the United States collection throws",async()=>{
+ const attempted=[];
+ const results=await collectRegionsIndependently(["usa","brazil"],async(regionId)=>{
+  attempted.push(regionId);
+  if(regionId==="usa")throw new Error("synthetic database failure");
+  return{regionId,status:"success"};
+ });
+ assert.deepEqual(attempted,["usa","brazil"]);
+ assert.deepEqual(results.map(x=>x.status),["failed","success"]);
+});
+test("retains independent region errors without losing successful results",async()=>{
+ const results=await collectRegionsIndependently(["usa","brazil"],async(regionId)=>{
+  if(regionId==="usa")return{regionId,status:"failed"};
+  return{regionId,status:"success"};
+ });
+ assert.deepEqual(results,[{regionId:"usa",status:"failed"},{regionId:"brazil",status:"success"}]);
 });
