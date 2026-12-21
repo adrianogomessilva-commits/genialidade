@@ -24,6 +24,20 @@ Os perfis são ortonormais:
 - a soma dos quadrados dos deslocamentos em cada modo é 1;
 - o produto interno entre dois modos diferentes é 0.
 
+## Validação matricial independente
+
+Além da fórmula analítica, os testes montam a matriz dinâmica tridiagonal D = M⁻¹K do modelo com extremidades fixas:
+
+```text
+D[i, i]     =  2 * k / m
+D[i, i + 1] = -k / m
+D[i, i - 1] = -k / m
+```
+
+Uma implementação de referência do método iterativo de Jacobi, mantida somente nos testes, calcula os autovalores dessa matriz sem reutilizar a fórmula fechada. Os autovalores numéricos são comparados com omega_r² para N de 1 a 8 e três combinações positivas de k e m (24 combinações).
+
+Essa comparação testa a consistência interna do modelo matemático. Não é uma medição, não valida um material real e não substitui revisão independente.
+
 ## Reproduzir
 
 Na raiz do repositório:
@@ -42,8 +56,6 @@ PY
 
 python -m unittest discover -s tests -v
 ```
-
-Os testes verificam a normalização e a ortogonalidade dos perfis, além da equação discreta de autovalores para a cadeia com extremidades fixas.
 
 ## Limites de interpretação
 
