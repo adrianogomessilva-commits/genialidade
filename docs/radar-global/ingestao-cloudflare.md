@@ -19,7 +19,7 @@ Um valor nulo publicado pela fonte é guardado como `not_available`, com justifi
 - `current`: última coleta bem-sucedida em até 36 horas e execução mais recente bem-sucedida.
 - `delayed`: execução mais recente parcial/falha ou sucesso anterior entre 36 e 72 horas.
 - `unavailable`: sem coleta bem-sucedida ou sucesso há mais de 72 horas.
-Esses limites avaliam o coletor, não o ciclo econômico nem o atraso de publicação da fonte. O painel separa último ano com valor (`latestReferencePeriod`) do horário da última coleta bem-sucedida.
+Esses limites avaliam o coletor, não o ciclo econômico nem o atraso de publicação da fonte. O painel separa último ano com valor (`latestReferencePeriod`), última atualização informada pela API (`source_data_last_updated`) e horário da última coleta bem-sucedida. Se a API não informar a data de atualização, o campo permanece nulo.
 
 ## Horários
 Cron Triggers usam UTC:

@@ -38,16 +38,16 @@ function apiUrl(region,page){
  return u;
 }
 async function fetchRecords(region){
- const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;
+ const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;let sourceDataLastUpdated=null;
  for(let page=1;page<=pages;page++){
   const response=await fetch(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}});
   httpStatus=response.status;etag=response.headers.get("etag");lastModified=response.headers.get("last-modified");
   if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
   const payload=await response.json();
   if(!Array.isArray(payload)||!payload[0]||!Array.isArray(payload[1]))throw new Error("Formato inesperado na resposta da API World Bank.");
-  pages=Number(payload[0].pages||1);records.push(...payload[1]);
+  pages=Number(payload[0].pages||1);sourceDataLastUpdated=payload[0].lastupdated||sourceDataLastUpdated;records.push(...payload[1]);
  }
- return{records,httpStatus,etag,lastModified};
+ return{records,httpStatus,etag,lastModified,sourceDataLastUpdated};
 }
 async function batchChunks(db,statements){
  for(let i=0;i<statements.length;i+=40)await db.batch(statements.slice(i,i+40));
@@ -60,9 +60,9 @@ async function collectRegion(db,regionId,scheduledFor=now()){
  const region=REGION_BY_ID[regionId];if(!region)throw new Error("Região desconhecida.");
  const runId=crypto.randomUUID();const started=now();
  await db.prepare("INSERT INTO source_runs(run_id,source_id,region_id,scheduled_for,started_at,status) VALUES(?,?,?,?,?,'running')").bind(runId,SOURCE.id,regionId,scheduledFor,started).run();
- let inserted=0,revised=0,unchanged=0,received=0,nulls=0,latestPeriod=null,httpStatus=null,etag=null,lastModified=null;
+ let inserted=0,revised=0,unchanged=0,received=0,nulls=0,latestPeriod=null,httpStatus=null,etag=null,lastModified=null,sourceDataLastUpdated=null;
  try{
-  const fetched=await fetchRecords(region);({httpStatus,etag,lastModified}=fetched);received=fetched.records.length;
+  const fetched=await fetchRecords(region);({httpStatus,etag,lastModified,sourceDataLastUpdated}=fetched);received=fetched.records.length;
   const prior=await getExisting(db,regionId);
   const oldHashes=new Map(prior.map(x=>[x.indicator_code+"|"+x.country_code+"|"+x.reference_period,x.payload_hash]));
   const stmts=[];
@@ -76,20 +76,20 @@ async function collectRegion(db,regionId,scheduledFor=now()){
    stmts.push(db.prepare(
     "INSERT INTO observations_current(region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,version,first_seen_at,last_seen_at,source_updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,1,?,?,?) "+
     "ON CONFLICT(indicator_code,country_code,reference_period) DO UPDATE SET region_id=excluded.region_id,country_name=excluded.country_name,value=excluded.value,value_status=excluded.value_status,missing_reason=excluded.missing_reason,version=CASE WHEN observations_current.payload_hash<>excluded.payload_hash THEN observations_current.version+1 ELSE observations_current.version END,payload_hash=excluded.payload_hash,source_raw_json=excluded.source_raw_json,last_seen_at=excluded.last_seen_at,source_updated_at=excluded.source_updated_at"
-   ).bind(row.regionId,row.countryCode,row.countryName,row.indicatorCode,row.referencePeriod,row.value,row.valueStatus,row.missingReason,digest,row.sourceRawJson,started,started,null));
+   ).bind(row.regionId,row.countryCode,row.countryName,row.indicatorCode,row.referencePeriod,row.value,row.valueStatus,row.missingReason,digest,row.sourceRawJson,started,started,sourceDataLastUpdated));
   }
   await batchChunks(db,stmts);
-  await db.prepare("UPDATE source_runs SET finished_at=?,status='success',http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,response_etag=?,response_last_modified=? WHERE run_id=?").bind(now(),httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,etag,lastModified,runId).run();
+  await db.prepare("UPDATE source_runs SET finished_at=?,status='success',http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,response_etag=?,response_last_modified=? WHERE run_id=?").bind(now(),httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,etag,lastModified,runId).run();
   return{runId,regionId,status:"success",rowsReceived:received,newVersions:inserted,revisedVersions:revised,unchangedRows:unchanged,nullRows:nulls,latestReferencePeriod:latestPeriod};
  }catch(error){
   const status=received>0?"partial":"failed";const message=error instanceof Error?error.message.slice(0,500):"Falha não classificada.";
-  await db.prepare("UPDATE source_runs SET finished_at=?,status=?,http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,error_class=?,error_message=? WHERE run_id=?").bind(now(),status,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,error?.name||"Error",message,runId).run();
+  await db.prepare("UPDATE source_runs SET finished_at=?,status=?,http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,error_class=?,error_message=? WHERE run_id=?").bind(now(),status,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,error?.name||"Error",message,runId).run();
   console.error(JSON.stringify({event:"radar_collection_failed",regionId,runId,status,message}));
   return{runId,regionId,status,rowsReceived:received,newVersions:inserted,revisedVersions:revised,error:message};
  }
 }
 async function getLatestRun(db,regionId){
- const run=await db.prepare("SELECT run_id,status,scheduled_for,started_at,finished_at,rows_received,new_versions,revised_versions,unchanged_rows,null_rows,latest_reference_period,error_class,error_message FROM source_runs WHERE region_id=? ORDER BY started_at DESC LIMIT 1").bind(regionId).first();
+ const run=await db.prepare("SELECT run_id,status,scheduled_for,started_at,finished_at,rows_received,new_versions,revised_versions,unchanged_rows,null_rows,latest_reference_period,source_data_last_updated,error_class,error_message FROM source_runs WHERE region_id=? ORDER BY started_at DESC LIMIT 1").bind(regionId).first();
  const ok=await db.prepare("SELECT finished_at FROM source_runs WHERE region_id=? AND status='success' ORDER BY finished_at DESC LIMIT 1").bind(regionId).first();
  return{...(run||{}),last_success_at:ok?.finished_at||null};
 }

@@ -1,0 +1,1 @@
+ALTER TABLE source_runs ADD COLUMN source_data_last_updated TEXT;
