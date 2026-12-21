@@ -1,6 +1,6 @@
-# Demonstrador da Quinta Revolução Industrial — GENIALIDADE
+# Ecossistema Quinta Revolução — GENIALIDADE
 
-Esta pasta contém uma demonstração web estática da visão da Quinta Revolução Industrial GENIALIDADE.
+Esta pasta contém a visão, a documentação organizacional e a demonstração web estática do **Ecossistema Quinta Revolução**, uma iniciativa independente que articula projetos sem absorvê-los. Consulte a [Carta de arquitetura](./ECOSSISTEMA.md) para conhecer as regras de independência, governança e cooperação.
 
 ## O que a página demonstra
 
@@ -56,56 +56,23 @@ Antes de qualquer evolução para agentes reais, deverão existir identidade por
 
 Frase e conceito criados por **Adriano Gomes da Silva**. A frase expressa a passagem da simplicidade para a imaginação, da imaginação para a criação e da criação para soluções que ampliem capacidades humanas. É uma referência conceitual da identidade GENIALIDADE SYSTEM.
 
-## Roteiro científico: quântico e escala atômica
+## Projetos independentes catalogados
 
-Esta trilha é de pesquisa civil, pacífica e educativa. Não descreve capacidades já disponíveis nem promete resultados científicos antes de validação independente.
+A Quinta Revolução mantém uma visão comum do ecossistema, mas os projetos abaixo conservam escopo, documentação, validação e evolução próprios. A inclusão no catálogo não representa incorporação nem integração técnica automática.
 
-### A. Computação quântica
+### Projeto Quântico
+O laboratório em `quantum_lab/` é uma iniciativa computacional independente para estudar fundamentos quânticos, circuitos pequenos, ruído e decoerência por simulação clássica. Não acessa hardware quântico nem representa experimento físico.
 
-1. **Fundamentos:** estudar qubits, superposição, emaranhamento, decoerência, ruído e correção de erros.
-2. **Simulação clássica:** construir notebooks reproduzíveis para circuitos pequenos e comparar resultados com soluções analíticas.
-3. **Avaliação:** documentar limites de escala, custo computacional, precisão, fontes de erro e casos em que métodos clássicos são melhores.
-4. **Experimentos externos:** somente em etapa posterior, avaliar plataformas educacionais ou laboratórios parceiros, com autorização, orçamento e revisão técnica.
-5. **Hardware próprio:** horizonte de longo prazo, condicionado à viabilidade científica, econômica, energética e de segurança.
+Consulte o [README do Projeto Quântico](../quantum_lab/README.md), o [roteiro do laboratório](../quantum_lab/ROADMAP.md) e o [painel didático](../quantum_lab/dashboard.html).
 
-### B. Ciência em escala atômica
+### Escala Atômica
+O laboratório em `atomic_lab/` é uma iniciativa independente de modelagem didática. A cadeia harmônica 1D atual é um modelo clássico idealizado, útil para estudar modos normais; não representa estrutura eletrônica nem propriedades medidas de materiais reais.
 
-1. **Base teórica:** estrutura da matéria, ligações químicas, propriedades eletrônicas e fundamentos de materiais.
-2. **Modelagem:** simulações computacionais de materiais e moléculas com conjuntos de dados e métodos documentados.
-3. **Caracterização:** estudar técnicas científicas como difração, espectroscopia e microscopia em contexto acadêmico e laboratorial.
-4. **Validação experimental:** dependerá de laboratório apropriado, profissionais qualificados, protocolos de segurança e revisão independente.
-5. **Aplicações civis:** priorizar materiais mais eficientes, sensores, energia, saúde, água, agricultura e redução de impacto ambiental.
+Consulte a [documentação de Escala Atômica](../atomic_lab/README.md).
 
-### C. Critérios de maturidade
+### Cooperação entre projetos
+A Quinta Revolução pode oferecer catálogo, documentação comum e pontos de conexão. Qualquer integração entre códigos, dados, agentes ou serviços dependerá de especificação explícita, autorização dos responsáveis, revisão, testes e limites de segurança próprios.
 
-Cada entrega deverá registrar: hipótese, método, dados de entrada, versão do software, ambiente, resultados, limitações, riscos e possibilidade de reprodução. Uma simulação não será apresentada como experimento físico; uma demonstração não será apresentada como produto operacional.
+**Estado técnico:** os módulos estão em diretórios separados no mesmo repositório GitHub. Ainda não foram migrados para repositórios Git independentes. A separação de repositórios será uma etapa própria, caso seja aprovada, preservando histórico e testes.
 
-| Etapa | Evidência mínima |
-|---|---|
-| Conceito | pergunta de pesquisa e revisão bibliográfica |
-| Modelo | código/notebook reproduzível e testes |
-| Protótipo | resultados medidos em ambiente controlado |
-| Validação | revisão independente e comparação com referências |
-| Aplicação | segurança, manutenção, custo e impacto avaliados |
-
-### D. Regras permanentes
-
-- Finalidade exclusivamente civil, pacífica e educativa.
-- Sem desenvolvimento de armas ou orientação para uso militar.
-- Nenhuma conexão com máquinas, instalações ou equipamentos físicos sem projeto, autorização e salvaguardas específicas.
-- Dados, resultados e limitações devem ser documentados; resultados simulados devem ser identificados como simulados.
-- Revisão humana e avaliação de segurança antes de qualquer etapa experimental.
-
-
-
-## Laboratório computacional quântico — primeira entrega
-
-Foi iniciado um módulo didático em `quantum_lab/`, com implementação clássica de estados de poucos qubits, portas X e H, porta CNOT, probabilidades de medição e construção de um estado de Bell ideal. O módulo não acessa hardware quântico e não representa experimento físico.
-
-Os testes automatizados correspondentes estão em `tests/test_quantum_basics.py`. Para executar na raiz do repositório:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-A documentação e os limites do simulador estão em [quantum_lab/README.md](../quantum_lab/README.md). Esta primeira entrega cria uma base reproduzível para estudar fundamentos antes de avançar para ruído, decoerência e modelos de materiais em escala atômica.
+Todos os projetos seguem finalidade exclusivamente civil, pacífica e educativa. Simulações devem permanecer identificadas como simulações, sem alegações de validação experimental.
