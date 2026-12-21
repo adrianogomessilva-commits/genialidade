@@ -357,3 +357,53 @@ O Radar deve mapear como cada jurisdição aplica normas contábeis e de auditor
 A proposta é buscar um núcleo comum interoperável, com reconhecimento das diferenças legais locais e implementação gradual. Não se deve afirmar que todos os países já adotam as mesmas regras nem que toda empresa, independentemente do porte, está hoje sujeita à auditoria externa obrigatória.
 
 **Princípio orientador:** toda empresa deve ser responsável por manter registros íntegros e controles adequados; o grau de divulgação pública, auditoria independente e supervisão deve crescer conforme porte, risco, impacto e interesse público.
+
+
+## 15. Estudo de caso: Lehman Brothers e a aparência de solidez financeira (2008)
+
+### 15.1. O que o caso demonstra
+
+A falência do Lehman Brothers, em setembro de 2008, é um estudo de caso sobre alavancagem, ativos ilíquidos, fragilidade de financiamento, divulgação contábil e perda de confiança. Não deve ser reduzida à explicação de que uma única manobra contábil causou toda a crise financeira global: a crise teve causas interligadas e mais amplas.
+
+### 15.2. Repo 105 e apresentação do balanço
+
+Segundo o depoimento da SEC sobre o relatório do examinador da falência, o Lehman utilizou operações denominadas Repo 105, tratadas contabilmente como vendas, para retirar temporariamente dezenas de bilhões de dólares em ativos do balanço perto do encerramento de períodos de divulgação e reduzir a alavancagem reportada. O relatório do examinador apontou que a prática não foi divulgada adequadamente nas demonstrações financeiras públicas. A SEC declarou que seus supervisores não conheciam o uso dessas operações e que dependiam da integridade das informações fornecidas pela administração e sujeitas a auditoria ou revisão.
+
+Fontes primárias:
+- SEC, depoimento de 20/04/2010: https://www.sec.gov/newsroom/speeches-statements/ts042010mls-testimony-concerning-lehman-brothers-examiners-report
+- Financial Crisis Inquiry Commission, conclusões: https://fcic.law.stanford.edu/report/conclusions
+- Federal Reserve, lições da falência do Lehman: https://www.federalreserve.gov/newsevents/testimony/bernanke20100420a.htm
+
+### 15.3. A crise de liquidez e a perda de confiança
+
+A instituição também enfrentava exposição a ativos imobiliários e outros ativos difíceis de vender ou financiar, elevada alavancagem e dependência de financiamento de curto prazo. A SEC relatou que, quando contrapartes e entidades de compensação passaram a exigir mais garantias e reduzir financiamento, a liquidez se deteriorou rapidamente. A instituição entrou com pedido de falência em 15 de setembro de 2008.
+
+O caso evidencia que:
+- lucro contábil não equivale a caixa disponível;
+- patrimônio declarado não garante capacidade de pagamento imediata;
+- ativos registrados podem perder liquidez ou valor em condições de estresse;
+- operações temporárias próximas ao fechamento do balanço podem distorcer a percepção de alavancagem;
+- auditoria e supervisão precisam examinar substância econômica, não apenas a forma jurídica ou a fotografia de uma data;
+- a confiança pode desaparecer rapidamente quando credores deixam de renovar financiamento.
+
+### 15.4. Salvaguardas propostas pelo Radar Global
+
+O padrão internacional de transparência empresarial deve estudar:
+1. divulgação de indicadores de liquidez em mais de uma data, incluindo médias e oscilações relevantes, não apenas o saldo no fechamento do trimestre;
+2. reconciliação entre lucro, fluxo de caixa operacional, dívida, vencimentos e ativos efetivamente líquidos;
+3. divulgação compreensível de operações de recompra, financiamento garantido, transferências de ativos, entidades fora do balanço e obrigações contingentes materiais;
+4. análise da substância econômica das operações e de transações com partes relacionadas;
+5. testes de estresse independentes sobre saques, chamadas de margem, perda de financiamento e desvalorização de ativos;
+6. auditoria externa independente, com acesso a evidências e comunicação de deficiências materiais aos órgãos competentes;
+7. supervisão prudencial contínua de instituições sistêmicas, com troca de informações entre autoridades;
+8. proteção a denunciantes e investigação de sinais de manipulação, sem presumir culpa antes da apuração;
+9. divulgação tempestiva de fatos materiais e correção pública de informações incorretas;
+10. planos de recuperação e resolução para reduzir contágio e proteger funções essenciais.
+
+### 15.5. Confiança, informação e contágio
+
+A confiança é parte da infraestrutura dos mercados. Informações falsas, incompletas ou enganosas podem levar investidores e credores a precificar riscos de forma errada. Quando a divergência entre a situação real e a divulgada é descoberta, a correção abrupta pode provocar retirada de recursos, aumento de spreads, queda de preços e contágio para instituições conectadas.
+
+O Radar deve distinguir três fenômenos: (a) fraude ou distorção informacional comprovada; (b) incerteza legítima sobre avaliação e liquidez; (c) rumor ou especulação sem comprovação. Os três podem afetar a confiança, mas exigem respostas diferentes. Não se deve chamar uma empresa de fraudulenta sem evidências e apuração apropriada.
+
+**Regra de prevenção:** não basta auditar se os números fecham; é necessário verificar se representam a realidade econômica, se os riscos e obrigações relevantes foram revelados e se a instituição consegue honrar compromissos sob condições adversas.
