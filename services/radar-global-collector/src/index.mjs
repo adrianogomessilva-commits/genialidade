@@ -13,7 +13,7 @@ export function classifyFreshness(run,nowMs=Date.now()){
 }
 export function normalizeObservation(record,regionId,country){
  const period=String(record?.date??"");
- if(!/^\\d{4}$/.test(period))throw new Error("Período anual inválido recebido da fonte.");
+ if(!/^\d{4}$/.test(period))throw new Error("Período anual inválido recebido da fonte.");
  const code=record?.indicator?.id;
  if(!INDICATOR_BY_CODE[code])throw new Error("Indicador fora do catálogo permitido.");
  const value=record.value===null||record.value===undefined?null:Number(record.value);

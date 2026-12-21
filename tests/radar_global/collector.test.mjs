@@ -10,3 +10,5 @@ test("normalizes annual numeric source value",()=>{const r=normalizeObservation(
 test("keeps source null as unavailable, not zero",()=>{const r=normalizeObservation({date:"2024",value:null,indicator:{id:"FP.CPI.TOTL.ZG"}},"brazil",{code:"BRA",name:"Brasil"});assert.equal(r.value,null);assert.equal(r.valueStatus,"not_available");assert.ok(r.missingReason);});
 test("rejects indicator outside source catalog",()=>assert.throws(()=>normalizeObservation({date:"2024",value:1,indicator:{id:"UNKNOWN"}},"brazil",{code:"BRA",name:"Brasil"})));
 test("regional coverage is explicit and uses annual series",()=>{assert.deepEqual(REGIONS.map(x=>x.id),["asia","europe","usa","brazil"]);assert.equal(INDICATORS.length,3);assert.ok(INDICATORS.every(x=>x.frequency==="annual"));assert.deepEqual(Object.values(CRON_JOBS).sort(),["americas","consolidate","europe","asia"].sort());});
+
+test("rejects malformed reference periods",()=>{assert.throws(()=>normalizeObservation({date:"20XX",value:1,indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"}));});
