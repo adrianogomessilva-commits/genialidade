@@ -10,6 +10,16 @@
 
 Abra a [página do Radar de Impacto Global](./index.html) para acompanhar como falas, decisões e ações de líderes podem afetar as economias e como verificaremos os efeitos.
 
+## Índice principal do Radar Global
+
+1. [A Era do Gelo das Criptomoedas](./index.html#cripto)
+2. [A Era do Gelo da Economia Mundial](./index.html#economia)
+3. [Relação entre as duas crises](./RELACAO-CRIPTO-ECONOMIA.md)
+4. [Manchete de investigação: possível crise maior que 1929 — fato, atribuição ou cenário possível?](./index.html#manchete)
+5. [Radar de decisões públicas e autoridades](./MONITORAMENTO-DE-DECLARACOES.md)
+
+A página visual reúne as duas frentes, os canais possíveis de transmissão, a comparação histórica com 1929 e a distinção entre fatos, hipóteses e cenários.
+
 ## Pergunta central
 
 Estamos entrando em uma “Era do Gelo” na economia mundial, no mercado de criptoativos e na inteligência artificial — ou as narrativas de colapso misturam sinais reais, cenários extremos e exageros?
@@ -50,6 +60,7 @@ As três frentes serão estudadas em conjunto quando houver mecanismos verificá
 ## Estrutura
 
 - [Pesquisa inicial e quadro de evidências](PESQUISA-INICIAL-2026-12-21.md)
+- [Relação entre a Era do Gelo Cripto e a Era do Gelo da Economia Mundial](RELACAO-CRIPTO-ECONOMIA.md)
 - [Metodologia e critérios de classificação](METODOLOGIA.md)
 - [Plano de trabalho e indicadores](PLANO-DE-TRABALHO.md)
 - [Registro de fontes](FONTES.md)
