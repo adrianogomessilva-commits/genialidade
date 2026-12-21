@@ -407,3 +407,75 @@ A confiança é parte da infraestrutura dos mercados. Informações falsas, inco
 O Radar deve distinguir três fenômenos: (a) fraude ou distorção informacional comprovada; (b) incerteza legítima sobre avaliação e liquidez; (c) rumor ou especulação sem comprovação. Os três podem afetar a confiança, mas exigem respostas diferentes. Não se deve chamar uma empresa de fraudulenta sem evidências e apuração apropriada.
 
 **Regra de prevenção:** não basta auditar se os números fecham; é necessário verificar se representam a realidade econômica, se os riscos e obrigações relevantes foram revelados e se a instituição consegue honrar compromissos sob condições adversas.
+
+
+## 16. Globalização, interdependência e transmissão de crises
+
+### 16.1. Benefícios e vulnerabilidades da conexão global
+
+A integração internacional permite comércio, investimento, financiamento, diversificação, inovação e compartilhamento de tecnologia. A mesma integração cria canais pelos quais perdas, falta de liquidez, interrupções e perda de confiança podem atravessar fronteiras. A conexão internacional não é, por si só, a causa de uma crise: a vulnerabilidade surge quando interdependências, concentração, alavancagem, descasamentos de prazo/moeda e controles insuficientes não são reconhecidos ou administrados.
+
+A Comissão de Inquérito da Crise Financeira dos EUA registrou que perdas em hipotecas e títulos relacionados afetaram instituições e mercados em diversos países; a falta de transparência dos balanços e a rede de interconexões contribuíram para o congelamento do crédito. O Banco de Compensações Internacionais (BIS) documentou como o financiamento transfronteiriço, a dependência de financiamento de curto prazo e a incerteza sobre exposições e perdas transmitiram tensões entre mercados e moedas.
+
+### 16.2. Canais de transmissão a monitorar
+
+1. **Contrapartes:** uma instituição deixa de pagar; credores, seguradoras, fundos e parceiros registram perdas ou precisam buscar liquidez.
+2. **Financiamento de curto prazo:** credores deixam de renovar empréstimos ou linhas; a instituição vende ativos rapidamente ou reduz crédito.
+3. **Garantias e chamadas de margem:** queda no valor dos ativos gera exigência adicional de colateral e vendas forçadas.
+4. **Exposições cruzadas:** empréstimos, títulos, derivativos, garantias e fundos conectam balanços de instituições e países.
+5. **Fundos e resgates:** saques simultâneos podem forçar vendas e pressionar preços e liquidez.
+6. **Comércio e cadeias de suprimento:** falta de crédito, energia, componentes ou demanda afeta produção, emprego e receitas.
+7. **Confiança e informação:** incerteza sobre quem está exposto pode ampliar spreads, reduzir financiamento e produzir reações defensivas.
+8. **Infraestruturas essenciais:** falhas em pagamentos, liquidação, telecomunicações ou serviços digitais podem interromper operações financeiras e econômicas.
+
+### 16.3. Mapa de risco sistêmico
+
+Para cada instituição, mercado ou setor material, o Radar deve procurar identificar:
+- exposições diretas e indiretas, nacionais e internacionais;
+- dependência de poucos credores, fornecedores, clientes ou fontes de financiamento;
+- concentração por país, moeda, setor e contraparte;
+- vencimentos de ativos e passivos e descasamentos de prazo;
+- ativos líquidos disponíveis e ativos comprometidos como garantia;
+- obrigações contingentes e exposições fora do balanço;
+- dependência de mercados que podem deixar de funcionar sob estresse;
+- capacidade de substituição, continuidade e resolução ordenada.
+
+O mapa deve mostrar o que é conhecido, o que é estimado, o que está indisponível e o grau de confiança. Não inferir exposições privadas a partir de rumores ou dados incompletos.
+
+### 16.4. Indicadores de alerta antecipado
+
+Acompanhar em conjunto, sem tratar qualquer indicador isolado como prova de insolvência:
+- spreads de crédito e custo de financiamento;
+- volumes e condições de financiamento interbancário e atacadista;
+- saídas de depósitos e resgates, quando dados oficiais estiverem disponíveis;
+- liquidez, profundidade, spreads e volatilidade dos mercados;
+- chamadas de margem e condições de colateral, quando divulgadas;
+- concentração de exposições e dependência de financiamento de curto prazo;
+- inadimplência, provisões, perdas realizadas e não realizadas;
+- diferenças persistentes entre lucro contábil e fluxo de caixa;
+- revisões de demonstrações, ressalvas de auditoria e atrasos de divulgação;
+- restrições de crédito, falhas de pagamento e interrupções operacionais.
+
+Cada sinal deve ter fonte, data, frequência, metodologia, histórico, limiar de atenção e limitações. Alertas não são previsões certas nem acusações contra instituições.
+
+### 16.5. Resiliência e contenção
+
+As medidas a avaliar incluem supervisão prudencial baseada em risco, capital e liquidez adequados, testes de estresse, planos de contingência, auditoria independente, divulgação de exposições materiais, mecanismos de resolução, continuidade de pagamentos e cooperação entre autoridades de diferentes países. A resposta deve ser proporcional ao risco e preservar funções essenciais, sem garantir socorro automático a acionistas ou administradores.
+
+### 16.6. Protocolo de análise de um possível contágio
+
+Para cada episódio:
+1. estabelecer o evento inicial e a cronologia confirmada;
+2. identificar instituições, mercados e países diretamente expostos;
+3. separar exposição direta, exposição indireta e mera correlação;
+4. verificar se o canal de transmissão efetivamente operou;
+5. medir efeitos observados em financiamento, liquidez, crédito, comércio e emprego;
+6. registrar respostas de autoridades e instituições;
+7. acompanhar duração, contenção, perdas, recuperação e efeitos residuais;
+8. publicar incertezas, hipóteses alternativas e evidências que contradigam a hipótese de contágio.
+
+### 16.7. Conclusão operacional
+
+A crise de 2007–2009 começou em um segmento do mercado imobiliário dos Estados Unidos e se transformou em crise financeira global por meio de exposições, financiamento e confiança interligados. Isso não significa que toda dificuldade local se tornará mundial. O Radar deve identificar as condições que tornam a transmissão provável, os amortecedores que podem contê-la e as evidências de que o contágio ocorreu ou não.
+
+**Princípio orientador:** uma economia global resiliente precisa de transparência verificável, supervisão compatível com o risco, dados oportunos e cooperação transfronteiriça. A meta é reduzir pontos cegos e limitar a propagação de choques, não eliminar o comércio ou a integração internacional.
