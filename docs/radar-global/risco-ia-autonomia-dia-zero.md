@@ -148,3 +148,109 @@ O princípio aproveitável é: desempenho declarado precisa de método de teste,
 **Regra de interpretação:** precisão não é sinônimo de segurança; confiabilidade não é ausência absoluta de falhas; certificação não substitui monitoramento contínuo. O RADAR deve procurar evidências de desempenho, limites, falhas, correções e recuperação.
 
 **Aplicação prioritária:** agentes de IA, provedores de nuvem, energia, telecomunicações, sistemas financeiros, água, saúde e logística. A abordagem será civil, preventiva e não operacional para ataques.
+
+
+## 12. Índice da Desinformação, da Especulação e da Integridade Informacional
+
+### 12.1. Objetivo e nome de trabalho
+
+O RADAR passa a acompanhar um indicador denominado **Índice da Desinformação, da Especulação e da Integridade Informacional (IDEI)**. O nome mantém explícito o fenômeno investigado, mas a metodologia não presume que toda especulação seja fraude ou que toda informação não confirmada seja falsa.
+
+O índice mede a qualidade, o contexto, o tempo e os efeitos da informação econômica e financeira em circulação — inclusive quando uma narrativa, um rumor ou uma interpretação precipitada pode amplificar volatilidade, medo, euforia ou decisões coletivas. Ele não mede “a verdade” de uma pessoa, não acusa agentes sem prova e não deve ser usado como recomendação de investimento.
+
+### 12.2. Princípio: transparência responsável, não silêncio nem exposição indiscriminada
+
+A pergunta “publicar ou preservar?” será respondida conforme a natureza da informação, o interesse público, a confiabilidade e as regras legais aplicáveis:
+
+- **Publicar com contexto:** fatos confirmados e relevantes para o público, com fonte, horário, escala, limitações e explicações alternativas.
+- **Aguardar confirmação:** alegações frágeis, atribuições incertas de carteiras/endereço, interpretações de intenção e informações sem fonte verificável. Pode-se informar que há rumor em circulação, se isso for relevante para explicar a volatilidade, deixando claro que não foi confirmado e sem amplificá-lo desnecessariamente.
+- **Preservar temporariamente / restringir acesso:** dados pessoais, credenciais, informações privadas, dados obtidos indevidamente, detalhes que exponham pessoas a risco ou informação sujeita a embargo, sigilo legal ou dever de confidencialidade.
+- **Comunicar às autoridades ou canais apropriados:** indícios concretos de fraude, manipulação, vazamento, uso de informação privilegiada ou ameaça a serviço essencial. A comunicação deve preservar evidências e respeitar o devido processo.
+- **Divulgar conforme obrigação regulatória:** fatos relevantes e informações privilegiadas devem seguir os canais, prazos e regras da jurisdição e do mercado aplicável. O RADAR não substituirá o regulador, a empresa emissora, a bolsa ou o aconselhamento jurídico.
+
+A preservação de informação sensível não deve servir para encobrir risco material ao público. Da mesma forma, o interesse público não justifica expor dados pessoais, divulgar acusações não verificadas ou publicar detalhes capazes de facilitar abuso.
+
+### 12.3. Exemplo: grande movimentação de uma “baleia” cripto
+
+Uma transferência de grande valor observada em blockchain pode ser um **fato on-chain confirmado**, mas a identidade do controlador, a finalidade e o efeito futuro podem continuar desconhecidos.
+
+O registro deve separar:
+
+1. **Evento observável:** endereço, ativo, montante aproximado, rede, horário e hash/transação, quando a divulgação for necessária e segura.
+2. **Atribuição:** quem supostamente controla a carteira — somente como atribuição, salvo confirmação robusta.
+3. **Interpretação:** transferência entre carteiras próprias, custódia, exchange, garantia, liquidação, investimento ou venda — hipóteses concorrentes, não fatos automáticos.
+4. **Efeito observado:** volume, liquidez, spread, profundidade, volatilidade e preço antes/depois, com janela temporal declarada.
+5. **Causalidade:** só atribuir movimento de preço à transação quando houver evidência suficiente; coincidência temporal não prova causa.
+6. **Risco de amplificação:** verificar se manchetes, influenciadores ou publicações sem contexto converteram uma transferência ambígua em narrativa de pânico ou euforia.
+
+Uma grande movimentação não será classificada automaticamente como venda, compra, fuga de capital, manipulação ou sinal de informação privilegiada. Uma compra ou investimento anunciado também não será automaticamente chamado de “boa notícia”: é preciso avaliar origem, natureza, compromisso efetivo, risco, impacto e se houve execução.
+
+### 12.4. Dimensões do IDEI
+
+O índice terá painéis separados, sem esconder diferenças relevantes em uma única nota:
+
+- **Qualidade da fonte:** origem primária, autoria identificada, histórico de correções, documentação e independência.
+- **Verificabilidade:** dados reproduzíveis, evidência documental, confirmação independente e limitações.
+- **Contexto e completude:** escala relativa, comparação histórica, explicações alternativas e informações omitidas.
+- **Temporalidade:** horário do evento versus horário da publicação, informação antiga reapresentada como nova, vazamento, embargo e divulgação prematura.
+- **Propagação:** velocidade, alcance, repetição, cópias sem fonte e mudanças de narrativa.
+- **Correção:** tempo até retificação, destaque dado à correção e persistência do conteúdo falso ou incompleto.
+- **Pressão especulativa:** mudanças em volatilidade, volume, spreads, profundidade, liquidez e posições alavancadas em torno do evento.
+- **Assimetria informacional:** indícios verificáveis de acesso desigual, divulgação seletiva ou possível uso de informação privilegiada.
+- **Impacto real:** consequências observadas em consumidores, empresas, crédito, pagamentos, emprego, poupança e serviços essenciais.
+
+A metodologia deverá publicar indicadores individuais, período, cobertura, fontes, incerteza e limitações. Não produzirá um “placar de culpados” nem atribuirá intenção a partir de correlação.
+
+### 12.5. Protocolo de classificação de notícias e alegações
+
+Cada item receberá um estado editorial:
+
+- **Confirmado:** sustentado por fonte primária ou confirmação independente suficiente.
+- **Parcialmente confirmado:** evento real, mas magnitude, identidade, causa ou consequência ainda incertas.
+- **Atribuído:** declaração ou interpretação identificada, sem validação independente.
+- **Não verificado:** evidência insuficiente; não deve ser apresentado como fato.
+- **Contradito / corrigido:** evidência confiável contradiz o relato ou houve retificação.
+- **Falso ou enganoso:** somente quando a falsidade ou distorção puder ser demonstrada.
+- **Em apuração:** investigação em curso; não antecipar conclusão.
+
+Toda publicação deve separar **o que aconteceu**, **o que se sabe**, **o que não se sabe**, **o que é interpretação** e **o que poderia acontecer**.
+
+### 12.6. Protocolo de publicação e proteção contra pânico
+
+Antes de publicar um alerta econômico ou cripto, verificar:
+
+1. A fonte é identificável e competente para o fato alegado?
+2. O horário do evento foi separado do horário da notícia?
+3. O dado é novo ou está sendo reciclado?
+4. Há confirmação independente ou documento primário?
+5. O título descreve o fato ou exagera uma interpretação?
+6. Foram incluídas explicações alternativas e limitações?
+7. A publicação expõe dados pessoais ou atribui uma carteira a alguém sem base?
+8. Há risco de amplificação desnecessária, manipulação ou corrida?
+9. Existe obrigação legal/regulatória de divulgar imediatamente por canal próprio?
+10. Como e quando será publicada uma correção se surgirem novos dados?
+
+Não atrasar informação material cuja divulgação seja legalmente obrigatória. Não divulgar rumor como fato para “alertar” o público. Não ocultar informação confirmada apenas para evitar reação de mercado. O objetivo é informar com precisão e proporcionalidade.
+
+### 12.7. Informação privilegiada, manipulação e conflitos de interesse
+
+Movimentos que antecedem anúncios, decisões monetárias ou eventos relevantes podem justificar investigação, mas não demonstram, isoladamente, uso de informação privilegiada. O RADAR registrará cronologia, fontes, padrões anormais e documentos públicos, sem identificar culpados ou inferir intenção sem evidência.
+
+Distinguir:
+- operação legal baseada em análise pública;
+- transação legítima por necessidade de liquidez, custódia ou gestão de risco;
+- divulgação seletiva ou vazamento potencial;
+- suspeita de manipulação de mercado;
+- uso de informação privilegiada confirmado por investigação ou decisão competente.
+
+Considerar jurisdição, ativo, tipo de mercado e regras aplicáveis. Encaminhar suspeitas fundamentadas às autoridades competentes; não realizar acusações públicas sem prova.
+
+### 12.8. Método de avaliação e limites
+
+O IDEI será apresentado como painel de indicadores e níveis qualitativos, com metodologia pública. Qualquer pontuação experimental deverá informar escala, pesos, dados ausentes, sensibilidade e intervalo de incerteza. Não comparar países, empresas ou pessoas sem dados comparáveis e contexto.
+
+Para estudar impacto, usar janelas antes/depois e grupos de comparação quando viável; controlar notícias concorrentes, liquidez, horário, dados macroeconômicos e condições gerais de mercado. Distinguir correlação, contribuição plausível e causalidade demonstrada. Registrar também casos em que uma notícia foi corrigida rapidamente, não gerou contágio ou não alterou o mercado.
+
+### 12.9. Resultado esperado
+
+O IDEI deverá ajudar o público a distinguir informação confirmada de rumor, investimento de transferência operacional, volatilidade de deterioração estrutural e alerta legítimo de narrativa alarmista. A meta é aumentar a qualidade da informação e reduzir danos provocados por desinformação e interpretações precipitadas — sem censura indiscriminada, sem ocultação de fatos materiais e sem transformar o RADAR em ferramenta de negociação.
