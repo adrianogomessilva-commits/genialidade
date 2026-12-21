@@ -165,3 +165,8 @@ O contrato estrutural de cada ligação está em [schemas/radar-global/shock-lin
 O contrato exige mecanismo, classe de evidência, limitações e explicações alternativas. Ligações classificadas como observação ou evidência corroborada precisam de fonte, período de referência e cobertura. Uma ligação marcada como sustentada exige evidência e revisão humana registrada. Hipóteses e cenários não podem receber o estado sustentado.
 
 A validação JSON Schema 2020-12 verifica apenas a estrutura. Não autentica fontes, não comprova a qualidade da evidência e não demonstra causalidade. O teste usa referências sintéticas e não representa dados reais.
+
+
+## 12. Exemplo mínimo para desenvolvimento
+
+O arquivo [shock-link-conceptual.json](../../examples/radar-global/shock-link-conceptual.json) demonstra uma ligação conceitual entre condições de crédito e atividade econômica. É um exemplo sintético, com estado `not_collected`, sem observações reais e sem afirmação causal. O teste automatizado carrega esse arquivo e verifica sua conformidade com o contrato JSON Schema.
