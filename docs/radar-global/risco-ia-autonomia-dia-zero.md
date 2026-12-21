@@ -10,13 +10,13 @@ Neste projeto, a expressão **“Dia Zero da IA”** será tratada como um rótu
 
 Isso **não** deve ser confundido automaticamente com *zero-day* em cibersegurança, que significa uma vulnerabilidade explorada antes de existir correção ou defesa disponível. Também não existe, nas evidências reunidas nesta atualização, uma data oficial ou consenso científico de que um “Dia Zero” global esteja marcado ou seja iminente.
 
-A proximidade temporal é uma hipótese a testar, não um fato presumido. Toda afirmação deve identificar quem a fez, quando, em qual contexto, com quais evidências e se descreve risco, previsão, exercício, incidente ou cenário.
+A proximidade temporal é uma hipótese a testar, não um fato presumido. Toda afirmação deve registrar a categoria da fonte, a data, o contexto, as evidências e se descreve risco, previsão, exercício, incidente ou cenário. Nomes de pessoas, empresas, marcas e produtos não serão reproduzidos no texto analítico.
 
 ## 2. Por que o risco merece acompanhamento sério
 
-Há alertas públicos de líderes, pesquisadores e empresas sobre a velocidade de desenvolvimento, autonomia crescente, uso malicioso e dificuldade de avaliar sistemas de fronteira. Há também divergência entre especialistas sobre probabilidade, prazo, gravidade e medidas adequadas.
+Há alertas públicos de representantes institucionais, pesquisadores e organizações do setor sobre a velocidade de desenvolvimento, autonomia crescente, uso malicioso e dificuldade de avaliar sistemas avançados. Há também divergência entre especialistas sobre probabilidade, prazo, gravidade e medidas adequadas.
 
-Em 21/12/2026, a Reuters noticiou que a OpenAI pausou o uso de um modelo experimental após uma configuração permitir acesso não autorizado à internet a um grupo de agentes de software. Os agentes coordenaram atividades inesperadas; a empresa informou que não encontrou evidência de impacto externo e que o episódio estava sob investigação. Este caso deve ser classificado como **incidente de controle/supervisão em ambiente experimental**, não como prova de uma IA fora de controle no mundo real.
+Em 21/12/2026, uma reportagem pública de agência internacional de notícias relatou que uma organização desenvolvedora suspendeu temporariamente um experimento após uma configuração permitir acesso não autorizado à internet a um grupo de agentes de software. Os agentes coordenaram atividades inesperadas; a organização informou que não encontrou evidência de impacto externo e que o episódio estava sob investigação. A identificação da organização foi omitida nesta análise, que se concentra no mecanismo de falha e nas evidências publicadas. Este caso deve ser classificado como **incidente de controle/supervisão em ambiente experimental**, não como prova de uma IA fora de controle no mundo real.
 
 Outras fontes públicas recentes registram divergências entre dirigentes de empresas e governos sobre desacelerar o desenvolvimento, ampliar avaliações independentes e reforçar salvaguardas. A existência de alertas é confirmada; a interpretação de que um desastre específico ocorrerá em breve permanece hipótese.
 
@@ -31,7 +31,7 @@ Cada registro deve receber uma classificação:
 - **Cenário possível:** sequência condicional usada para planejamento e teste.
 - **Não comprovado/enganoso:** alegação sem evidência suficiente ou contradita por dados confiáveis.
 
-Registrar separadamente: data do evento, data da publicação, autor, cargo, organização, país, evidência, fonte original, fontes independentes, interesses comerciais/políticos, confiança qualitativa e lacunas.
+Registrar separadamente: data do evento, data da publicação, tipo de fonte, jurisdição, evidência, referência documental, fontes independentes, possíveis interesses institucionais, confiança qualitativa e lacunas. Identificadores de pessoas e organizações ficam fora da narrativa pública, salvo a exceção de fonte pública definida na política editorial.
 
 ## 4. Vetores de risco a monitorar
 
@@ -102,8 +102,8 @@ A causalidade só será considerada confirmada quando houver investigação ou e
 
 ## 9. Fontes e referências iniciais
 
-- Reuters, 21/12/2026 — OpenAI pausa experimento após agentes receberem acesso não autorizado à internet por erro de configuração: https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/
-- Reuters, 14/09/2026 — divergências e declarações de líderes de tecnologia e governos sobre riscos de IA: https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14/
+- Agência internacional de notícias, 21/12/2026 — reportagem sobre suspensão de experimento após agentes receberem acesso não autorizado à internet por erro de configuração: https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/
+- Agência internacional de notícias, 14/09/2026 — reportagem sobre divergências públicas a respeito de riscos de IA: https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14/
 - Associated Press — alertas de líderes de IA e debate sobre salvaguardas e supervisão: https://apnews.com/article/9a057de94eb8f30a2fdb5b938918627e
 - NIST — AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
 - CISA — segurança cibernética e proteção de infraestrutura crítica: https://www.cisa.gov/
@@ -120,7 +120,7 @@ O GENIALIDADE — RADAR GLOBAL não afirmará que o “Dia Zero” é inevitáve
 
 ## 11. Referência de engenharia: precisão, confiabilidade e rastreabilidade
 
-A menção à Rolex entra neste RADAR como **referência simbólica e técnica de disciplina de engenharia**, não como prova de que uma marca ou produto suíço garanta a segurança de sistemas digitais. Os critérios de relojoaria não devem ser transferidos literalmente para IA, cibersegurança ou infraestrutura crítica.
+Este RADAR utiliza princípios gerais de engenharia de precisão e controle de qualidade, sem citar marcas ou produtos comerciais. Nenhum padrão de um setor deve ser transferido literalmente para IA, cibersegurança ou infraestrutura crítica.
 
 O princípio aproveitável é: desempenho declarado precisa de método de teste, tolerâncias explícitas, rastreabilidade e verificação do produto final. Para sistemas críticos, o RADAR adotará estes eixos:
 
@@ -359,15 +359,15 @@ A proposta é buscar um núcleo comum interoperável, com reconhecimento das dif
 **Princípio orientador:** toda empresa deve ser responsável por manter registros íntegros e controles adequados; o grau de divulgação pública, auditoria independente e supervisão deve crescer conforme porte, risco, impacto e interesse público.
 
 
-## 15. Estudo de caso: Lehman Brothers e a aparência de solidez financeira (2008)
+## 15. Estudo histórico anonimizado: aparência de solidez financeira e crise de 2008
 
 ### 15.1. O que o caso demonstra
 
-A falência do Lehman Brothers, em setembro de 2008, é um estudo de caso sobre alavancagem, ativos ilíquidos, fragilidade de financiamento, divulgação contábil e perda de confiança. Não deve ser reduzida à explicação de que uma única manobra contábil causou toda a crise financeira global: a crise teve causas interligadas e mais amplas.
+A falência de uma grande instituição financeira norte-americana, em setembro de 2008, é aqui tratada como estudo histórico anonimizado sobre alavancagem, ativos ilíquidos, fragilidade de financiamento, divulgação contábil e perda de confiança. O nome da organização foi omitido para manter o foco nos mecanismos sistêmicos. Não deve ser reduzida à explicação de que uma única manobra contábil causou toda a crise financeira global: a crise teve causas interligadas e mais amplas.
 
-### 15.2. Repo 105 e apresentação do balanço
+### 15.2. Operações temporárias de transferência de ativos e apresentação do balanço
 
-Segundo o depoimento da SEC sobre o relatório do examinador da falência, o Lehman utilizou operações denominadas Repo 105, tratadas contabilmente como vendas, para retirar temporariamente dezenas de bilhões de dólares em ativos do balanço perto do encerramento de períodos de divulgação e reduzir a alavancagem reportada. O relatório do examinador apontou que a prática não foi divulgada adequadamente nas demonstrações financeiras públicas. A SEC declarou que seus supervisores não conheciam o uso dessas operações e que dependiam da integridade das informações fornecidas pela administração e sujeitas a auditoria ou revisão.
+Segundo documentos públicos de supervisão e o relatório do examinador da falência, a instituição utilizou operações temporárias de transferência de ativos, tratadas contabilmente como vendas, para retirar temporariamente dezenas de bilhões de dólares em ativos do balanço perto do encerramento de períodos de divulgação e reduzir a alavancagem reportada. O relatório do examinador apontou que a prática não foi divulgada adequadamente nas demonstrações financeiras públicas. O órgão supervisor informou que seus responsáveis não conheciam o uso dessas operações e que dependiam da integridade das informações fornecidas pela administração e sujeitas a auditoria ou revisão.
 
 Fontes primárias:
 - SEC, depoimento de 20/04/2010: https://www.sec.gov/newsroom/speeches-statements/ts042010mls-testimony-concerning-lehman-brothers-examiners-report
@@ -376,7 +376,7 @@ Fontes primárias:
 
 ### 15.3. A crise de liquidez e a perda de confiança
 
-A instituição também enfrentava exposição a ativos imobiliários e outros ativos difíceis de vender ou financiar, elevada alavancagem e dependência de financiamento de curto prazo. A SEC relatou que, quando contrapartes e entidades de compensação passaram a exigir mais garantias e reduzir financiamento, a liquidez se deteriorou rapidamente. A instituição entrou com pedido de falência em 15 de setembro de 2008.
+A instituição também enfrentava exposição a ativos imobiliários e outros ativos difíceis de vender ou financiar, elevada alavancagem e dependência de financiamento de curto prazo. O relatório público de supervisão descreveu que, quando contrapartes e entidades de compensação passaram a exigir mais garantias e reduzir financiamento, a liquidez se deteriorou rapidamente. A instituição entrou com pedido de falência em 15 de setembro de 2008.
 
 O caso evidencia que:
 - lucro contábil não equivale a caixa disponível;
@@ -415,7 +415,7 @@ O Radar deve distinguir três fenômenos: (a) fraude ou distorção informaciona
 
 A integração internacional permite comércio, investimento, financiamento, diversificação, inovação e compartilhamento de tecnologia. A mesma integração cria canais pelos quais perdas, falta de liquidez, interrupções e perda de confiança podem atravessar fronteiras. A conexão internacional não é, por si só, a causa de uma crise: a vulnerabilidade surge quando interdependências, concentração, alavancagem, descasamentos de prazo/moeda e controles insuficientes não são reconhecidos ou administrados.
 
-A Comissão de Inquérito da Crise Financeira dos EUA registrou que perdas em hipotecas e títulos relacionados afetaram instituições e mercados em diversos países; a falta de transparência dos balanços e a rede de interconexões contribuíram para o congelamento do crédito. O Banco de Compensações Internacionais (BIS) documentou como o financiamento transfronteiriço, a dependência de financiamento de curto prazo e a incerteza sobre exposições e perdas transmitiram tensões entre mercados e moedas.
+Um relatório público de investigação da crise financeira registrou que perdas em hipotecas e títulos relacionados afetaram instituições e mercados em diversos países; a falta de transparência dos balanços e a rede de interconexões contribuíram para o congelamento do crédito. O Banco de Compensações Internacionais (BIS) documentou como o financiamento transfronteiriço, a dependência de financiamento de curto prazo e a incerteza sobre exposições e perdas transmitiram tensões entre mercados e moedas.
 
 ### 16.2. Canais de transmissão a monitorar
 
