@@ -15,6 +15,14 @@ As amostras não representam a totalidade dos continentes. A frequência permane
 D1 mantém catálogo de fontes, regiões e indicadores; cada tentativa de coleta; observação corrente por país/indicador/período; histórico de versões escrito por triggers SQL quando a resposta da fonte muda; e consolidações diárias. O hash abrange o registro retornado pela API, não apenas o número.
 Um valor nulo publicado pela fonte é guardado como `not_available`, com justificativa. Ausência de valor não vira zero e nenhuma lacuna é preenchida por estimativa silenciosa.
 
+## Resiliência da coleta
+- A API de origem é consultada com até três tentativas por página em falhas de rede, HTTP 429 e respostas 5xx.
+- O cabeçalho `Retry-After` é respeitado com espera limitada a dois segundos; sem esse cabeçalho, os intervalos são progressivos e curtos.
+- Erros permanentes do cliente (por exemplo, HTTP 404) não são repetidos.
+- A etapa dos Estados Unidos e Brasil tenta as duas regiões de forma independente. Uma falha em uma delas não impede a tentativa da outra; o job registra falha agregada ao final se necessário.
+- Paginação é validada e limitada; resposta sem registros no escopo esperado é tratada como falha, não como coleta bem-sucedida vazia.
+- Cada erro mantém estado e mensagem na tabela de execuções, com logs estruturados sem incluir valores pessoais.
+
 ## Frescor operacional
 - `current`: última coleta bem-sucedida em até 36 horas e execução mais recente bem-sucedida.
 - `delayed`: execução mais recente parcial/falha ou sucesso anterior entre 36 e 72 horas.
