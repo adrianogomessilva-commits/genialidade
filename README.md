@@ -76,7 +76,8 @@ O projeto aplica camadas de proteção e verificações contínuas:
 - Cabeçalhos adicionais ativam proteção contra MIME sniffing, política de referência restrita, HSTS, isolamento de origem e bloqueio de permissões de câmera, microfone, geolocalização, pagamentos e USB.
 - Os scripts do site são servidos em arquivos JavaScript locais; a política não permite unsafe-eval.
 - A folha acessibilidade.css oferece foco de teclado visível, atalho para pular ao conteúdo, alvos de toque maiores em telas pequenas e respeito à preferência por movimento reduzido.
-- O GitHub Actions executa verificações em pushes e pull requests: links e recursos locais, âncoras, texto alternativo de imagens, links externos seguros, política CSP e sintaxe dos arquivos JavaScript.
+- O GitHub Actions verifica links e recursos locais, âncoras, texto alternativo de imagens, links externos seguros, política CSP e sintaxe dos arquivos JavaScript.
+- O mesmo fluxo executa a suíte Python de regressão dos modelos quânticos e atômicos com `python -m unittest discover -s tests -v`, usando Python 3.12.
 
 O site continua estático e a calculadora processa os dados no próprio navegador. Essas proteções reduzem riscos, mas não substituem revisões regulares nem garantem segurança absoluta.
 
