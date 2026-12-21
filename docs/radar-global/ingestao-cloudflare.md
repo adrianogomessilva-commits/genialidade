@@ -1,0 +1,42 @@
+# RADAR GLOBAL — coleta histórica e operação Cloudflare
+
+**Estado:** coletor em Worker de desenvolvimento, D1 separado e fonte WDI. A primeira execução e o agendamento devem ser conferidos nos registros operacionais; a existência do código não prova que uma coleta foi executada.
+
+## Fonte e escopo
+Primeira fonte: API v2 do World Bank para World Development Indicators (WDI). A API pública não exige chave. O catálogo WDI indica licença CC BY 4.0; a atribuição do provedor original por indicador é preservada.
+Indicadores anuais: `NY.GDP.MKTP.KD.ZG` crescimento do PIB real; `FP.CPI.TOTL.ZG` inflação ao consumidor; `SL.UEM.TOTL.ZS` desemprego estimado pela ILO.
+Cobertura piloto:
+- Ásia: China, Índia, Indonésia, Japão, Coreia do Sul e Singapura.
+- Europa: Alemanha, França, Reino Unido, Itália, Espanha e Países Baixos.
+- Estados Unidos; Brasil.
+As amostras não representam a totalidade dos continentes. A frequência permanece anual; a coleta diária atualiza a cópia e detecta revisões, mas não transforma as séries em indicadores intradiários. Não inclui bolsa, preços de ativos ou cripto.
+
+## Histórico de versões
+D1 mantém catálogo de fontes, regiões e indicadores; cada tentativa de coleta; observação corrente por país/indicador/período; histórico de versões escrito por triggers SQL quando a resposta da fonte muda; e consolidações diárias. O hash abrange o registro retornado pela API, não apenas o número.
+Um valor nulo publicado pela fonte é guardado como `not_available`, com justificativa. Ausência de valor não vira zero e nenhuma lacuna é preenchida por estimativa silenciosa.
+
+## Frescor operacional
+- `current`: última coleta bem-sucedida em até 36 horas e execução mais recente bem-sucedida.
+- `delayed`: execução mais recente parcial/falha ou sucesso anterior entre 36 e 72 horas.
+- `unavailable`: sem coleta bem-sucedida ou sucesso há mais de 72 horas.
+Esses limites avaliam o coletor, não o ciclo econômico nem o atraso de publicação da fonte. O painel separa último ano com valor (`latestReferencePeriod`) do horário da última coleta bem-sucedida.
+
+## Horários
+Cron Triggers usam UTC:
+- `0 0 * * *`: Ásia (09:00 em Tóquio).
+- `0 6 * * *`: Europa (06:00 UTC; hora local varia no horário de verão).
+- `0 14 * * *`: Estados Unidos e Brasil (hora local varia conforme o fuso/horário de verão).
+- `0 22 * * *`: consolidação perto de 19:00 em Brasília (UTC−3).
+São janelas do coletor, não horários oficiais de bolsa. A rotina de ingestão diária é operacional; cada fonte futura precisará de frequência e calendário próprios.
+
+## API somente leitura
+- `GET /health`
+- `GET /api/regions`
+- `GET /api/status`
+- `GET /api/series?region=asia&country=CHN&indicator=NY.GDP.MKTP.KD.ZG`
+- `GET /api/report/latest`
+A API pública não oferece gravação; somente o cron escreve no banco.
+
+## Limites
+WDI é anual e não cobre índices de bolsa, cotações intradiárias, câmbio em tempo real nem criptoativos. Não existe score global, probabilidade de crise ou limiar econômico aprovado. A consolidação é operacional e descritiva, não uma conclusão causal nem recomendação de investimento. Notificações externas não estão ativadas.
+Referências: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392 ; https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators ; https://creativecommons.org/licenses/by/4.0/ ; https://developers.cloudflare.com/d1/worker-api/ ; https://developers.cloudflare.com/workers/configuration/cron-triggers/
