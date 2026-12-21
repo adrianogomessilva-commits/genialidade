@@ -6,7 +6,20 @@ real nem inclui estrutura eletrônica, temperatura ou efeitos quânticos.
 """
 from __future__ import annotations
 
-from math import sin, pi, sqrt
+from math import isfinite, sin, pi, sqrt
+
+
+def _finite_real(value: float, name: str) -> float:
+    """Converte uma entrada numérica e rejeita valores não finitos."""
+    if isinstance(value, bool):
+        raise ValueError(f"{name} deve ser um número real finito")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} deve ser um número real finito") from exc
+    if not isfinite(number):
+        raise ValueError(f"{name} deve ser um número real finito")
+    return number
 
 
 def normal_mode_frequencies(
@@ -17,17 +30,33 @@ def normal_mode_frequencies(
     """Retorna as N frequências angulares dos modos normais."""
     if not isinstance(atoms, int) or isinstance(atoms, bool) or atoms < 1:
         raise ValueError("atoms deve ser um inteiro >= 1")
-    if spring_constant <= 0 or mass <= 0:
+
+    spring = _finite_real(spring_constant, "spring_constant")
+    particle_mass = _finite_real(mass, "mass")
+    if spring <= 0 or particle_mass <= 0:
         raise ValueError("spring_constant e mass devem ser positivos")
-    scale = 2.0 * sqrt(float(spring_constant) / float(mass))
-    return tuple(
+
+    scale = 2.0 * sqrt(spring / particle_mass)
+    if not isfinite(scale):
+        raise ValueError("a escala de frequência deve ser finita")
+
+    frequencies = tuple(
         scale * sin(mode * pi / (2.0 * (atoms + 1)))
         for mode in range(1, atoms + 1)
     )
+    if not all(isfinite(value) for value in frequencies):
+        raise ValueError("as frequências calculadas devem ser finitas")
+    return frequencies
 
 
 def harmonic_energy(amplitude: float, spring_constant: float = 1.0) -> float:
     """Energia potencial de uma coordenada de mola: 1/2 k x²."""
-    if spring_constant <= 0:
+    displacement = _finite_real(amplitude, "amplitude")
+    spring = _finite_real(spring_constant, "spring_constant")
+    if spring <= 0:
         raise ValueError("spring_constant deve ser positivo")
-    return 0.5 * float(spring_constant) * float(amplitude) ** 2
+
+    energy = 0.5 * spring * displacement**2
+    if not isfinite(energy):
+        raise ValueError("a energia calculada deve ser finita")
+    return energy
