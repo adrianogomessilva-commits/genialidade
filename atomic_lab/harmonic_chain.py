@@ -56,7 +56,10 @@ def harmonic_energy(amplitude: float, spring_constant: float = 1.0) -> float:
     if spring <= 0:
         raise ValueError("spring_constant deve ser positivo")
 
-    energy = 0.5 * spring * displacement**2
+    try:
+        energy = 0.5 * spring * displacement**2
+    except OverflowError as exc:
+        raise ValueError("a energia calculada deve ser finita") from exc
     if not isfinite(energy):
         raise ValueError("a energia calculada deve ser finita")
     return energy
