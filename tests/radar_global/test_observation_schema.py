@@ -15,7 +15,7 @@ SCHEMA_PATH = ROOT / "schemas/radar-global/observation.schema.json"
 def base_record() -> dict:
     return {
         "record_id": "demo-001",
-        "subject": "Empresa demonstrativa",
+        "subject": "Setor agregado demonstrativo",
         "indicator": "liquidez_corrente",
         "value": 1.25,
         "unit": "ratio",
@@ -26,7 +26,7 @@ def base_record() -> dict:
         "collection_time": "2026-11-15T12:05:00Z",
         "verification_time": "2026-11-15T13:00:00Z",
         "source": {
-            "name": "Fonte oficial demonstrativa",
+            "name": "Fonte de teste (não é fonte real)",
             "type": "official",
             "reference": "https://example.invalid/dataset/001",
             "accessed_at": "2026-11-15T12:05:00Z",
@@ -58,6 +58,8 @@ class ObservationSchemaTests(unittest.TestCase):
 
     def test_valid_corroborated_record(self) -> None:
         self.assertEqual(list(self.validator.iter_errors(base_record())), [])
+        self.assertEqual(base_record()["subject"], "Setor agregado demonstrativo")
+        self.assertEqual(base_record()["source"]["name"], "Fonte de teste (não é fonte real)")
 
     def test_required_source_cannot_be_omitted(self) -> None:
         record = base_record()
