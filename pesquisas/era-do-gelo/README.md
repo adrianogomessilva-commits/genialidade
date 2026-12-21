@@ -1,0 +1,55 @@
+# GENIALIDADE — A Era do Gelo
+## Economia mundial, criptoativos e riscos sistêmicos da inteligência artificial
+
+**Status:** pesquisa exploratória em desenvolvimento  
+**Data de abertura:** 21 de dezembro de 2026  
+**Núcleo:** GENIALIDADE — Centro independente de inteligência, pesquisa e tecnologia  
+**Coordenação do projeto:** Adriano Gomes da Silva
+
+## Pergunta central
+
+Estamos entrando em uma “Era do Gelo” na economia mundial, no mercado de criptoativos e na inteligência artificial — ou as narrativas de colapso misturam sinais reais, cenários extremos e exageros?
+
+O projeto investiga três frentes:
+
+1. **Era do Gelo da economia mundial:** risco de recessão global, crise de dívida, estresse bancário, choque de juros, inflação, queda de confiança e comparação responsável com a Grande Depressão iniciada em 1929.
+2. **Era do Gelo dos criptoativos:** possibilidade de um período prolongado de queda, baixa liquidez, perda de confiança e retração da atividade — distinguindo esse quadro de um ciclo normal de “inverno cripto”.
+3. **Riscos extremos da IA:** riscos de mau funcionamento, uso malicioso, ciberataques, concentração de poder, perda de controle e hipóteses de dano catastrófico ou existencial.
+
+As três frentes serão estudadas em conjunto quando houver mecanismos verificáveis de conexão — por exemplo, alavancagem e concentração de investimentos em empresas de IA, dependência de infraestrutura digital, riscos cibernéticos e condições globais de liquidez. Não presumiremos que exista uma única crise coordenada.
+
+## Objetivos
+
+- Distinguir fatos confirmados, indicadores, interpretações, previsões e especulações.
+- Identificar sinais antecipados de deterioração e também evidências que contradigam cenários alarmistas.
+- Construir cenários com horizonte temporal, mecanismos causais e indicadores observáveis.
+- Propor medidas de prevenção, preparação, resiliência e redução de danos.
+- Publicar atualizações rastreáveis, com fonte, data de publicação, data do evento e grau de confiança.
+
+## Princípios de pesquisa
+
+- **Evidência antes de narrativa:** nenhuma manchete será tratada como prova suficiente.
+- **Sem profecias:** não afirmaremos que um colapso é inevitável nem atribuiremos datas sem base robusta.
+- **Fontes primárias primeiro:** FMI, Banco Mundial, BIS, FSB, bancos centrais, OCDE, relatórios científicos e documentos técnicos.
+- **Conflitos de interesse explícitos:** análises de empresas, exchanges e fundos serão identificadas como fontes interessadas.
+- **Incerteza explícita:** quando os dados não permitirem uma conclusão, isso será dito.
+- **Uso civil e pacífico:** a pesquisa de IA se concentra em segurança, governança, prevenção, educação e resiliência.
+
+## Primeira leitura — 21/12/2026
+
+- **Economia mundial:** os cenários-base disponíveis ainda projetam crescimento global, não uma depressão equivalente à de 1929. Isso não elimina riscos: o FMI e a OCDE destacam vulnerabilidades fiscais, choques de juros, conflitos, energia e possível correção de ativos ligados à IA.
+- **Criptoativos:** o Bitcoin atravessou uma forte queda em 2026, segundo reportagem da Reuters publicada em 18/12/2026. Isso sustenta a investigação de um mercado em forte contração; não prova, isoladamente, uma “era do gelo” estrutural para todo o setor.
+- **IA:** o Relatório Internacional de Segurança da IA de 2026 reconhece riscos emergentes e divergência entre especialistas sobre cenários de perda de controle. Também afirma que os sistemas atuais ainda não possuem as capacidades necessárias para concretizar esses cenários, embora alguns comportamentos em laboratório e lacunas de avaliação mereçam atenção.
+
+**Conclusão provisória:** há riscos documentados e sinais que justificam monitoramento sério. Ainda não há base para afirmar que uma nova Grande Depressão, um congelamento definitivo dos criptoativos ou um apocalipse da IA sejam inevitáveis ou estejam em curso.
+
+## Estrutura
+
+- [Pesquisa inicial e quadro de evidências](PESQUISA-INICIAL-2026-12-21.md)
+- [Metodologia e critérios de classificação](METODOLOGIA.md)
+- [Plano de trabalho e indicadores](PLANO-DE-TRABALHO.md)
+- [Registro de fontes](FONTES.md)
+
+## Como o projeto será atualizado
+
+Cada nova afirmação importante deve gerar um registro com: afirmação examinada, fonte, data de publicação, período a que os dados se referem, evidência favorável, evidência contrária, limitações e conclusão provisória. Revisões devem preservar o histórico, sem apagar conclusões antigas.
