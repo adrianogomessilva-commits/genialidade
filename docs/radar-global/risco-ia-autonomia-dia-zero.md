@@ -479,3 +479,44 @@ Para cada episódio:
 A crise de 2007–2009 começou em um segmento do mercado imobiliário dos Estados Unidos e se transformou em crise financeira global por meio de exposições, financiamento e confiança interligados. Isso não significa que toda dificuldade local se tornará mundial. O Radar deve identificar as condições que tornam a transmissão provável, os amortecedores que podem contê-la e as evidências de que o contágio ocorreu ou não.
 
 **Princípio orientador:** uma economia global resiliente precisa de transparência verificável, supervisão compatível com o risco, dados oportunos e cooperação transfronteiriça. A meta é reduzir pontos cegos e limitar a propagação de choques, não eliminar o comércio ou a integração internacional.
+
+
+## 17. Sistema de Alerta Antecipado de Fragilidade Empresarial e Risco Sistêmico
+
+### Objetivo
+Identificar deterioração financeira e operacional antes que a empresa deixe de cumprir obrigações, avaliando também os canais pelos quais dificuldades podem alcançar credores, fornecedores, trabalhadores, clientes e serviços essenciais. O sistema é instrumento de triagem e investigação, não diagnóstico automático de insolvência nem acusação pública.
+
+### Dimensões monitoradas
+1. **Liquidez e caixa:** caixa e equivalentes, fluxo de caixa operacional, obrigações de curto prazo, vencimentos, acesso a linhas de crédito e evolução da liquidez.
+2. **Endividamento e cobertura:** dívida total e líquida, custo médio, despesas financeiras, cobertura de juros, garantias, covenants divulgados e concentração de vencimentos.
+3. **Desempenho operacional:** receita, margens, pedidos, estoques, atrasos, cancelamentos, inadimplência de clientes e dependência de fornecedores críticos.
+4. **Governança e qualidade informacional:** atraso na publicação de demonstrações, ressalvas de auditoria, reapresentações, mudanças relevantes de política contábil, transações com partes relacionadas e divergências entre lucro e caixa.
+5. **Contágio e importância sistêmica:** interconexões com bancos, fundos, seguradoras, fornecedores, clientes, infraestrutura essencial, emprego local e cadeias de suprimento.
+
+### Sinais e interpretação
+O painel separará **indicador observado**, **mudança em relação ao histórico**, **fonte**, **data de referência**, **data de publicação**, **cobertura**, **limitação** e **hipótese explicativa**. Nenhum indicador isolado será tratado como prova de fraude, insolvência ou contágio. Dados ausentes serão exibidos como “não disponível”, nunca como zero ou normalidade.
+
+### Níveis de acompanhamento
+- **Rotina:** dados sem deterioração relevante identificada no período observado.
+- **Atenção:** um ou mais indicadores apresentam piora que merece acompanhamento.
+- **Alerta:** deterioração persistente ou combinação de sinais exige verificação independente e análise de exposição.
+- **Crítico:** evidências verificadas de risco elevado de descumprimento ou interrupção relevante; requer avaliação especializada e comunicação conforme deveres legais.
+
+Os níveis são estados de monitoramento, não probabilidades nem rótulos públicos de solvência. A classificação deve informar período, critérios, qualidade dos dados e responsável pela revisão. Um sinal positivo pode reduzir a preocupação; melhora e recuperação também serão registradas.
+
+### Método de avaliação
+- Comparar a empresa consigo mesma ao longo do tempo e, quando possível, com pares comparáveis do mesmo setor e porte.
+- Ajustar sazonalidade, moeda, inflação, mudanças societárias e eventos extraordinários.
+- Separar dados auditados, regulatórios, divulgados pela empresa, estimativas e notícias.
+- Testar cenários de queda de receita, aumento de juros, perda de fornecedor, restrição de crédito e atraso de recebíveis.
+- Mapear exposições diretas e indiretas e estimar a capacidade de substituição, continuidade e recuperação.
+- Registrar falsos positivos, falsos negativos, revisões e desempenho histórico dos alertas.
+
+### Proteção contra acusações indevidas
+O painel não publicará ranking de “empresas em risco” com base em dados incompletos. A visualização demonstrativa usa exclusivamente empresas fictícias e valores simulados. Dados reais só poderão ser incluídos com fonte verificável, licença/base legal adequada, contexto, metodologia publicada e revisão humana. Informações pessoais, segredos comerciais e dados protegidos não serão expostos.
+
+### Governança e auditoria
+Cada alerta terá trilha de auditoria com versão do método, dados de entrada, cálculos, justificativa, revisão humana, correções e histórico. A análise independente deve declarar conflitos de interesse e limites de acesso. Empresas terão oportunidade de corrigir erros factuais, sem poder vetar divulgação legalmente devida ou fatos materiais comprovados.
+
+### Resultado esperado
+O RADAR deverá sinalizar deterioração com antecedência útil, explicar por que o sinal apareceu, indicar o que ainda não se sabe e acompanhar se houve contenção, agravamento ou recuperação. O sucesso será medido pela qualidade e tempestividade dos alertas, não pelo número de empresas classificadas como problemáticas.
