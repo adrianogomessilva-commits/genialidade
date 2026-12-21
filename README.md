@@ -117,6 +117,6 @@ A Quinta Revolução não absorve os projetos, não toma suas decisões técnica
 
 ### Estado da organização técnica
 
-Nesta etapa, os projetos Quântico e Escala Atômica estão em diretórios distintos dentro do mesmo repositório GitHub (\`quantum_lab/\` e \`atomic_lab/\`). Isso organiza suas fronteiras de código e documentação, mas **ainda não significa que tenham repositórios Git independentes**. Uma eventual separação em repositórios próprios será tratada como etapa administrativa e técnica específica, preservando histórico, testes e autoria.
+Nesta etapa, os projetos Quântico e Escala Atômica estão em diretórios distintos dentro do mesmo repositório GitHub (`quantum_lab/` e `atomic_lab/`). Isso organiza suas fronteiras de código e documentação, mas **ainda não significa que tenham repositórios Git independentes**. Uma eventual separação em repositórios próprios será tratada como etapa administrativa e técnica específica, preservando histórico, testes e autoria.
 
-O PR atual permanece em rascunho para revisão. Não há autorização implícita para mesclar na \`main\` ou publicar mudanças em produção.
+O PR atual permanece em rascunho para revisão. Não há autorização implícita para mesclar na `main` ou publicar mudanças em produção.
