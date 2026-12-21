@@ -1,0 +1,46 @@
+{
+  "experiment": "toy_lennard_jones_1d",
+  "version": 1,
+  "units": "reduced",
+  "model": "pairwise Lennard-Jones, 1D, finite cutoff",
+  "parameters": {
+    "epsilon": 1,
+    "sigma": 1,
+    "cutoff": 3
+  },
+  "results": [
+    {
+      "spacing_reduced": 0.95,
+      "positions_reduced": [
+        0,
+        0.95,
+        1.9
+      ],
+      "energy_reduced": 3.838733173851621
+    },
+    {
+      "spacing_reduced": 1,
+      "positions_reduced": [
+        0,
+        1,
+        2
+      ],
+      "energy_reduced": -0.0615234375
+    },
+    {
+      "spacing_reduced": 1.1,
+      "positions_reduced": [
+        0,
+        1.1,
+        2.2
+      ],
+      "energy_reduced": -2.001713356467806
+    }
+  ],
+  "limitations": [
+    "modelo didático unidimensional",
+    "não representa um material real nem inclui temperatura",
+    "não é DFT nem dinâmica molecular validada",
+    "não usar como previsão experimental ou projeto de engenharia"
+  ]
+}
