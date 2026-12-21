@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schemas/radar-global/shock-link.schema.json"
+EXAMPLE_PATH = ROOT / "examples/radar-global/shock-link-conceptual.json"
 
 
 def base_link() -> dict:
@@ -50,6 +51,12 @@ class ShockLinkSchemaTests(unittest.TestCase):
 
     def test_valid_conceptual_link_without_claiming_observation(self) -> None:
         self.assertEqual(list(self.validator.iter_errors(base_link())), [])
+
+    def test_documented_example_matches_schema(self) -> None:
+        example = json.loads(EXAMPLE_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(list(self.validator.iter_errors(example)), [])
+        self.assertEqual(example["evidence_class"], "conceptual_mechanism")
+        self.assertEqual(example["status"], "not_collected")
 
     def test_observation_requires_source_period_and_coverage(self) -> None:
         link = base_link()
