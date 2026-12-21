@@ -45,6 +45,7 @@
     "source_reference": {
       "type": "string",
       "format": "uri",
+      "pattern": "^https?://[^\\s]+$",
       "maxLength": 2048
     },
     "license_status": {
