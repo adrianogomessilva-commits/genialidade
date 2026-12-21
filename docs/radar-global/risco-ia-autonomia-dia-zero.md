@@ -116,3 +116,35 @@ Fontes empresariais e declarações de executivos devem ser tratadas como evidê
 O GENIALIDADE — RADAR GLOBAL não afirmará que o “Dia Zero” é inevitável, que tem data conhecida ou que uma catástrofe já está em curso sem provas. Também não minimizará alertas legítimos. O objetivo é testar alegações, monitorar incidentes, medir capacidades e vulnerabilidades, avaliar a qualidade das salvaguardas e recomendar preparação civil, pacífica, transparente e institucional.
 
 **Conclusão desta atualização:** os riscos de autonomia, ciberuso e falhas de supervisão justificam monitoramento prioritário e avaliações independentes. Os alertas de especialistas são atribuições documentáveis; a ocorrência próxima de um evento catastrófico global permanece cenário possível, não fato confirmado.
+
+
+## 11. Referência de engenharia: precisão, confiabilidade e rastreabilidade
+
+A menção à Rolex entra neste RADAR como **referência simbólica e técnica de disciplina de engenharia**, não como prova de que uma marca ou produto suíço garanta a segurança de sistemas digitais. Os critérios de relojoaria não devem ser transferidos literalmente para IA, cibersegurança ou infraestrutura crítica.
+
+O princípio aproveitável é: desempenho declarado precisa de método de teste, tolerâncias explícitas, rastreabilidade e verificação do produto final. Para sistemas críticos, o RADAR adotará estes eixos:
+
+1. **Precisão mensurável:** definir o que significa funcionar corretamente e qual margem de erro é aceitável.
+2. **Confiabilidade ao longo do tempo:** medir falhas por período, carga, ambiente e versão; uma demonstração isolada não prova robustez.
+3. **Validação independente:** comparar resultados internos com testes externos, reproduzíveis e documentados.
+4. **Rastreabilidade:** registrar versão, configuração, testes, responsáveis, incidentes e correções.
+5. **Resistência a condições adversas:** testar degradação, sobrecarga, interrupções e falhas simultâneas.
+6. **Tolerância a falhas e recuperação:** verificar isolamento, redundância proporcional, modo seguro, reversão e continuidade manual.
+7. **Manutenção e ciclo de vida:** acompanhar atualizações, obsolescência, fornecedores críticos e revalidação após mudanças.
+8. **Transparência dos limites:** publicar o que foi e não foi testado, limitações conhecidas e incertezas.
+
+### Matriz de avaliação para IA e infraestrutura crítica
+
+| Dimensão | Pergunta de auditoria | Evidência mínima |
+|---|---|---|
+| Precisão | O sistema opera dentro de limites definidos? | Métricas e critérios de aceitação |
+| Robustez | Mantém comportamento seguro sob condições adversas? | Testes de estresse e cenários de falha |
+| Controle | As permissões estão limitadas ao necessário? | Inventário de acessos e registros |
+| Supervisão | Uma pessoa consegue detectar e interromper ações críticas? | Exercícios e tempos medidos |
+| Recuperação | O serviço pode ser restaurado sem ampliar o dano? | Simulações e backups testados |
+| Independência | A avaliação foi reproduzida externamente? | Relatório, escopo e limitações |
+| Evolução | Atualizações alteram o perfil de risco? | Histórico de versões e reavaliações |
+
+**Regra de interpretação:** precisão não é sinônimo de segurança; confiabilidade não é ausência absoluta de falhas; certificação não substitui monitoramento contínuo. O RADAR deve procurar evidências de desempenho, limites, falhas, correções e recuperação.
+
+**Aplicação prioritária:** agentes de IA, provedores de nuvem, energia, telecomunicações, sistemas financeiros, água, saúde e logística. A abordagem será civil, preventiva e não operacional para ataques.
