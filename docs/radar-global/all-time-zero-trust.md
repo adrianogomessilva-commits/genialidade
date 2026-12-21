@@ -162,3 +162,8 @@ A próxima etapa é criar testes automatizados com exemplos válidos e inválido
 
 - [Protocolo de verificação, prevenção de danos e correção](./protocolo-verificacao-prevencao-danos.md): portão editorial obrigatório antes de publicar afirmações ou alertas.
 - [Dicionário inicial de indicadores e fontes públicas](./dicionario-indicadores-fontes.md): definições, fontes potenciais, limitações e plano de implementação. Nenhuma série foi conectada por essa especificação.
+
+
+## 13. Mapa de transmissão de choques sistêmicos
+
+O [Mapa de transmissão de choques sistêmicos](./mapa-transmissao-choques-sistemicos.md) organiza gatilhos, exposição, amplificação, canais de transmissão, impactos, contenção e recuperação. Trata-se de arquitetura conceitual: setas não comprovam causalidade, e o mapa não contém dados em tempo real, previsões ou classificações quantitativas. Cada ligação deverá receber evidência, fonte, período, limitações e explicações alternativas antes de sustentar qualquer alerta.
