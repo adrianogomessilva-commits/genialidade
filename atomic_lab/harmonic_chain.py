@@ -1,8 +1,9 @@
 """Cadeia harmônica unidimensional didática com extremidades fixas.
 
 Modelo clássico de pequenas oscilações: N massas iguais ligadas por molas
-idênticas. Frequências em unidades consistentes; não representa um material
-real nem inclui estrutura eletrônica, temperatura ou efeitos quânticos.
+idênticas. Frequências e modos são analíticos em unidades consistentes; o
+modelo não representa um material real nem inclui estrutura eletrônica,
+temperatura ou efeitos quânticos.
 """
 from __future__ import annotations
 
@@ -22,15 +23,18 @@ def _finite_real(value: float, name: str) -> float:
     return number
 
 
+def _validate_atom_count(atoms: int) -> None:
+    if not isinstance(atoms, int) or isinstance(atoms, bool) or atoms < 1:
+        raise ValueError("atoms deve ser um inteiro >= 1")
+
+
 def normal_mode_frequencies(
     atoms: int,
     spring_constant: float = 1.0,
     mass: float = 1.0,
 ) -> tuple[float, ...]:
     """Retorna as N frequências angulares dos modos normais."""
-    if not isinstance(atoms, int) or isinstance(atoms, bool) or atoms < 1:
-        raise ValueError("atoms deve ser um inteiro >= 1")
-
+    _validate_atom_count(atoms)
     spring = _finite_real(spring_constant, "spring_constant")
     particle_mass = _finite_real(mass, "mass")
     if spring <= 0 or particle_mass <= 0:
@@ -47,6 +51,23 @@ def normal_mode_frequencies(
     if not all(isfinite(value) for value in frequencies):
         raise ValueError("as frequências calculadas devem ser finitas")
     return frequencies
+
+
+def normal_mode_shapes(atoms: int) -> tuple[tuple[float, ...], ...]:
+    """Retorna os modos normais ortonormais para N sítios com extremidades fixas.
+
+    Cada linha representa um modo e contém os deslocamentos normalizados dos
+    N sítios móveis. Os deslocamentos nos apoios, fora do vetor, são zero.
+    """
+    _validate_atom_count(atoms)
+    normalization = sqrt(2.0 / (atoms + 1))
+    return tuple(
+        tuple(
+            normalization * sin(mode * pi * site / (atoms + 1))
+            for site in range(1, atoms + 1)
+        )
+        for mode in range(1, atoms + 1)
+    )
 
 
 def harmonic_energy(amplitude: float, spring_constant: float = 1.0) -> float:
