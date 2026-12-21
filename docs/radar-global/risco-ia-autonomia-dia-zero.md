@@ -305,3 +305,55 @@ Não comparar preço de fechamento de um mercado com cotação intradiária de o
 O painel público deve privilegiar dados agregados, séries históricas, metodologia e revisões. A trilha interna de auditoria pode guardar evidências, fontes, horários de coleta, versões e justificativas editoriais, com acesso restrito quando houver dados protegidos ou risco legítimo. A restrição de acesso não pode apagar resultados agregados relevantes nem servir para encobrir fatos materiais.
 
 **Regra final:** transparência máxima sobre o comportamento mensurável dos mercados; cautela proporcional sobre atribuição individual, intenção, rumor e causalidade. O IDEI deve aumentar a compreensão pública, não reduzir o acesso a indicadores nem criar opacidade.
+
+
+## 14. Padrão internacional de transparência, controles e auditoria empresarial
+
+### 14.1. Objetivo
+
+Avaliar a viabilidade de um padrão internacional interoperável para que empresas de todos os portes mantenham registros confiáveis, controles internos proporcionais ao risco e prestação de contas verificável. O objetivo é reduzir fraude, corrupção, manipulação contábil, uso indevido de recursos, riscos sistêmicos e assimetria informacional, sem presumir que toda empresa tenha o mesmo porte, impacto ou obrigação legal.
+
+Este capítulo é uma proposta de referência para o Radar Global, não uma afirmação de que já exista uma lei mundial uniforme. A legislação, o alcance das auditorias obrigatórias e os órgãos fiscalizadores variam por país e setor.
+
+### 14.2. Núcleo mínimo comum
+
+O padrão a estudar deve contemplar:
+- demonstrações financeiras preparadas segundo normas contábeis aplicáveis;
+- registros rastreáveis de receitas, despesas, ativos, passivos, dívidas e fluxo de caixa;
+- controles internos, segregação de funções e gestão de conflitos de interesse;
+- governança, responsáveis por decisões e trilhas de aprovação;
+- gestão de riscos, continuidade operacional e segurança da informação;
+- identificação e divulgação de transações relevantes com partes relacionadas, conforme a lei;
+- canal protegido para denúncias, investigação e correção;
+- preservação de documentos, logs e evidências de auditoria;
+- comunicação de resultados, ressalvas, falhas materiais e medidas corretivas;
+- auditoria externa independente quando exigida por lei ou indicada pelo porte, risco, impacto sistêmico ou interesse público.
+
+### 14.3. Auditoria proporcional, não regra cega
+
+A aplicação deve ser escalonada por porte, complexidade, setor, volume de recursos, exposição a terceiros, participação em mercados de capitais, contratos públicos e potencial de dano sistêmico.
+
+- Empresas listadas, instituições financeiras, seguradoras, entidades de interesse público e operadores de infraestrutura crítica: requisitos reforçados, auditoria independente e supervisão setorial, conforme a legislação aplicável.
+- Grandes empresas privadas e grupos com cadeias de fornecimento relevantes: controles e divulgação mais robustos, com asseguração independente baseada em risco.
+- Pequenas e microempresas: escrituração, documentação e controles básicos proporcionais; auditoria simplificada ou por amostragem quando cabível, evitando custos desnecessários que inviabilizem a atividade.
+- Empresas que administram recursos públicos ou executam contratos públicos: transparência e fiscalização específicas sobre o uso desses recursos, respeitados sigilos legalmente protegidos.
+
+A frequência, profundidade e forma da auditoria devem considerar risco e materialidade. Auditoria não garante ausência de fraude; oferece segurança razoável dentro de escopo, evidências e limitações definidos.
+
+### 14.4. O que deve ser público e o que deve ser protegido
+
+**Divulgação pública:** informações materiais exigidas por lei, demonstrações e relatórios sujeitos a divulgação, estrutura de governança pertinente, riscos relevantes, pareceres de auditoria, ressalvas e medidas corretivas que devam ser comunicadas.
+
+**Acesso regulatório ou restrito:** documentos pessoais, dados de clientes, credenciais, segredos comerciais, detalhes de segurança e informações cuja divulgação possa facilitar fraude ou causar dano legítimo. A proteção deve ter fundamento, controles de acesso e possibilidade de fiscalização por autoridade competente; não pode ser usada para esconder fraude, corrupção ou informação material que a lei mande divulgar.
+
+### 14.5. Independência e qualidade da auditoria
+
+O padrão deve avaliar competência e licenciamento quando aplicáveis, independência real e aparente, rotação ou salvaguardas contra familiaridade excessiva, declaração de conflitos, acesso suficiente a evidências, documentação do trabalho, revisão de qualidade e responsabilização profissional. A empresa não deve controlar o conteúdo da conclusão do auditor.
+
+### 14.6. Compatibilidade internacional e implementação
+
+O Radar deve mapear como cada jurisdição aplica normas contábeis e de auditoria, quais empresas estão abrangidas, quais órgãos fiscalizam, como são publicados os relatórios e quais sanções e mecanismos de reparação existem. Referências para comparação incluem os Princípios G20/OCDE de Governança Corporativa, normas IFRS de divulgação e os regimes nacionais de reguladores e supervisores.
+
+A proposta é buscar um núcleo comum interoperável, com reconhecimento das diferenças legais locais e implementação gradual. Não se deve afirmar que todos os países já adotam as mesmas regras nem que toda empresa, independentemente do porte, está hoje sujeita à auditoria externa obrigatória.
+
+**Princípio orientador:** toda empresa deve ser responsável por manter registros íntegros e controles adequados; o grau de divulgação pública, auditoria independente e supervisão deve crescer conforme porte, risco, impacto e interesse público.
