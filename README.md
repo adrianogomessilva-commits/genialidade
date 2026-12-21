@@ -1,6 +1,6 @@
 # GENIALIDADE — GLOBAL TECHNOLOGY & SECURITY SYSTEM
 
-Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM** e **GENIALIDADE PRODUÇÕES**.
+Repositório central da presença digital GENIALIDADE. As áreas e iniciativas mantêm finalidades próprias; a Quinta Revolução é um ecossistema independente de articulação de projetos.
 
 ## 🌐 Site oficial
 
@@ -94,10 +94,29 @@ Contato institucional: [WhatsApp](https://wa.me/5511988446539)
 
 © GENIALIDADE. Conteúdo e projetos apresentados conforme seu estágio efetivo de desenvolvimento.
 
-## Quinta Revolução Industrial — programa GENIALIDADE
+## Quinta Revolução — ecossistema independente e articulador
 
-A área GENIALIDADESYSTEM já apresenta a identidade institucional **GENIALIDADE — Quinta Revolução**. O ecossistema está estruturando uma iniciativa própria para a **Quinta Revolução Industrial**, com a GENIALIDADESYSTEM como frente de tecnologia, sistemas, segurança digital, dados e prototipagem.
+A **Quinta Revolução** é um ecossistema independente, com identidade, governança e roteiro próprios. Seu papel é **articular iniciativas autônomas** por meio de um catálogo comum, documentação, padrões de segurança e cooperação voluntária.
 
-O programa está em preparação documental no GENIALIDADE-PRATA. Seu repositório independente ainda aguarda criação. A participação será desenvolvida por escopos verificáveis, sem anunciar integração, parceria, data global ou resultado ainda não confirmado.
+A Quinta Revolução não absorve os projetos, não toma suas decisões técnicas e não transforma suas entregas em capacidades próprias. Cada iniciativa preserva seu objetivo, responsáveis, código, documentação científica, testes, critérios de validação e ritmo de evolução.
 
-A GENIALIDADE PRODUÇÕES poderá contribuir com comunicação, arte e conteúdos criativos, preservando sua finalidade própria.
+### Iniciativas atualmente catalogadas
+
+| Iniciativa | Escopo próprio | Evidência e documentação |
+|---|---|---|
+| **Quinta Revolução** | Ecossistema articulador, governança, catálogo e demonstração conceitual. | [Visão do ecossistema](quinta-revolucao/README.md) · [Carta de arquitetura](quinta-revolucao/ECOSSISTEMA.md) |
+| **Projeto Quântico** | Estudo de fundamentos quânticos e simulação computacional clássica de circuitos pequenos, ruído e decoerência. | [Documentação do laboratório](quantum_lab/README.md) · [Painel didático](quantum_lab/dashboard.html) |
+| **Escala Atômica** | Modelagem computacional didática de fenômenos e modelos em escala atômica; a cadeia harmônica atual é clássica e idealizada. | [Documentação do laboratório](atomic_lab/README.md) |
+
+### Como funciona a integração
+
+- A Quinta Revolução pode apresentar e conectar iniciativas sem fundir seus repositórios, equipes, resultados ou responsabilidades.
+- A colaboração técnica entre projetos é opcional e depende de escopo, autorização, documentação e revisão.
+- Resultados simulados permanecem identificados como simulações; nenhuma demonstração será anunciada como experimento físico ou produto operacional.
+- As iniciativas seguem finalidade civil, pacífica e educativa. Não há objetivo de desenvolvimento militar ou de armamentos.
+
+### Estado da organização técnica
+
+Nesta etapa, os projetos Quântico e Escala Atômica estão em diretórios distintos dentro do mesmo repositório GitHub (\`quantum_lab/\` e \`atomic_lab/\`). Isso organiza suas fronteiras de código e documentação, mas **ainda não significa que tenham repositórios Git independentes**. Uma eventual separação em repositórios próprios será tratada como etapa administrativa e técnica específica, preservando histórico, testes e autoria.
+
+O PR atual permanece em rascunho para revisão. Não há autorização implícita para mesclar na \`main\` ou publicar mudanças em produção.
