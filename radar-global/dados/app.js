@@ -73,8 +73,8 @@ async function load(){
   $("connection").textContent="API conectada · fonte "+(state.source?.name||"World Bank WDI")+" · consulta somente leitura.";
   const indicatorSelect=$("indicator");for(const indicator of state.indicators){const option=el("option","",indicator.name);option.value=indicator.code;indicatorSelect.append(option);}
   renderRegions(status.regions||[]);updateCountries();await Promise.all([loadSeries(),loadVersions()]);
-  $("region").addEventListener("change",()=>{updateCountries();loadSeries();});
-  $("country").addEventListener("change",loadSeries);$("indicator").addEventListener("change",loadSeries);
+  $("region").addEventListener("change",()=>{updateCountries();loadSeries();loadVersions();});
+  $("country").addEventListener("change",()=>{loadSeries();loadVersions();});$("indicator").addEventListener("change",()=>{loadSeries();loadVersions();});
  }catch(error){$("connection").textContent="API ainda não respondeu: "+error.message+". O painel não exibirá dados fictícios."; $("result-count").textContent="Sem conexão com o coletor.";}
  try{
   const report=await get("/api/report/latest");
