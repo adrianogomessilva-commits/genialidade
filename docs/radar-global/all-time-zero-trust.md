@@ -147,3 +147,12 @@ Nenhuma etapa autoriza publicar avaliações individuais com dados incompletos. 
 **ALL TIME para preservar a história e acompanhar mudanças. ZERO TRUST para verificar cada fonte, acesso e transformação. Transparência para permitir fiscalização. Auditoria para reconstruir o que realmente aconteceu.**
 
 O Radar não deve depender apenas daquilo que uma empresa diz sobre si mesma, nem substituir evidência por suspeita. Deve mostrar o que se sabe, como se sabe, o que não se sabe e o que mudou.
+
+
+## 11. Esquema técnico inicial
+
+O contrato JSON Schema para estruturar observações está em [schemas/radar-global/observation.schema.json](../../schemas/radar-global/observation.schema.json).
+
+O esquema valida a estrutura e alguns estados condicionais: registros indisponíveis precisam explicar a ausência e não podem apresentar valor numérico; registros revisados precisam apontar o registro anterior e justificar a revisão. A validação estrutural não comprova a veracidade da fonte, não substitui revisão humana e depende de um validador compatível com JSON Schema 2020-12, incluindo suporte ao formato `date-time`.
+
+A próxima etapa é criar testes automatizados com exemplos válidos e inválidos, e só então integrar o contrato ao protótipo e aos conectores de dados.
