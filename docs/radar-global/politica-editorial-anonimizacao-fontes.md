@@ -2,6 +2,8 @@
 
 **Estado:** regra editorial obrigatória para pesquisa, protótipos, painéis e publicações.
 
+Complemento operacional: [Protocolo de verificação, prevenção de danos e correção](./protocolo-verificacao-prevencao-danos.md). Em caso de dúvida, prevalece a regra mais protetiva: não identificar e não publicar como fato.
+
 ## 1. Regra padrão: não identificar
 
 O Radar estuda fenômenos, mecanismos, indicadores e impactos sistêmicos. Por padrão, não publica nomes de pessoas, empresas, instituições privadas, marcas, produtos ou organizações em cenários, exemplos, simulações, interfaces demonstrativas ou hipóteses.
