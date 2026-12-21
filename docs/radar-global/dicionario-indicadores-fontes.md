@@ -144,3 +144,22 @@ A combinação deve ser testada; não é uma regra de causalidade automática. A
 - Banco Mundial — Commodity Prices: https://datacatalog.worldbank.org/search/dataset/0038238/commodity-prices-history-and-projections
 
 **Regra final:** o Radar não deve parecer mais preciso do que as fontes que o sustentam. Quando a fonte é aproximada, revisável, incompleta ou qualitativa, a apresentação do indicador deve dizer isso claramente.
+
+
+## 9. Contrato técnico de séries temporais
+
+O contrato [time-series.schema.json](../../schemas/radar-global/time-series.schema.json) padroniza metadados e observações sem presumir que uma fonte esteja conectada. Cada série registra publicador, conjunto de dados, referência original, situação da licença, geografia, cobertura, frequência, unidade, ajuste sazonal e estado da coleta.
+
+Estados de licença:
+- `verified_permits_use`: uso permitido verificado nos termos aplicáveis;
+- `review_required`: revisão dos termos ainda necessária;
+- `restricted`: uso limitado ou não permitido para a finalidade pretendida;
+- `unknown`: condição não verificada.
+
+Estados de coleta distinguem metadados apenas, dados disponíveis, disponibilidade parcial, indisponibilidade e ausência de conexão. Isso impede que a existência de uma ficha seja confundida com ingestão efetiva.
+
+Cada observação registra período de referência, valor e estado. Registros ausentes, ainda não publicados ou não coletados exigem valor nulo e justificativa; não podem ser representados por zero. Revisões exigem nota explicativa. A estrutura de exemplo em [time-series-metadata-only.json](../../examples/radar-global/time-series-metadata-only.json) contém metadados sintéticos e nenhuma observação.
+
+O teste `test_time_series_schema.py` verifica o contrato e os casos de ausência, revisão, URI inválida e propriedades inesperadas. O workflow existente descobre automaticamente os testes Python em `tests/radar_global`; nenhuma nova rotina de publicação foi criada.
+
+**Limite:** JSON Schema valida estrutura e formatos, não verifica se a fonte existe, se a licença foi interpretada corretamente, se os dados são verdadeiros ou se uma série é comparável. Essas verificações continuam exigindo validação externa e revisão humana.
