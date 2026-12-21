@@ -42,6 +42,28 @@ As fontes abaixo foram selecionadas para compor a primeira linha de base. Regist
 - Business Insider — Paul Tudor Jones: https://www.businessinsider.com/paul-tudor-jones-ai-warning-category-6-hurricane-openai-anthropic-2026-9
 - Inc. — Michael Burry: https://www.inc.com/sam-blum/michael-burry-calls-ai-apocalypse-warnings-a-self-serving-ipo-strategy/91406253
 
+## Fontes do Radar de Impacto Global
+
+| FMI — COFER, reservas cambiais oficiais globais | 30/09/2026 | Moedas internacionais | Dólar em 56,70% das reservas oficiais no 2º trimestre de 2026 | Reserva oficial não equivale a toda utilização mundial do dólar |
+| BIS — The global reach of currencies | 2024 | Finanças internacionais | Uso internacional do dólar em bancos, títulos, câmbio e derivativos; canais de transmissão global | Análise estrutural de moeda, não mede o efeito de uma fala presidencial específica |
+| BIS Working Paper 1282 — Market whiplash after the 2025 tariff shock | 07/08/2025 | Política comercial e mercados | Estudo de evento sobre anúncio tarifário, reações, recuperação e choques concorrentes | As opiniões são dos autores, não necessariamente do BIS ou seus bancos centrais membros |
+| Reserve Bank of Australia — Implications of US Policy Settings for Financial Markets | 18/02/2025 | Transmissão internacional de política | Canais de câmbio, títulos, ativos globais, funding offshore e comércio | Análise de risco e expectativas, não causalidade universal |
+| Federal Reserve — Why separate monetary policy from political influence? | Atualização indicada: 31/12/2019 | Independência do banco central | Explicação institucional sobre autonomia operacional do Fed | Página institucional mais antiga; complementar com material jurídico e estudos atuais |
+| Congressional Research Service — Congressional and Presidential Authority to Impose Import Tariffs | Atualização de 09/12/2026 | Competências institucionais dos EUA | Poder do Congresso, delegações ao presidente e limites jurídicos sobre tarifas | Sumário jurídico; avaliar caso concreto e decisões judiciais aplicáveis |
+| Banco Central do Brasil — Autonomia | Consulta em 21/12/2026 | Competências institucionais brasileiras | Explica Lei Complementar nº 179/2021 e condução da política monetária | Página explicativa; consultar também o texto legal vigente |
+| Presidência da República — Lei Complementar nº 179/2021 | 24/02/2021 | Competências institucionais brasileiras | Base legal da autonomia do Banco Central do Brasil | Verificar alterações legais posteriores antes de análises futuras |
+
+## Links adicionais
+
+- FMI COFER: https://data.imf.org/en/news/imf%20data%20brief%20september%2030
+- BIS — moedas internacionais: https://www.bis.org/publications/qr-202406/international-finance-through-lens-bis-statistics-global-reach-currencies
+- BIS — tarifas 2025: https://www.bis.org/publications/working-paper-1282-market-whiplash-after-2025-tariff-shock-event-targeted-var-approach
+- Reserve Bank of Australia: https://www.rba.gov.au/publications/smp/2025/feb/box-a-implications-of-us-policy-settings-for-financial-markets.html
+- Federal Reserve: https://www.federalreserve.gov/faqs/why-is-it-important-to-separate-federal-reserve-monetary-policy-decisions-from-political-influence.htm
+- Congressional Research Service: https://www.everycrsreport.com/reports/R48435.html
+- Banco Central do Brasil: https://www.bcb.gov.br/acessoinformacao/autonomia
+- Lei Complementar nº 179/2021: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp179.htm
+
 ## Próximas fontes a incorporar
 
 - Banco de Compensações Internacionais (BIS): crédito, estabilidade financeira, bancos não bancários e ativos digitais.
