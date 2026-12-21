@@ -254,3 +254,54 @@ Para estudar impacto, usar janelas antes/depois e grupos de comparação quando 
 ### 12.9. Resultado esperado
 
 O IDEI deverá ajudar o público a distinguir informação confirmada de rumor, investimento de transferência operacional, volatilidade de deterioração estrutural e alerta legítimo de narrativa alarmista. A meta é aumentar a qualidade da informação e reduzir danos provocados por desinformação e interpretações precipitadas — sem censura indiscriminada, sem ocultação de fatos materiais e sem transformar o RADAR em ferramenta de negociação.
+
+
+## 13. Separação entre transparência dos indicadores e reserva sobre movimentações individualizadas
+
+O IDEI adota uma regra de equilíbrio: **indicadores agregados e dados de mercado necessários à compreensão pública devem ser transparentes; interpretações não verificadas sobre a intenção, identidade ou estratégia de participantes individuais não devem ser amplificadas como fatos.**
+
+### 13.1. Dados que devem permanecer públicos e comparáveis
+
+Sempre que disponíveis por fontes legítimas e confiáveis, acompanhar e publicar:
+- valorização e desvalorização por ativo, índice, moeda e período;
+- inflação, juros, câmbio e rendimentos;
+- volume negociado, liquidez, profundidade de mercado e spreads;
+- volatilidade realizada e implícita, quando a metodologia e os dados estiverem disponíveis;
+- fluxos agregados de fundos e produtos negociados em bolsa, distinguindo fluxo líquido, volume bruto e estimativas;
+- indicadores on-chain agregados, com limitações de atribuição e cobertura;
+- concentração e alavancagem em medidas agregadas, quando metodologicamente defensáveis;
+- comparações históricas, setoriais e entre mercados, com períodos e unidades consistentes.
+
+Esses indicadores não devem ser ocultados por receio de que possam provocar reação. Devem ser publicados com metodologia, horário de referência, fonte, cobertura, limitações e contexto. Quando os dados forem atrasados, estimados ou revisáveis, isso precisa ficar explícito.
+
+### 13.2. Informações que exigem cautela editorial
+
+Movimentações individualizadas, grandes transferências, endereços de carteiras, identidade presumida de investidores, posições e estratégias devem ser tratadas conforme:
+- disponibilidade pública e licitude da obtenção;
+- confiabilidade da atribuição;
+- interesse público concreto;
+- risco à privacidade e à segurança;
+- regras de divulgação e obrigações regulatórias;
+- risco de induzir o público a inferir intenção ou causalidade inexistentes.
+
+Não ocultar um indicador agregado legítimo só porque ele mostra uma oscilação expressiva. Mas não transformar uma transação isolada em manchete alarmista sem contexto. Quando um evento individual for relevante, explicar o que é observável e o que permanece desconhecido, sem expor dados pessoais desnecessários.
+
+### 13.3. Comparação perfeita exige método reproduzível
+
+Toda comparação deve informar:
+1. ativo, mercado, índice e moeda de referência;
+2. período inicial e final, fuso horário e frequência;
+3. preço de referência e fonte dos dados;
+4. variação absoluta e percentual;
+5. volume, liquidez e spread, quando pertinentes;
+6. comparação com índice de referência e ativos relacionados;
+7. eventos concorrentes e fatores macroeconômicos;
+8. limites dos dados, revisões e possíveis diferenças entre provedores.
+
+Não comparar preço de fechamento de um mercado com cotação intradiária de outro sem explicar a diferença. Não misturar variação percentual, pontos de índice e valor monetário. Não inferir causalidade apenas porque duas séries se moveram juntas.
+
+### 13.4. Painel público e trilha de auditoria
+
+O painel público deve privilegiar dados agregados, séries históricas, metodologia e revisões. A trilha interna de auditoria pode guardar evidências, fontes, horários de coleta, versões e justificativas editoriais, com acesso restrito quando houver dados protegidos ou risco legítimo. A restrição de acesso não pode apagar resultados agregados relevantes nem servir para encobrir fatos materiais.
+
+**Regra final:** transparência máxima sobre o comportamento mensurável dos mercados; cautela proporcional sobre atribuição individual, intenção, rumor e causalidade. O IDEI deve aumentar a compreensão pública, não reduzir o acesso a indicadores nem criar opacidade.
