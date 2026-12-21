@@ -1,0 +1,31 @@
+{
+  "link_id": "example-credit-to-activity-001",
+  "source_node": "credit_conditions",
+  "target_node": "business_activity",
+  "mechanism": "Condições de crédito mais restritivas podem reduzir o financiamento disponível para capital de giro e investimento. A direção e a magnitude do efeito dependem do contexto e não são inferidas por este exemplo.",
+  "evidence_class": "conceptual_mechanism",
+  "status": "not_collected",
+  "indicator_ids": [
+    "credit_growth",
+    "business_activity_index"
+  ],
+  "evidence": [],
+  "reference_period": null,
+  "coverage": null,
+  "limitations": [
+    "Exemplo de estrutura; não contém observações reais.",
+    "O mecanismo conceitual não demonstra causalidade nem prevê a ocorrência de um choque.",
+    "Indicadores candidatos ainda precisam de definição, fonte, licença, frequência e cobertura verificadas."
+  ],
+  "alternative_explanations": [
+    "Mudanças na demanda podem afetar simultaneamente crédito e atividade.",
+    "Política fiscal, preços de insumos ou fatores externos podem influenciar a atividade."
+  ],
+  "mitigation_notes": null,
+  "review": {
+    "review_status": "not_reviewed",
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision_note": "Exemplo sintético para documentação e teste estrutural."
+  }
+}
