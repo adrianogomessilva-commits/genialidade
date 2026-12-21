@@ -78,7 +78,24 @@ async function load(){
  }catch(error){$("connection").textContent="API ainda não respondeu: "+error.message+". O painel não exibirá dados fictícios."; $("result-count").textContent="Sem conexão com o coletor.";}
  try{
   const report=await get("/api/report/latest");
-  $("report").textContent="Relatório de "+report.reportDate+" · gerado em "+fmtDate(report.generatedAt)+" · estado geral da coleta: "+report.overallCollectionStatus+"\nLinhas recebidas: "+report.totals.rowsReceived+" · novas versões: "+report.totals.newVersions+" · revisões: "+report.totals.revisedVersions+" · falhas: "+report.totals.failedRuns+" · coletas parciais: "+report.totals.partialRuns;
- }catch(error){$("report").textContent="A consolidação diária ainda não está disponível: "+error.message+". Nenhum relatório foi inventado.";}
+  $("report").textContent="Relatório de "+report.reportDate+" · versão "+report.reportVersion+" · gerado em "+fmtDate(report.generatedAt)+" · estado geral da coleta: "+report.overallCollectionStatus+"\\nLinhas recebidas: "+report.totals.rowsReceived+" · novas versões: "+report.totals.newVersions+" · revisões: "+report.totals.revisedVersions+" · falhas: "+report.totals.failedRuns+" · coletas parciais: "+report.totals.partialRuns;
+  const history=await get("/api/report/versions?date="+encodeURIComponent(report.reportDate));
+  const body=$("report-versions");body.replaceChildren();
+  $("report-version-count").textContent=history.count+" versões arquivadas para "+history.reportDate+". Uma nova versão só é criada quando o conteúdo da consolidação muda.";
+  if(!history.versions.length){const tr=el("tr");const td=el("td","","Nenhuma versão arquivada.");td.colSpan=6;tr.append(td);body.append(tr);}
+  for(const item of history.versions){
+   const tr=el("tr");
+   tr.append(el("td","",String(item.version)));
+   tr.append(el("td","",fmtDate(item.generatedAt)));
+   tr.append(el("td","",item.status));
+   tr.append(el("td","",String(item.totals?.rowsReceived??"—")));
+   tr.append(el("td","",String(item.totals?.newVersions??"—")));
+   tr.append(el("td","",String(item.totals?.revisedVersions??"—")));
+   body.append(tr);
+  }
+ }catch(error){
+  $("report").textContent="A consolidação diária ainda não está disponível: "+error.message+". Nenhum relatório foi inventado.";
+  $("report-version-count").textContent="Histórico de relatórios indisponível.";
+ }
 }
 load();

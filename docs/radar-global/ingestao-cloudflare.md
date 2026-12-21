@@ -41,6 +41,9 @@ São janelas do coletor, não horários oficiais de abertura/fechamento de bolsa
 - `GET /api/series?region=asia&country=CHN&indicator=NY.GDP.MKTP.KD.ZG`
 - `GET /api/versions?region=asia&country=CHN&indicator=NY.GDP.MKTP.KD.ZG`
 - `GET /api/report/latest`
+- `GET /api/report/versions?date=AAAA-MM-DD`
+
+Cada consolidação do mesmo dia recebe uma versão arquivada quando o conteúdo muda. Atualizações idênticas de horário não criam versões repetidas.
 A API pública não oferece gravação; somente o cron escreve no banco.
 
 ## Limites

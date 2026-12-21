@@ -108,7 +108,7 @@ async function makeDailyReport(db){
  const states=regions.map(x=>x.collectionFreshness.state);
  const status=states.includes("unavailable")?"unavailable":states.includes("delayed")?"delayed":"current";
  const report={reportDate,generatedAt:generated,timezone:"America/Sao_Paulo",source:SOURCE.id,overallCollectionStatus:status,totals,regions,interpretation:"Consolidação operacional das coletas e do último período de referência disponível. Não constitui previsão, avaliação causal ou recomendação financeira."};
- await db.prepare("INSERT INTO daily_reports(report_date,generated_at,overall_status,report_json) VALUES(?,?,?,?) ON CONFLICT(report_date) DO UPDATE SET generated_at=excluded.generated_at,overall_status=excluded.overall_status,report_json=excluded.report_json").bind(reportDate,generated,status,JSON.stringify(report)).run();
+ await db.prepare("INSERT INTO daily_reports(report_date,generated_at,overall_status,report_json,version) VALUES(?,?,?,?,1) ON CONFLICT(report_date) DO UPDATE SET version=CASE WHEN daily_reports.report_json<>excluded.report_json THEN daily_reports.version+1 ELSE daily_reports.version END,generated_at=excluded.generated_at,overall_status=excluded.overall_status,report_json=excluded.report_json").bind(reportDate,generated,status,JSON.stringify(report)).run();
  return report;
 }
 async function route(request,env){
@@ -125,9 +125,15 @@ async function route(request,env){
   return json({generatedAt:now(),source:SOURCE.id,freshnessMeaning:"Estado da coleta técnica; não representa atraso de publicação do indicador pela fonte.",regions},200,{"Cache-Control":"no-store"});
  }
  if(path==="/api/report/latest"){
-  const report=await env.DB.prepare("SELECT report_json FROM daily_reports ORDER BY report_date DESC LIMIT 1").first();
+  const report=await env.DB.prepare("SELECT report_json,version FROM daily_reports ORDER BY report_date DESC,generated_at DESC LIMIT 1").first();
   if(!report)return json({error:"Ainda não há consolidação diária registrada."},404);
-  return json(JSON.parse(report.report_json),200,{"Cache-Control":"no-store"});
+  return json({...JSON.parse(report.report_json),reportVersion:report.version},200,{"Cache-Control":"no-store"});
+ }
+ if(path==="/api/report/versions"){
+  const date=u.searchParams.get("date");
+  if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return json({error:"Informe uma data válida no formato AAAA-MM-DD."},400);
+  const rows=await env.DB.prepare("SELECT version,generated_at,overall_status,report_json FROM daily_report_versions WHERE report_date=? ORDER BY version DESC LIMIT 100").bind(date).all();
+  return json({reportDate:date,count:rows.results?.length||0,versions:(rows.results||[]).map(row=>({version:row.version,generatedAt:row.generated_at,status:row.overall_status,totals:JSON.parse(row.report_json).totals}))},200,{"Cache-Control":"no-store"});
  }
  if(path==="/api/series"){
   const regionId=u.searchParams.get("region"),countryCode=u.searchParams.get("country"),indicatorCode=u.searchParams.get("indicator");
