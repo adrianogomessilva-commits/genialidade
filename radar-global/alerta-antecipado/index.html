@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081b35">
+<title>Radar Global | Alerta Antecipado</title>
+<style>
+:root{color-scheme:dark;--bg:#07172b;--panel:#102743;--line:#294361;--text:#eef4fb;--muted:#a9bbcf;--gold:#e6bd67;--green:#57c69a;--yellow:#f0c66b;--red:#ed8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07172b,#0c2340 65%,#102b49);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 56px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{color:var(--gold);font-size:12px;letter-spacing:.15em;font-weight:800}.tag{border:1px solid #8b713d;color:#f3d58e;padding:5px 10px;border-radius:99px;font-size:12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:24px 0 10px}h2{font-size:18px;margin:0 0 12px}.intro{color:var(--muted);max-width:780px;margin:0 0 22px}
+.notice{background:#332b1b;border:1px solid #826b3d;color:#f5dfaa;padding:12px 14px;border-radius:12px;margin:18px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:linear-gradient(160deg,#122d4b,#0d223b);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.kicker{color:var(--muted);font-size:12px}.value{font-size:26px;font-weight:750;margin:5px 0}.delta{font-size:12px;color:var(--muted)}.section{margin-top:22px}.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.attention{background:#544321;color:#ffe0a0}.routine{background:#164635;color:#a9f0d0}.alert{background:#592f34;color:#ffc0c0}
+select{background:#091b30;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:9px;max-width:100%}
+.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:120px 1fr 42px;gap:9px;align-items:center;font-size:13px}.track{height:9px;background:#203c5b;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#d4a84f,#f0cc7b)}
+small,.muted{color:var(--muted)}.foot{margin-top:24px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.barrow{grid-template-columns:100px 1fr 34px}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header class="top"><div><div class="brand">GENIALIDADE · RADAR GLOBAL</div><small>Inteligência, pesquisa e tecnologia</small></div><span class="tag">PROTÓTIPO INTERATIVO</span></header>
+<h1>Alerta antecipado de fragilidade empresarial</h1>
+<p class="intro">Observar sinais antes do descumprimento de obrigações e compreender como dificuldades podem se propagar por credores, fornecedores, trabalhadores e serviços essenciais.</p>
+<div class="notice"><strong>Importante:</strong> todos os nomes e números desta demonstração são fictícios e simulados. Não representam empresas reais, diagnóstico financeiro, previsão ou recomendação de investimento.</div>
+<section class="grid" aria-label="Indicadores de demonstração">
+<div class="card"><div class="kicker">Empresas demonstrativas</div><div class="value">04</div><div class="delta">Base inteiramente simulada</div></div>
+<div class="card"><div class="kicker">Sinais em atenção</div><div class="value">02</div><div class="delta">Exigem acompanhamento</div></div>
+<div class="card"><div class="kicker">Alertas elevados</div><div class="value">01</div><div class="delta">Revisão humana necessária</div></div>
+<div class="card"><div class="kicker">Dados verificados</div><div class="value">0%</div><div class="delta">Nenhum dado real conectado</div></div>
+</section>
+<section class="section panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Explorar empresa fictícia</h2><label class="muted" for="company">Selecionar <select id="company"><option value="aurora">Aurora Alimentos (fictícia)</option><option value="ponte">Ponte Logística (fictícia)</option><option value="norte">Norte Energia (fictícia)</option><option value="vale">Vale Verde Serviços (fictícia)</option></select></label></div>
+<div class="grid" style="margin-top:14px">
+<div><div class="kicker">Estado de acompanhamento</div><div class="value" id="status">Atenção</div><span class="pill attention" id="pill">MONITORAR</span></div>
+<div><div class="kicker">Liquidez (índice simulado)</div><div class="value" id="liq">1,08</div><div class="delta">Valor ilustrativo, sem padrão universal</div></div>
+<div><div class="kicker">Dívida / geração operacional</div><div class="value" id="debt">3,4×</div><div class="delta">Métrica ilustrativa</div></div>
+<div><div class="kicker">Tendência recente</div><div class="value" id="trend">Piora leve</div><div class="delta">Comparação fictícia de períodos</div></div>
+</div>
+</section>
+<section class="section cols">
+<div class="panel"><h2>Dimensões acompanhadas</h2><div class="bars" id="bars">
+<div class="barrow"><span>Liquidez</span><div class="track"><div class="fill" style="width:62%"></div></div><b>62</b></div>
+<div class="barrow"><span>Endividamento</span><div class="track"><div class="fill" style="width:58%"></div></div><b>58</b></div>
+<div class="barrow"><span>Operação</span><div class="track"><div class="fill" style="width:48%"></div></div><b>48</b></div>
+<div class="barrow"><span>Governança</span><div class="track"><div class="fill" style="width:25%"></div></div><b>25</b></div>
+</div><small>Escala demonstrativa de intensidade de sinais, não probabilidade de falência.</small></div>
+<div class="panel"><h2>O que precisa ser verificado?</h2><ul id="checks" style="padding-left:18px;margin-bottom:0"><li>Confirmar evolução do caixa operacional.</li><li>Conferir calendário de vencimentos.</li><li>Comparar dados divulgados com demonstrações auditadas.</li></ul></div>
+</section>
+<section class="section panel"><h2>Como o Radar interpreta um sinal</h2>
+<table><thead><tr><th>Etapa</th><th>Pergunta</th></tr></thead><tbody>
+<tr><td>Observação</td><td>Qual indicador mudou e em que período?</td></tr>
+<tr><td>Verificação</td><td>Qual é a fonte, a data e a qualidade do dado?</td></tr>
+<tr><td>Contexto</td><td>É sazonal, setorial ou uma deterioração persistente?</td></tr>
+<tr><td>Propagação</td><td>Quais credores, fornecedores e serviços podem estar expostos?</td></tr>
+<tr><td>Revisão</td><td>O que confirma, enfraquece ou corrige o alerta?</td></tr>
+</tbody></table></section>
+<p class="foot">Protótipo inicial · Dados simulados · Sem conexão com bases empresariais ou regulatórias · Método sujeito a validação independente. A ausência de dados não significa ausência de risco. O Radar não substitui auditoria, supervisão regulatória ou análise profissional.</p>
+</main>
+<script>
+const data={
+aurora:{status:"Atenção",level:"attention",liq:"1,08",debt:"3,4×",trend:"Piora leve",bars:[62,58,48,25],checks:["Confirmar evolução do caixa operacional.","Conferir calendário de vencimentos.","Comparar dados divulgados com demonstrações auditadas."]},
+ponte:{status:"Alerta",level:"alert",liq:"0,82",debt:"5,1×",trend:"Piora persistente",bars:[82,78,68,44],checks:["Validar obrigações de curto prazo e linhas disponíveis.","Mapear concentração de clientes e fornecedores.","Verificar atrasos, renegociações e covenants divulgados."]},
+norte:{status:"Rotina",level:"routine",liq:"1,65",debt:"2,1×",trend:"Estável",bars:[28,34,22,18],checks:["Manter acompanhamento periódico.","Reavaliar após divulgação de resultados.","Verificar se a estabilidade se mantém em cenário adverso."]},
+vale:{status:"Atenção",level:"attention",liq:"1,02",debt:"4,0×",trend:"Oscilação",bars:[54,66,42,36],checks:["Separar efeito sazonal de queda estrutural.","Conferir recebíveis e inadimplência de clientes.","Comparar fluxo de caixa com lucro reportado."]}
+};
+const $=id=>document.getElementById(id);
+$("company").addEventListener("change",e=>{const d=data[e.target.value];$("status").textContent=d.status;$("status").style.color=d.level==="alert"?"#ffc0c0":d.level==="routine"?"#a9f0d0":"#ffe0a0";$("pill").className="pill "+d.level;$("pill").textContent=d.level==="alert"?"REVISÃO PRIORITÁRIA":d.level==="routine"?"ACOMPANHAMENTO":"MONITORAR";$("liq").textContent=d.liq;$("debt").textContent=d.debt;$("trend").textContent=d.trend;$("bars").innerHTML=["Liquidez","Endividamento","Operação","Governança"].map((n,i)=>'<div class="barrow"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+d.bars[i]+'%"></div></div><b>'+d.bars[i]+'</b></div>').join("");$("checks").innerHTML=d.checks.map(x=>"<li>"+x+"</li>").join("")});
+</script></body></html>
