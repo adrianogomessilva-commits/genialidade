@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validar páginas, segurança e JavaScript
+    name: Validar páginas, segurança e modelos científicos
     runs-on: ubuntu-latest
     steps:
       - name: Baixar código do repositório
@@ -27,5 +27,13 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Validar links, acessibilidade e cabeçalhos
         run: python3 .github/scripts/validate_site.py
+
+      - name: Executar testes científicos e de regressão
+        run: python -m unittest discover -s tests -v
