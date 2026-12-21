@@ -111,7 +111,7 @@ A GENIALIDADE PRODUÇÕES poderá contribuir com comunicação, arte e conteúdo
 
 ## Pesquisa GENIALIDADE — A Era do Gelo
 
-Estudo independente sobre riscos de crise econômica mundial, ciclos dos criptoativos e segurança da inteligência artificial. O projeto distingue evidências verificáveis, cenários plausíveis e alegações não comprovadas, com foco em prevenção e resiliência.
+Observatório com duas frentes principais — Era do Gelo das Criptomoedas e Era do Gelo da Economia Mundial — e uma investigação sobre a possível relação entre elas. A manchete de pesquisa pergunta se uma crise maior que 1929 é fato, atribuição ou cenário possível.
 
 **[Abrir a pesquisa e a documentação](pesquisas/era-do-gelo/README.md)**
 
