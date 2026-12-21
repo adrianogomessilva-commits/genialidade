@@ -12,6 +12,10 @@ As fontes abaixo foram selecionadas para compor a primeira linha de base. Regist
 | International AI Safety Report 2026 — Extended Summary | 03/02/2026 | Segurança da IA | Perda de controle, riscos cibernéticos, avaliações e defesas em camadas | Resumo para formuladores; consultar o relatório completo para detalhes |
 | Anthropic — Risk Report Updates | 10/12/2026 | Riscos catastróficos da IA | Autoavaliação empresarial de desalinhamento e automação de P&D | Fonte primária da empresa sobre seus próprios sistemas; não é avaliação independente |
 | Reuters — Bitcoin likely to remain subdued next year after a painful 2026 | 18/12/2026 | Criptoativos | Desempenho recente do Bitcoin, pressões de mercado e perspectivas | Reportagem baseada em dados e opiniões de participantes; não representa todos os criptoativos |
+| Coinbase Institutional — Weekly: Carry and Consequence | 17/12/2026 | Liquidez e mercado cripto | Queda do Bitcoin, fluxos de ETFs, vendas e condições macrofinanceiras | Fonte de participante do setor; seus dados e sua interpretação devem ser comparados com fontes independentes |
+| Binance Research — Key Trends in Crypto: December 2026 | 16/12/2026 | Mercado cripto | Variação da capitalização total do mercado em novembro e fatores de liquidez | Fonte da exchange; metodologia e interesses comerciais devem ser considerados |
+| Financial Stability Board — Crypto-assets and Global Stablecoins | Página institucional, consultada em 21/12/2026 | Interconexão financeira | Canais potenciais de transmissão de estresse por criptoativos e stablecoins | Descreve riscos condicionais; não demonstra que um contágio sistêmico esteja ocorrendo |
+| Federal Reserve History — The Great Depression | Página histórica, consultada em 21/12/2026 | História econômica | Duração, produção, desemprego, falências bancárias e deflação na Grande Depressão dos EUA | Referência histórica norte-americana; comparações internacionais exigem dados específicos |
 | Exame — patrimônio de Larry Ellison | 14/12/2026 | Tecnologia e finanças | Queda estimada de mais de US$ 260 bilhões (aprox. R$ 1,49 trilhão) em patrimônio estimado; exposição da Oracle à expansão de IA | Patrimônio estimado ligado à cotação das ações; não equivale a perda de dinheiro vivo |
 | Economic Times / PTI — Larry Ellison sobre “SaaS apocalypse” | 28/10/2026 | IA e indústria de software | Contraponto à atribuição de uma fala apocalíptica ao próprio Ellison | Declaração empresarial sobre software como serviço, não sobre extinção humana |
 | CBS News / 60 Minutes — transcrição de Dario Amodei | 13/12/2026 | Segurança da IA | Declarações sobre controle, autonomia, riscos catastróficos e salvaguardas | Declaração de dirigente de empresa que desenvolve IA; precisa de avaliação independente |
@@ -63,6 +67,13 @@ As fontes abaixo foram selecionadas para compor a primeira linha de base. Regist
 - Congressional Research Service: https://www.everycrsreport.com/reports/R48435.html
 - Banco Central do Brasil: https://www.bcb.gov.br/acessoinformacao/autonomia
 - Lei Complementar nº 179/2021: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp179.htm
+
+## Fontes para a investigação cruzada entre cripto e economia
+
+- Coinbase Institutional: https://www.coinbase.com/institutional/research-insights/research/weekly-market-commentary/weekly-2026-12-17
+- Binance Research: https://www.binance.com/en/blog/research/784429424020379966
+- Financial Stability Board: https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/crypto-assets-and-global-stablecoins/
+- Federal Reserve History: https://www.federalreservehistory.org/essays/great-depression
 
 ## Próximas fontes a incorporar
 
