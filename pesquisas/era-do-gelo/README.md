@@ -8,7 +8,7 @@
 
 ## Acesso ao observatório visual
 
-Abra a [página do Observatório A Era do Gelo](./index.html) para consultar as três frentes de pesquisa e o primeiro painel de declarações públicas.
+Abra a [página do Radar de Impacto Global](./index.html) para acompanhar como falas, decisões e ações de líderes podem afetar as economias e como verificaremos os efeitos.
 
 ## Pergunta central
 
@@ -54,6 +54,7 @@ As três frentes serão estudadas em conjunto quando houver mecanismos verificá
 - [Plano de trabalho e indicadores](PLANO-DE-TRABALHO.md)
 - [Registro de fontes](FONTES.md)
 - [Monitoramento de declarações de líderes, investidores e pesquisadores](MONITORAMENTO-DE-DECLARACOES.md)
+- [Radar de Impacto Global — poder político e consequências econômicas](RADAR-DE-IMPACTO-POLITICO.md)
 
 ## Acompanhamento de declarações públicas
 
