@@ -2,7 +2,7 @@
 
 **Estado:** especificação de arquitetura em desenvolvimento  
 **Escopo:** monitoramento econômico-financeiro, fragilidade empresarial, choques sistêmicos e integridade informacional.  
-**Regra editorial:** transparência máxima dos indicadores; cautela nas interpretações individuais.
+**Regra editorial:** transparência máxima dos indicadores; cautela nas interpretações individuais. Nomes de pessoas, empresas, marcas e produtos são omitidos da análise, salvo exceção restrita de fonte pública, conforme [Política de anonimização e uso de fontes públicas](./politica-anonimizacao-fontes-publicas.md).
 
 ## 1. Objetivo
 
@@ -88,7 +88,7 @@ Cada observação deve conter, quando aplicável:
 - supersedes e revision_reason, quando houver correção;
 - evidence_digest ou hash, quando tecnicamente disponível.
 
-Campos desconhecidos permanecem nulos/indisponíveis, nunca inventados.
+Campos desconhecidos permanecem nulos/indisponíveis, nunca inventados. Identificadores internos necessários à auditoria não devem ser reproduzidos na narrativa pública; a divulgação externa segue a política de anonimização e a exceção de fonte pública.
 
 ## 6. Aplicação ao IDEI
 
