@@ -29,3 +29,9 @@ jobs:
 
       - name: Validar links, acessibilidade e cabeçalhos
         run: python3 .github/scripts/validate_site.py
+
+      - name: Instalar validador do contrato de dados
+        run: python3 -m pip install --requirement .github/requirements-validation.txt
+
+      - name: Testar contrato JSON Schema do RADAR GLOBAL
+        run: python3 -m unittest discover -s tests/radar_global -p 'test_*.py' -v
