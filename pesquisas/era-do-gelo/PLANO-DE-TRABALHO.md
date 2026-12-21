@@ -10,6 +10,14 @@
 - [ ] Validar as séries estatísticas com dados primários e documentar metodologia.
 - [ ] Adicionar referências de BIS, FSB, Banco Mundial e Banco Central do Brasil.
 
+## Fase 2 — Duas frentes principais e painel de ligação
+
+- [x] Separar o índice em Era do Gelo das Criptomoedas e Era do Gelo da Economia Mundial.
+- [x] Criar uma investigação independente sobre canais de transmissão entre as duas.
+- [x] Formular a manchete “Possível crise maior do que a de 1929: fato ou invenção? Atribuição ou cenário possível?” como pergunta, não como conclusão.
+- [ ] Construir série histórica comparável de indicadores econômicos e criptoativos.
+- [ ] Medir a persistência das quedas, liquidez e exposição cruzada.
+
 ## Fase 2 — Painel de indicadores
 
 ### Economia
@@ -34,7 +42,14 @@
 - Robustez de salvaguardas, segurança de modelos e proteção de infraestrutura.
 - Transparência, auditoria externa, comunicação de incidentes e governança.
 
-## Fase 3 — Cenários
+## Fase 3 — Teste de causalidade e interconexões
+
+- Medir a transmissão de condições financeiras globais para criptoativos.
+- Medir possíveis canais de retorno do estresse cripto ao sistema financeiro, incluindo stablecoins, reservas, fundos, credores e infraestrutura de pagamentos.
+- Diferenciar correlação, reação de curto prazo e efeito persistente sobre a economia real.
+- Comparar explicações alternativas e registrar evidências que refutem a hipótese de amplificação cruzada.
+
+## Fase 4 — Cenários
 
 Desenvolver pelo menos três cenários para cada frente:
 
@@ -44,7 +59,7 @@ Desenvolver pelo menos três cenários para cada frente:
 
 Para cada cenário: horizonte temporal, mecanismos, indicadores antecedentes, evidências contrárias, impacto potencial e medidas de redução de danos. Não inventar probabilidades.
 
-## Fase 4 — Prevenção e propostas
+## Fase 5 — Prevenção e propostas
 
 - Economia: transparência fiscal, supervisão prudencial, gestão de alavancagem, liquidez, testes de estresse e planos de continuidade.
 - Criptoativos: segregação patrimonial, controles de custódia, transparência de reservas, gestão de liquidez, segurança de protocolos e transição criptográfica planejada.
@@ -52,7 +67,7 @@ Para cada cenário: horizonte temporal, mecanismos, indicadores antecedentes, ev
 
 As propostas serão civis, pacíficas e compatíveis com leis e direitos fundamentais.
 
-## Fase 5 — Produtos do projeto
+## Fase 6 — Produtos do projeto
 
 - Relatório trimestral de risco global.
 - Painel público de indicadores e fontes.
