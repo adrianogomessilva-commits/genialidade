@@ -1,0 +1,25 @@
+{
+  "series_id": "demo-quarterly-credit-series",
+  "indicator_name": "Crédito agregado demonstrativo",
+  "publisher": "Publicador de teste (não é fonte real)",
+  "dataset_name": "Conjunto sintético para validação estrutural",
+  "source_reference": "https://example.invalid/series/demo",
+  "license_status": "unknown",
+  "license_reference": null,
+  "geography": "Agregado demonstrativo sem país real",
+  "coverage": "Exemplo de metadados; não representa população observada.",
+  "frequency": "quarterly",
+  "unit": "índice demonstrativo (sem valor)",
+  "currency": null,
+  "seasonal_adjustment": "unknown",
+  "collection_status": "metadata_only",
+  "last_source_update": null,
+  "last_collected_at": null,
+  "methodology_reference": null,
+  "observations": [],
+  "limitations": [
+    "Registro sintético, sem observações reais.",
+    "A licença não foi verificada; não autoriza redistribuição.",
+    "Nenhuma coleta ou conexão com fonte externa foi realizada."
+  ]
+}
