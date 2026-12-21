@@ -24,6 +24,13 @@ Projeto independente que reúne as frentes **GENIALIDADE**, **GENIALIDADESYSTEM*
 │   └── genialidade-quinta-revolucao.svg # Arte institucional da Quinta Revolução
 ├── system/
 │   └── index.html              # Área GENIALIDADESYSTEM
+├── pesquisas/
+│   └── era-do-gelo/            # Economia mundial, criptoativos e riscos da IA
+│       ├── README.md
+│       ├── PESQUISA-INICIAL-2026-12-21.md
+│       ├── METODOLOGIA.md
+│       ├── FONTES.md
+│       └── PLANO-DE-TRABALHO.md
 ├── producoes/
 │   └── index.html              # Área GENIALIDADE PRODUÇÕES
 ├── calculadora/
@@ -100,3 +107,12 @@ A área GENIALIDADESYSTEM já apresenta a identidade institucional **GENIALIDADE
 O programa está em preparação documental no GENIALIDADE-PRATA. Seu repositório independente ainda aguarda criação. A participação será desenvolvida por escopos verificáveis, sem anunciar integração, parceria, data global ou resultado ainda não confirmado.
 
 A GENIALIDADE PRODUÇÕES poderá contribuir com comunicação, arte e conteúdos criativos, preservando sua finalidade própria.
+
+
+## Pesquisa GENIALIDADE — A Era do Gelo
+
+Estudo independente sobre riscos de crise econômica mundial, ciclos dos criptoativos e segurança da inteligência artificial. O projeto distingue evidências verificáveis, cenários plausíveis e alegações não comprovadas, com foco em prevenção e resiliência.
+
+**[Abrir a pesquisa e a documentação](pesquisas/era-do-gelo/README.md)**
+
+A pesquisa está em desenvolvimento na branch `research/era-do-gelo-2026`; não altera a versão de produção.
