@@ -156,3 +156,9 @@ O contrato JSON Schema para estruturar observações está em [schemas/radar-glo
 O esquema valida a estrutura e alguns estados condicionais: registros indisponíveis precisam explicar a ausência e não podem apresentar valor numérico; registros revisados precisam apontar o registro anterior e justificar a revisão. A validação estrutural não comprova a veracidade da fonte, não substitui revisão humana e depende de um validador compatível com JSON Schema 2020-12, incluindo suporte ao formato `date-time`.
 
 A próxima etapa é criar testes automatizados com exemplos válidos e inválidos, e só então integrar o contrato ao protótipo e aos conectores de dados.
+
+
+## 12. Continuidade metodológica — indicadores e prevenção de danos
+
+- [Protocolo de verificação, prevenção de danos e correção](./protocolo-verificacao-prevencao-danos.md): portão editorial obrigatório antes de publicar afirmações ou alertas.
+- [Dicionário inicial de indicadores e fontes públicas](./dicionario-indicadores-fontes.md): definições, fontes potenciais, limitações e plano de implementação. Nenhuma série foi conectada por essa especificação.
