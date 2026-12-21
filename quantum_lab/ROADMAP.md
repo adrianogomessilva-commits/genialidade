@@ -9,7 +9,8 @@ Este roteiro mantém o projeto no escopo civil, pacífico, científico e educati
 - Modelos de decoerência com varreduras determinísticas e saída JSON.
 - Modelo unidimensional toy de potencial de Lennard-Jones, em unidades reduzidas.
 - Cadeia harmônica clássica 1D com frequências e perfis ortonormais dos modos normais para extremidades fixas.
-- Testes automatizados para invariantes dos canais, reprodutibilidade, parâmetros inválidos, normalização, ortogonalidade e equação discreta dos modos harmônicos.
+- Comparação independente dos quadrados das frequências analíticas com autovalores de matriz dinâmica calculados pelo método de Jacobi para N = 1 a 8 e três combinações de parâmetros.
+- Testes automatizados para invariantes dos canais, reprodutibilidade, parâmetros inválidos, normalização, ortogonalidade, equação discreta dos modos e comparação matricial.
 - GitHub Actions executa a suíte Python e valida páginas, links, acessibilidade básica e JavaScript.
 
 ## Próximas etapas
@@ -29,8 +30,8 @@ Este roteiro mantém o projeto no escopo civil, pacífico, científico e educati
 
 ### 3. Escala atômica — caminho educacional
 - Documentar unidades reduzidas e forma do potencial de Lennard-Jones.
-- Comparar os modos harmônicos analíticos com uma solução matricial independente para pequenos N.
-- Acrescentar exemplos pequenos de sensibilidade a parâmetros, sem extrapolar para materiais reais.
+- Concluído: comparação independente das frequências harmônicas com autovalores matriciais para pequenos N.
+- Próximo: acrescentar exemplos pequenos de sensibilidade a parâmetros, sem extrapolar para materiais reais.
 - Antes de qualquer comparação com dados publicados, registrar referência, condições e unidades e criar testes independentes.
 - Não alegar equivalência com DFT, dinâmica molecular validada ou caracterização experimental.
 
