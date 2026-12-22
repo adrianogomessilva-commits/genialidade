@@ -19,6 +19,6 @@ export const REGIONS=[
  {id:"usa",name:"Estados Unidos",coverageNote:"Cobertura piloto: Estados Unidos.",countries:[{code:"USA",name:"Estados Unidos"}]},
  {id:"brazil",name:"Brasil",coverageNote:"Cobertura piloto: Brasil.",countries:[{code:"BRA",name:"Brasil"}]}
 ];
-export const CRON_JOBS={"0 6 * * *":"asia","0 10 * * *":"europe","0 14 * * *":"americas","0 22 * * *":"consolidate"};
+export const CRON_JOBS={"0 6 * * *":"asia","0 10 * * *":"europe","0 14 * * *":"usa","0 18 * * *":"brazil","0 22 * * *":"consolidate"};
 export const REGION_BY_ID=Object.fromEntries(REGIONS.map(x=>[x.id,x]));
 export const INDICATOR_BY_CODE=Object.fromEntries(INDICATORS.map(x=>[x.code,x]));
