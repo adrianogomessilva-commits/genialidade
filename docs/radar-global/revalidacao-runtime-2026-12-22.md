@@ -100,3 +100,16 @@ A listagem Cloudflare não identificou banco denominado `radar-global-validation
 O próximo passo permanece condicionado a autorização expressa e específica para preparar o D1 isolado de validação e executar nele a sequência autorizada. A autorização não se estende a `radar-global-dev`, produção, coleta manual, Cron, deployment do Worker ou merge.
 
 **Regra permanente:** primeiro a evidência; depois a análise; só então a conclusão. Falha de infraestrutura não é crise econômica. Observação não é conclusão. Hipótese não é fato.
+
+## 8. Evolução subsequente na branch do PR (não implantada)
+
+Após a fotografia somente leitura acima, o código do PR foi aperfeiçoado, sem alterar o Worker remoto:
+
+- O catálogo passou a mapear separadamente os cinco horários observados: Ásia, Europa, Estados Unidos, Brasil e consolidação. O horário de 14:00 UTC passa a chamar somente Estados Unidos; 18:00 UTC chama somente Brasil.
+- A função de coleta passou a preservar `http_status`, ETag, Last-Modified e quantidade de linhas recebidas no objeto de erro. Respostas HTTP 502 e respostas 200 sem registros deixam de perder o status HTTP no caminho de falha.
+- As gravações de observações de cada região e o marcador `source_runs.status='success'` passaram a compor uma única chamada `DB.batch()`, limitada pelo projeto a 2.000 instruções. O D1 documenta que uma chamada batch é executada em uma transação e que, se uma instrução falhar, nenhuma alteração do lote é aplicada: https://developers.cloudflare.com/d1/worker-api/d1-database/#batch
+- Se o lote exceder o limite configurado, o código recusa a gravação antes de chamar D1. Se a confirmação da operação ficar ambígua, o código consulta o estado persistido antes de registrar falha.
+- Foram adicionados testes sintéticos para mapeamento dos Cron, preservação do status HTTP, resposta vazia da fonte, lote atômico único, falha de lote e recusa prévia de lote acima do limite.
+
+Essas alterações estão somente na branch `docs/radar-global-risco-ia-controle` do PR #8. O Worker implantado e os cinco Cron remotos não foram alterados. O D1 `radar-global-dev` não foi escrito nem utilizado para validar esse código. A execução CI correspondente ao último commit precisa concluir antes de considerar esses testes aprovados.
+
