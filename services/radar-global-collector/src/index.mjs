@@ -16,7 +16,10 @@ export function normalizeObservation(record,regionId,country){
  if(!/^\d{4}$/.test(period))throw new Error("Período anual inválido recebido da fonte.");
  const code=record?.indicator?.id;
  if(!INDICATOR_BY_CODE[code])throw new Error("Indicador fora do catálogo permitido.");
- const value=record.value===null||record.value===undefined?null:Number(record.value);
+ const rawValue=record?.value;
+ if(typeof rawValue==="string"&&rawValue.trim()==="")throw new Error("Valor vazio recebido da fonte; não pode ser convertido em zero.");
+ if(rawValue!==null&&rawValue!==undefined&&typeof rawValue!=="string"&&typeof rawValue!=="number")throw new Error("Tipo de valor não suportado recebido da fonte.");
+ const value=rawValue===null||rawValue===undefined?null:Number(rawValue);
  if(value!==null&&!Number.isFinite(value))throw new Error("Valor não numérico recebido da fonte.");
  return{regionId,countryCode:country.code,countryName:country.name,indicatorCode:code,referencePeriod:period,value,valueStatus:value===null?"not_available":"available",missingReason:value===null?"A fonte não forneceu valor para este período.":null,sourceRawJson:JSON.stringify(record)};
 }
