@@ -84,23 +84,30 @@ export async function collectRegionsIndependently(regionIds,collector){
 }
 export function regionsForJob(job){
  if(job==="americas")return ["usa","brazil"];
- if(job==="asia"||job==="europe")return [job];
+ if(job==="asia"||job==="europe"||job==="usa"||job==="brazil")return [job];
  return [];
 }
-async function fetchRecords(region){
+export async function fetchRecords(region,fetcher=fetch){
  const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;let sourceDataLastUpdated=null;
- for(let page=1;page<=pages;page++){
-  const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}});
-  httpStatus=response.status;etag=response.headers.get("etag");lastModified=response.headers.get("last-modified");
-  if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
-  const payload=await response.json();
-  if(!Array.isArray(payload)||!payload[0]||(payload[1]!==null&&payload[1]!==undefined&&!Array.isArray(payload[1])))throw new Error("Formato inesperado na resposta da API World Bank.");
-  const reportedPages=Number(payload[0].pages||1);
-  if(!Number.isInteger(reportedPages)||reportedPages<1||reportedPages>100)throw new Error("Paginação inválida ou excessiva retornada pela fonte.");
-  pages=reportedPages;sourceDataLastUpdated=payload[0].lastupdated||sourceDataLastUpdated;records.push(...(Array.isArray(payload[1])?payload[1]:[]));
+ try{
+  for(let page=1;page<=pages;page++){
+   const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}},fetcher);
+   httpStatus=response.status;etag=response.headers?.get?.("etag")??null;lastModified=response.headers?.get?.("last-modified")??null;
+   if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
+   const payload=await response.json();
+   if(!Array.isArray(payload)||!payload[0]||(payload[1]!==null&&payload[1]!==undefined&&!Array.isArray(payload[1])))throw new Error("Formato inesperado na resposta da API World Bank.");
+   const reportedPages=Number(payload[0].pages||1);
+   if(!Number.isInteger(reportedPages)||reportedPages<1||reportedPages>100)throw new Error("Paginação inválida ou excessiva retornada pela fonte.");
+   pages=reportedPages;sourceDataLastUpdated=payload[0].lastupdated||sourceDataLastUpdated;records.push(...(Array.isArray(payload[1])?payload[1]:[]));
+  }
+  if(records.length===0)throw new Error("A fonte retornou zero registros para o escopo esperado.");
+  return{records,httpStatus,etag,lastModified,sourceDataLastUpdated};
+ }catch(error){
+  const wrapped=new Error(error instanceof Error?error.message:"Falha não classificada na leitura da fonte.",{cause:error});
+  wrapped.name=error instanceof Error?error.name:"Error";
+  wrapped.httpStatus=httpStatus;wrapped.etag=etag;wrapped.lastModified=lastModified;wrapped.sourceDataLastUpdated=sourceDataLastUpdated;
+  throw wrapped;
  }
- if(records.length===0)throw new Error("A fonte retornou zero registros para o escopo esperado.");
- return{records,httpStatus,etag,lastModified,sourceDataLastUpdated};
 }
 async function batchChunks(db,statements){
  for(let i=0;i<statements.length;i+=40)await db.batch(statements.slice(i,i+40));
@@ -136,7 +143,9 @@ async function collectRegion(db,regionId,scheduledFor=now()){
   return{runId,regionId,status:"success",rowsReceived:received,newVersions:inserted,revisedVersions:revised,unchangedRows:unchanged,nullRows:nulls,latestReferencePeriod:latestPeriod};
  }catch(error){
   const status=received>0?"partial":"failed";const message=error instanceof Error?error.message.slice(0,500):"Falha não classificada.";
-  await db.prepare("UPDATE source_runs SET finished_at=?,status=?,http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,error_class=?,error_message=? WHERE run_id=?").bind(now(),status,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,error?.name||"Error",message,runId).run();
+  httpStatus=Number.isInteger(error?.httpStatus)?error.httpStatus:httpStatus;
+  etag=error?.etag??etag;lastModified=error?.lastModified??lastModified;sourceDataLastUpdated=error?.sourceDataLastUpdated??sourceDataLastUpdated;
+  await db.prepare("UPDATE source_runs SET finished_at=?,status=?,http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,error_class=?,error_message=?,response_etag=?,response_last_modified=? WHERE run_id=?").bind(now(),status,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,error?.name||"Error",message,etag,lastModified,runId).run();
   console.error(JSON.stringify({event:"radar_collection_failed",regionId,runId,status,message}));
   return{runId,regionId,status,rowsReceived:received,newVersions:inserted,revisedVersions:revised,error:message};
  }
