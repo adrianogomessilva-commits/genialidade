@@ -13,7 +13,7 @@ A auditoria direta do Cloudflare D1 `radar-global-dev`, em 22/12/2026 às 04:09 
 - Uma linha em `daily_reports` e uma em `daily_report_versions`; esses registros não comprovam coleta regional bem-sucedida.
 - Worker de desenvolvimento implantado em versão anterior; a correção do registro HTTP ainda não foi implantada.
 
-O código do coletor foi recuperado e versionado. A correção de propagação do status HTTP está em preparação no código, mas ainda depende de revisão, testes e deploy autorizado.
+O código do coletor foi recuperado e versionado. A correção de propagação do status HTTP foi preparada e versionada no código, mas ainda depende de implantação no Worker e validação operacional.
 
 ## Limites operacionais
 
