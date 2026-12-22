@@ -8,6 +8,14 @@ test("old success is unavailable",()=>{const r=classifyFreshness({status:"succes
 test("no collection is not treated as zero",()=>assert.equal(classifyFreshness(null).state,"unavailable"));
 test("normalizes annual numeric source value",()=>{const r=normalizeObservation({date:"2024",value:2.4,indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"});assert.equal(r.value,2.4);assert.equal(r.valueStatus,"available");});
 test("keeps source null as unavailable, not zero",()=>{const r=normalizeObservation({date:"2024",value:null,indicator:{id:"FP.CPI.TOTL.ZG"}},"brazil",{code:"BRA",name:"Brasil"});assert.equal(r.value,null);assert.equal(r.valueStatus,"not_available");assert.ok(r.missingReason);});
+test("rejects an empty source value instead of converting it to zero",()=>{
+ assert.throws(()=>normalizeObservation({date:"2024",value:"",indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"}),/Valor vazio/);
+ assert.throws(()=>normalizeObservation({date:"2024",value:"   ",indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"}),/Valor vazio/);
+});
+test("rejects unsupported source value types instead of coercing them",()=>{
+ assert.throws(()=>normalizeObservation({date:"2024",value:true,indicator:{id:"NY.GDP.MKTP.KD.ZG"}},"brazil",{code:"BRA",name:"Brasil"}),/Tipo de valor/);
+});
+
 test("rejects indicator outside source catalog",()=>assert.throws(()=>normalizeObservation({date:"2024",value:1,indicator:{id:"UNKNOWN"}},"brazil",{code:"BRA",name:"Brasil"})));
 test("regional coverage is explicit and uses annual series",()=>{assert.deepEqual(REGIONS.map(x=>x.id),["asia","europe","usa","brazil"]);assert.equal(INDICATORS.length,3);assert.ok(INDICATORS.every(x=>x.frequency==="annual"));assert.deepEqual(Object.keys(CRON_JOBS).sort(),["0 6 * * *","0 10 * * *","0 14 * * *","0 18 * * *","0 22 * * *"].sort());assert.deepEqual(Object.values(CRON_JOBS).sort(),["asia","europe","usa","brazil","consolidate"].sort());});
 
