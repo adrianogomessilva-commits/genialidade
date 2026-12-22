@@ -56,6 +56,16 @@ Não foi encontrado objeto de histórico de migrations no catálogo SQLite. Assi
 
 Na listagem de recursos não foi identificado um D1 chamado `radar-global-validation`. Outro banco com nome de projeto distinto não foi presumido como ambiente de validação e não foi utilizado. A criação ou seleção de um D1 exclusivo de validação, sem Cron ativo e com dados sintéticos, exige autorização específica antes de qualquer escrita.
 
+## Escrita atômica por região — código no PR, ainda não implantado
+
+A branch em revisão agora mapeia os cinco horários observados no runtime para jobs independentes: Ásia, Europa, Estados Unidos, Brasil e consolidação. O Worker implantado não foi atualizado; essa mudança existe somente no código do PR.
+
+Para cada região, o código em revisão prepara todas as alterações de observações e inclui a atualização de `source_runs` para `success` na mesma chamada `DB.batch()`. O projeto limita essa unidade a 2.000 instruções. Se o limite for excedido, nenhuma chamada de escrita é enviada. Como o D1 executa uma chamada `batch()` em uma transação SQLite única, uma falha em qualquer instrução reverte todas as instruções daquele lote. O caminho de falha registra `failed` separadamente e zera os contadores de versões persistidas.
+
+A atomicidade é por região, não uma transação global entre todas as regiões. O registro inicial `running` é criado antes da coleta; o marcador `success` e as observações só são confirmados juntos. Se a confirmação da chamada ficar ambígua, o código consulta o estado de `source_runs` antes de tentar marcar a execução como falha.
+
+O contrato é baseado na documentação oficial de [D1 Database — batch()](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). Os novos testes usam respostas sintéticas e um D1 simulado para verificar que todo o conjunto é enviado em uma única chamada, que o marcador de sucesso pertence ao mesmo lote e que snapshots acima do limite são recusados antes da escrita. Esses testes não substituem a validação remota em D1 isolado.
+
 ## Resiliência e instrumentação — pendências
 
 - Preservar o código HTTP estruturado também quando a função de coleta lança uma exceção; hoje a mensagem pode conter 502 enquanto `http_status` permanece nulo.
