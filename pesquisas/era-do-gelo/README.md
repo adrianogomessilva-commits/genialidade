@@ -82,3 +82,8 @@ Cada nova afirmação importante deve gerar um registro com: afirmação examina
 ## Repositório de desenvolvimento dedicado
 
 A pesquisa também possui um repositório próprio para organizar o desenvolvimento, o painel visual e a evolução documental: [A Era do Gelo das Criptomoedas](https://github.com/adrianogomessilva-commits/Era-do-gel-das-Criptmoedas-). Este repositório dedicado continua vinculado ao RADAR GLOBAL da GENIALIDADE; não substitui a estrutura-mãe nem altera a branch principal do site.
+
+
+## Estado operacional atualizado — 22/12/2026
+
+A auditoria do D1 confirmou uma execução asiática com HTTP 502, zero observações atuais e zero versões históricas persistidas. O código foi recuperado e versionado; a correção do registro HTTP ainda não foi implantada. Nenhuma nova coleta ou alteração dos agendamentos foi realizada. A primeira coleta bem-sucedida continua pendente de evidência verificável. Consulte o [registro operacional atualizado](./STATUS-OPERACIONAL-2026-12-22.md) e a [auditoria técnica detalhada](https://github.com/adrianogomessilva-commits/Era-do-gel-das-Criptmoedas-/blob/main/ATUALIZACAO-OPERACIONAL-2026-12-22.md).
