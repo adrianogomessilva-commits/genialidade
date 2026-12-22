@@ -1,48 +1,71 @@
 # RADAR GLOBAL — coleta histórica e operação Cloudflare
 
-**Estado:** coletor em Worker de desenvolvimento, D1 separado e fonte WDI. A primeira execução e o agendamento devem ser conferidos nos registros operacionais; a existência do código não prova que uma coleta foi executada.
+**Estado:** Worker de desenvolvimento implantado; D1 de desenvolvimento ligado aos Cron Triggers ativos. **Não é ambiente isolado para testes remotos de migrations.**  
+**Revalidação de runtime:** 22/12/2026.
 
 ## Fonte e escopo
-Primeira fonte: API v2 do World Bank para World Development Indicators (WDI). A API pública não exige chave. O catálogo WDI indica licença CC BY 4.0; a atribuição do provedor original por indicador é preservada.
-Indicadores anuais: `NY.GDP.MKTP.KD.ZG` crescimento do PIB real; `FP.CPI.TOTL.ZG` inflação ao consumidor; `SL.UEM.TOTL.ZS` desemprego estimado pela ILO.
-Cobertura piloto:
-- Ásia: China, Índia, Indonésia, Japão, Coreia do Sul e Singapura.
-- Europa: Alemanha, França, Reino Unido, Itália, Espanha e Países Baixos.
-- Estados Unidos; Brasil.
-As amostras não representam a totalidade dos continentes. A frequência permanece anual; a coleta diária atualiza a cópia e detecta revisões, mas não transforma as séries em indicadores intradiários. Não inclui bolsa, preços de ativos ou cripto.
 
-## Histórico de versões
-D1 mantém catálogo de fontes, regiões e indicadores; cada tentativa de coleta; observação corrente por país/indicador/período; histórico de versões escrito por triggers SQL quando a resposta da fonte muda; e consolidações diárias. O hash abrange o registro retornado pela API, não apenas o número.
+Primeira fonte: API v2 do World Bank para World Development Indicators (WDI). A API pública não exige chave. O catálogo WDI indica licença CC BY 4.0; a atribuição do provedor original por indicador é preservada.
+
+Indicadores anuais:
+- `NY.GDP.MKTP.KD.ZG`: crescimento do PIB real;
+- `FP.CPI.TOTL.ZG`: inflação ao consumidor;
+- `SL.UEM.TOTL.ZS`: desemprego estimado pela ILO.
+
+Cobertura piloto:
+- Ásia: China, Índia, Indonésia, Japão, Coreia do Sul e Singapura;
+- Europa: Alemanha, França, Reino Unido, Itália, Espanha e Países Baixos;
+- Estados Unidos;
+- Brasil.
+
+As amostras não representam a totalidade dos continentes. A frequência é anual; a coleta diária atualiza a cópia e detecta revisões, mas não transforma as séries em indicadores intradiários. Não inclui bolsa, preços de ativos, câmbio em tempo real ou criptoativos.
+
+## Histórico e integridade
+
+D1 mantém catálogo de fontes, regiões e indicadores; tentativas de coleta; observações correntes; histórico de versões escrito por triggers SQL quando a resposta da fonte muda; e consolidações diárias.
+
 Um valor nulo publicado pela fonte é guardado como `not_available`, com justificativa. Ausência de valor não vira zero e nenhuma lacuna é preenchida por estimativa silenciosa.
 
-## Resiliência da coleta
-- A API de origem é consultada com até três tentativas por página em falhas de rede, HTTP 429 e respostas 5xx.
-- O cabeçalho `Retry-After` é respeitado com espera limitada a dois segundos; sem esse cabeçalho, os intervalos são progressivos e curtos.
-- Erros permanentes do cliente (por exemplo, HTTP 404) não são repetidos.
-- A etapa dos Estados Unidos e Brasil tenta as duas regiões de forma independente. Uma falha em uma delas não impede a tentativa da outra; o job registra falha agregada ao final se necessário.
-- Paginação é validada e limitada; resposta sem registros no escopo esperado é tratada como falha, não como coleta bem-sucedida vazia.
-- Cada erro mantém estado e mensagem na tabela de execuções, com logs estruturados sem incluir valores pessoais.
+## Runtime Cloudflare verificado
 
-## Frescor operacional
-- `current`: última coleta bem-sucedida em até 36 horas e execução mais recente bem-sucedida.
-- `delayed`: execução mais recente parcial/falha ou sucesso anterior entre 36 e 72 horas.
-- `unavailable`: sem coleta bem-sucedida ou sucesso há mais de 72 horas.
-Esses limites avaliam o coletor, não o ciclo econômico nem o atraso de publicação da fonte. O painel separa último ano com valor (`latestReferencePeriod`), última atualização informada pela API (`source_data_last_updated`) e horário da última coleta bem-sucedida. Se a API não informar a data de atualização, o campo permanece nulo.
+O Worker `radar-global-collector-dev` está ligado ao D1 `radar-global-dev` pelo binding `DB`. O Worker tem Cron Triggers ativos. Portanto, embora seja um recurso de desenvolvimento, o D1 recebe atividade automatizada e **não deve ser tratado como banco isolado para validação de migrations**.
 
-## Horários
-Cron Triggers ativos usam UTC:
-- `0 6 * * *`: Ásia (03:00 em Brasília; 15:00 em Tóquio).
-- `0 10 * * *`: Europa (07:00 em Brasília; horário local europeu varia com horário de verão).
-- `0 14 * * *`: Estados Unidos e Brasil (11:00 em Brasília; horário dos EUA varia com horário de verão).
-- `0 22 * * *`: consolidação perto de 19:00 em Brasília (UTC−3).
-São janelas do coletor, não horários oficiais de abertura/fechamento de bolsas. A rotina do piloto é diária; cada fonte futura exigirá frequência e calendário próprios.
+Os cinco horários observados no runtime são UTC:
+- `0 6 * * *`: Ásia (03:00 em Brasília);
+- `0 10 * * *`: Europa (07:00 em Brasília);
+- `0 14 * * *`: Estados Unidos (11:00 em Brasília);
+- `0 18 * * *`: Brasil (15:00 em Brasília);
+- `0 22 * * *`: consolidação diária (19:00 em Brasília).
 
-## Endereços de desenvolvimento
-- Worker de coleta: `https://radar-global-collector-dev.genialidadesystem.workers.dev`.
-- Painel de séries históricas no Pages Preview: `/radar-global/dados/`.
-- Banco D1: `radar-global-dev` (ambiente isolado de desenvolvimento).
+Essa configuração corrige uma divergência da documentação anterior, que descrevia quatro horários e agrupava Estados Unidos e Brasil no mesmo horário. A configuração foi apenas consultada; nenhum Cron foi alterado.
+
+## Estado de coleta observado em 22/12/2026
+
+A leitura somente de leitura do D1 encontrou quatro tentativas no dia: Ásia, Europa, Estados Unidos e Brasil; todas com estado `failed` e zero registros recebidos. A tentativa asiática contém mensagem de erro HTTP 502. Nas quatro tentativas, o campo estruturado `http_status` está nulo; nas outras três, a mensagem informa que a fonte retornou zero registros para o escopo esperado.
+
+O banco tem zero linhas em `observations_current` e zero em `observation_versions`. O relatório mais recente, gerado em `2026-12-22T22:00:58.371Z`, está classificado como `unavailable` e registra quatro falhas. Isso descreve o estado técnico da coleta, não uma conclusão econômica.
+
+## Isolamento e migrations
+
+O esquema observado em `radar-global-dev` já contém:
+- as tabelas e os gatilhos de base definidos em `0001_init.sql`;
+- a coluna `source_data_last_updated` de `0002_source_data_last_updated.sql`;
+- a coluna `daily_reports.version`, a tabela `daily_report_versions` e seus gatilhos de `0003_daily_report_versions.sql`.
+
+Não foi encontrado objeto de histórico de migrations no catálogo SQLite. Assim, a estrutura atual pode ser comparada aos arquivos, mas a data, a ordem e a operação que os aplicou não podem ser comprovadas pelo banco. As migrations 0002 e 0003 adicionam colunas que já existem nesse D1 e não devem ser reaplicadas nele.
+
+Na listagem de recursos não foi identificado um D1 chamado `radar-global-validation`. Outro banco com nome de projeto distinto não foi presumido como ambiente de validação e não foi utilizado. A criação ou seleção de um D1 exclusivo de validação, sem Cron ativo e com dados sintéticos, exige autorização específica antes de qualquer escrita.
+
+## Resiliência e instrumentação — pendências
+
+- Preservar o código HTTP estruturado também quando a função de coleta lança uma exceção; hoje a mensagem pode conter 502 enquanto `http_status` permanece nulo.
+- Distinguir registros recebidos da fonte, registros aceitos após validação e registros efetivamente persistidos.
+- Investigar por que as três regiões retornaram zero registros para o escopo esperado, sem presumir se a causa é filtro, paginação, contrato da API ou indisponibilidade.
+- Reconciliar o código versionado, a configuração do Worker e esta documentação antes de qualquer merge ou deployment.
+- Manter estados `failed`, `partial` e `success` distintos e demonstráveis.
 
 ## API somente leitura
+
 - `GET /health`
 - `GET /api/regions`
 - `GET /api/status`
@@ -51,9 +74,15 @@ São janelas do coletor, não horários oficiais de abertura/fechamento de bolsa
 - `GET /api/report/latest`
 - `GET /api/report/versions?date=AAAA-MM-DD`
 
-Cada consolidação do mesmo dia recebe uma versão arquivada quando o conteúdo muda. Atualizações idênticas de horário não criam versões repetidas.
-A API pública não oferece gravação; somente o cron escreve no banco.
+A API pública não oferece gravação. As rotinas agendadas do Worker são o caminho operacional de escrita; por isso o D1 ligado a elas não é o alvo correto para um teste remoto isolado.
 
 ## Limites
+
 WDI é anual e não cobre índices de bolsa, cotações intradiárias, câmbio em tempo real nem criptoativos. Não existe score global, probabilidade de crise ou limiar econômico aprovado. A consolidação é operacional e descritiva, não uma conclusão causal nem recomendação de investimento. Notificações externas não estão ativadas.
-Referências: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392 ; https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators ; https://creativecommons.org/licenses/by/4.0/ ; https://developers.cloudflare.com/d1/worker-api/ ; https://developers.cloudflare.com/workers/configuration/cron-triggers/
+
+Referências:
+- https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+- https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators
+- https://creativecommons.org/licenses/by/4.0/
+- https://developers.cloudflare.com/d1/worker-api/
+- https://developers.cloudflare.com/workers/configuration/cron-triggers/
