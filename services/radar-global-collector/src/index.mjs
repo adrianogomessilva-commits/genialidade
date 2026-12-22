@@ -105,12 +105,16 @@ export async function fetchRecords(region,fetcher=fetch){
  }catch(error){
   const wrapped=new Error(error instanceof Error?error.message:"Falha não classificada na leitura da fonte.",{cause:error});
   wrapped.name=error instanceof Error?error.name:"Error";
-  wrapped.httpStatus=httpStatus;wrapped.etag=etag;wrapped.lastModified=lastModified;wrapped.sourceDataLastUpdated=sourceDataLastUpdated;
+  wrapped.httpStatus=httpStatus;wrapped.etag=etag;wrapped.lastModified=lastModified;wrapped.sourceDataLastUpdated=sourceDataLastUpdated;wrapped.rowsReceived=records.length;
   throw wrapped;
  }
 }
-async function batchChunks(db,statements){
- for(let i=0;i<statements.length;i+=40)await db.batch(statements.slice(i,i+40));
+export const MAX_ATOMIC_BATCH_STATEMENTS=2000;
+export async function batchAtomically(db,statements){
+ if(!Array.isArray(statements))throw new TypeError("A lista de instruções D1 precisa ser um array.");
+ if(statements.length>MAX_ATOMIC_BATCH_STATEMENTS)throw new Error("Snapshot excede o limite conservador de "+MAX_ATOMIC_BATCH_STATEMENTS+" instruções atômicas; nenhuma gravação foi enviada.");
+ if(statements.length===0)return[];
+ return db.batch(statements);
 }
 async function getExisting(db,regionId){
  const r=await db.prepare("SELECT indicator_code,country_code,reference_period,payload_hash FROM observations_current WHERE region_id=?").bind(regionId).all();
@@ -138,16 +142,24 @@ async function collectRegion(db,regionId,scheduledFor=now()){
     "ON CONFLICT(indicator_code,country_code,reference_period) DO UPDATE SET region_id=excluded.region_id,country_name=excluded.country_name,value=excluded.value,value_status=excluded.value_status,missing_reason=excluded.missing_reason,version=CASE WHEN observations_current.payload_hash<>excluded.payload_hash THEN observations_current.version+1 ELSE observations_current.version END,payload_hash=excluded.payload_hash,source_raw_json=excluded.source_raw_json,last_seen_at=excluded.last_seen_at,source_updated_at=excluded.source_updated_at"
    ).bind(row.regionId,row.countryCode,row.countryName,row.indicatorCode,row.referencePeriod,row.value,row.valueStatus,row.missingReason,digest,row.sourceRawJson,started,started,sourceDataLastUpdated));
   }
-  await batchChunks(db,stmts);
-  await db.prepare("UPDATE source_runs SET finished_at=?,status='success',http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,response_etag=?,response_last_modified=? WHERE run_id=?").bind(now(),httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,etag,lastModified,runId).run();
+  if(stmts.length===0)throw new Error("Nenhum registro da resposta corresponde à cobertura e ao catálogo permitidos.");
+  const completedAt=now();
+  const finalizeRun=db.prepare("UPDATE source_runs SET finished_at=?,status='success',http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,response_etag=?,response_last_modified=? WHERE run_id=? AND status='running'").bind(completedAt,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,etag,lastModified,runId);
+  await batchAtomically(db,[...stmts,finalizeRun]);
   return{runId,regionId,status:"success",rowsReceived:received,newVersions:inserted,revisedVersions:revised,unchangedRows:unchanged,nullRows:nulls,latestReferencePeriod:latestPeriod};
  }catch(error){
-  const status=received>0?"partial":"failed";const message=error instanceof Error?error.message.slice(0,500):"Falha não classificada.";
+  const message=error instanceof Error?error.message.slice(0,500):"Falha não classificada.";
   httpStatus=Number.isInteger(error?.httpStatus)?error.httpStatus:httpStatus;
   etag=error?.etag??etag;lastModified=error?.lastModified??lastModified;sourceDataLastUpdated=error?.sourceDataLastUpdated??sourceDataLastUpdated;
-  await db.prepare("UPDATE source_runs SET finished_at=?,status=?,http_status=?,rows_received=?,new_versions=?,revised_versions=?,unchanged_rows=?,null_rows=?,latest_reference_period=?,source_data_last_updated=?,error_class=?,error_message=?,response_etag=?,response_last_modified=? WHERE run_id=?").bind(now(),status,httpStatus,received,inserted,revised,unchanged,nulls,latestPeriod,sourceDataLastUpdated,error?.name||"Error",message,etag,lastModified,runId).run();
+  received=Number.isInteger(error?.rowsReceived)?error.rowsReceived:received;
+  const persisted=await db.prepare("SELECT status,rows_received,new_versions,revised_versions,unchanged_rows,null_rows,latest_reference_period FROM source_runs WHERE run_id=?").bind(runId).first();
+  if(persisted?.status==="success"){
+   return{runId,regionId,status:"success",rowsReceived:persisted.rows_received,newVersions:persisted.new_versions,revisedVersions:persisted.revised_versions,unchangedRows:persisted.unchanged_rows,nullRows:persisted.null_rows,latestReferencePeriod:persisted.latest_reference_period};
+  }
+  const status="failed";
+  await db.prepare("UPDATE source_runs SET finished_at=?,status='failed',http_status=?,rows_received=?,new_versions=0,revised_versions=0,unchanged_rows=0,null_rows=0,latest_reference_period=NULL,source_data_last_updated=?,error_class=?,error_message=?,response_etag=?,response_last_modified=? WHERE run_id=? AND status='running'").bind(now(),httpStatus,received,sourceDataLastUpdated,error?.name||"Error",message,etag,lastModified,runId).run();
   console.error(JSON.stringify({event:"radar_collection_failed",regionId,runId,status,message}));
-  return{runId,regionId,status,rowsReceived:received,newVersions:inserted,revisedVersions:revised,error:message};
+  return{runId,regionId,status,rowsReceived:received,newVersions:0,revisedVersions:0,error:message};
  }
 }
 async function getLatestRun(db,regionId){
