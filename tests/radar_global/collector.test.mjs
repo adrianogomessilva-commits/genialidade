@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {classifyFreshness,normalizeObservation,fetchWithRetry,fetchRecords,isRetryableHttpStatus,retryDelayMs,regionsForJob,collectRegionsIndependently} from "../../services/radar-global-collector/src/index.mjs";
+import {classifyFreshness,normalizeObservation,fetchWithRetry,fetchRecords,batchAtomically,MAX_ATOMIC_BATCH_STATEMENTS,collectRegion,isRetryableHttpStatus,retryDelayMs,regionsForJob,collectRegionsIndependently} from "../../services/radar-global-collector/src/index.mjs";
 import {REGIONS,INDICATORS,CRON_JOBS} from "../../services/radar-global-collector/src/catalog.mjs";
 test("recent successful collection is current",()=>{const r=classifyFreshness({status:"success",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"current");});
 test("failed latest run with previous success is delayed",()=>{const r=classifyFreshness({status:"failed",last_success_at:"2026-12-21T00:00:00.000Z"},Date.parse("2026-12-21T19:00:00.000Z"));assert.equal(r.state,"delayed");});
@@ -120,4 +120,65 @@ test("preserves successful HTTP status when source returns no records for the re
   fetchRecords(REGIONS[0],async()=>response),
   error=>error.httpStatus===200&&error.message.includes("zero registros")
  );
+});
+
+function makeD1Mock({failBatch=false}={}){
+ const batches=[];
+ const calls=[];
+ return {
+  batches,calls,
+  prepare(sql){
+   return{
+    bind(...values){
+     return{
+      sql,values,
+      run:async()=>{calls.push({kind:"run",sql,values});return{success:true,meta:{changes:1}};},
+      all:async()=>({results:[]}),
+      first:async()=>({status:"running"})
+     };
+    }
+   };
+  },
+  batch:async(statements)=>{
+   batches.push(statements);
+   if(failBatch)throw new Error("synthetic batch failure");
+   return statements.map(()=>({success:true}));
+  }
+ };
+}
+function syntheticWdiResponse(){
+ return{
+  status:200,ok:true,
+  headers:{get:()=>null},
+  json:async()=>[{pages:1,lastupdated:"2026-12-01"},[{
+   date:"2024",value:"2.4",countryiso3code:"CHN",
+   indicator:{id:"NY.GDP.MKTP.KD.ZG"}
+  }]]
+ };
+}
+test("regional observations and success marker share one atomic D1 batch",async()=>{
+ const db=makeD1Mock();
+ const result=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>syntheticWdiResponse());
+ assert.equal(result.status,"success");
+ assert.equal(db.batches.length,1);
+ assert.equal(db.batches[0].length,2);
+ assert.match(db.batches[0][0].sql,/INSERT INTO observations_current/);
+ assert.match(db.batches[0][1].sql,/UPDATE source_runs SET finished_at=.*status='success'/);
+});
+test("failed regional batch records failure with zero committed observation counters",async()=>{
+ const db=makeD1Mock({failBatch:true});
+ const result=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>syntheticWdiResponse());
+ assert.equal(result.status,"failed");
+ assert.equal(result.newVersions,0);
+ assert.equal(result.revisedVersions,0);
+ assert.equal(db.batches.length,1);
+ assert.equal(db.batches[0].length,2);
+ assert.ok(db.calls.some(call=>call.sql.includes("status='failed'")));
+});
+test("atomic batch rejects an oversized snapshot before sending any D1 write",async()=>{
+ let calls=0;
+ const db={batch:async()=>{calls++;return[];}};
+ const statements=Array.from({length:MAX_ATOMIC_BATCH_STATEMENTS+1},()=>({}));
+ await assert.rejects(batchAtomically(db,statements),/limite conservador/);
+ assert.equal(calls,0);
 });
