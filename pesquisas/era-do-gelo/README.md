@@ -77,3 +77,8 @@ Consulte o [monitoramento inicial de declarações](MONITORAMENTO-DE-DECLARACOES
 ## Como o projeto será atualizado
 
 Cada nova afirmação importante deve gerar um registro com: afirmação examinada, fonte, data de publicação, período a que os dados se referem, evidência favorável, evidência contrária, limitações e conclusão provisória. Revisões devem preservar o histórico, sem apagar conclusões antigas.
+
+
+## Repositório de desenvolvimento dedicado
+
+A pesquisa também possui um repositório próprio para organizar o desenvolvimento, o painel visual e a evolução documental: [A Era do Gelo das Criptomoedas](https://github.com/adrianogomessilva-commits/Era-do-gel-das-Criptmoedas-). Este repositório dedicado continua vinculado ao RADAR GLOBAL da GENIALIDADE; não substitui a estrutura-mãe nem altera a branch principal do site.
