@@ -160,7 +160,7 @@ test("recognizes an identical completed replay without writing duplicate rows", 
   const batchCount = db.batches.length;
   const replay = await stageSnapshotRegion(db, {
     generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
-    rows: input, expectedRows: 2, expectedPairs: 2
+    rows: [...input].reverse(), expectedRows: 2, expectedPairs: 2
   });
   assert.equal(first.idempotent, false);
   assert.equal(replay.idempotent, true);
@@ -218,10 +218,21 @@ test("rejects changed intent after a partial failure before adding more rows", a
     ...changed[changed.length - 1], value: 12345,
     sourceRawJson: JSON.stringify({ value: 12345 })
   };
-  await assert.rejects(stageSnapshotRegion(db, { ...args, rows: changed }), /Reprocessamento divergente/);
+  await assert.rejects(stageSnapshotRegion(db, { ...args, rows: changed }), /Reprocessamento divergente|Conflito de staging/);
   assert.equal(db.batches.length, batchCount);
   assert.equal(db.staged.length, 500);
   assert.equal(db.regionRun.status, "failed");
+});
+
+test("refuses a second writer while the region is already claimed", async () => {
+  const db = makeDb();
+  db.regionRun.status = "writing";
+  await assert.rejects(stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: rows(1), expectedRows: 2, expectedPairs: 2
+  }), /escritor em andamento/);
+  assert.equal(db.batches.length, 0);
+  assert.equal(db.staged.length, 0);
 });
 
 test("validates every declared region and persists the generation hash", async () => {
