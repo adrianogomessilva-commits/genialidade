@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { stageSnapshotRegion } from "../../services/radar-global-collector/src/snapshot-generations.mjs";
 
-function makeDb({ failBatchNumber = null } = {}) {
+function makeDb({ failBatchNumber = null, expireWriterAfterBatch = null } = {}) {
   const batches = [];
   const staged = [];
   const generation = { status: "staging" };
   const regionRun = {
     status: "staging", source_run_id: "source-run-1", expected_pairs: 2,
-    expected_rows: null, staged_rows: 0, actual_pairs: 0, content_hash: null
+    expected_rows: null, staged_rows: 0, actual_pairs: 0, content_hash: null, writer_token: null
   };
   const expectedPairRows = [
     { country_code: "BRA", indicator_code: "NY.GDP.MKTP.KD.ZG" },
@@ -37,21 +37,24 @@ function makeDb({ failBatchNumber = null } = {}) {
             },
             run: async () => {
               if (sql.includes("SET status='writing'")) {
-                const expectedStatus = values[6];
+                const expectedStatus = values[7];
                 if (regionRun.status !== expectedStatus) return { success: true, meta: { changes: 0 } };
                 Object.assign(regionRun, {
-                  status: "writing", expected_rows: values[0], staged_rows: values[1],
-                  actual_pairs: values[2], content_hash: values[3], error_message: null
+                  status: "writing", writer_token: values[0], expected_rows: values[1],
+                  staged_rows: values[2], actual_pairs: values[3], content_hash: values[4],
+                  error_message: null
                 });
               }
               if (sql.includes("UPDATE snapshot_region_runs SET status='success'")) {
+                if (regionRun.writer_token !== values[8]) return { success: true, meta: { changes: 0 } };
                 Object.assign(regionRun, {
-                  status: "success", expected_rows: values[0], staged_rows: values[1],
+                  status: "success", writer_token: null, expected_rows: values[0], staged_rows: values[1],
                   actual_pairs: values[2], content_hash: values[3]
                 });
               }
               if (sql.includes("UPDATE snapshot_region_runs SET status='failed'")) {
-                Object.assign(regionRun, { status: "failed", error_message: values[4] });
+                if (regionRun.writer_token !== values[8]) return { success: true, meta: { changes: 0 } };
+                Object.assign(regionRun, { status: "failed", writer_token: null, error_message: values[4] });
               }
               return { success: true, meta: { changes: 1 } };
             }
@@ -62,10 +65,19 @@ function makeDb({ failBatchNumber = null } = {}) {
     async batch(statements) {
       batches.push(statements);
       if (failBatchNumber === batches.length) throw new Error("falha sintética entre lotes");
-      for (const statement of statements) {
-        if (statement.sql.startsWith("INSERT INTO snapshot_staging")) staged.push(statement.values);
-      }
-      return statements.map(() => ({ success: true, meta: { changes: 1 } }));
+      const results = statements.map(statement => {
+        if (statement.sql.startsWith("INSERT INTO snapshot_staging")) {
+          const token = statement.values[14];
+          if (regionRun.status !== "writing" || regionRun.writer_token !== token) {
+            return { success: true, meta: { changes: 0 } };
+          }
+          staged.push(statement.values);
+          return { success: true, meta: { changes: 1 } };
+        }
+        return { success: true, meta: { changes: 1 } };
+      });
+      if (expireWriterAfterBatch === batches.length) regionRun.writer_token = "newer-writer-token";
+      return results;
     }
   };
 }
@@ -222,6 +234,19 @@ test("rejects changed intent after a partial failure before adding more rows", a
   assert.equal(db.batches.length, batchCount);
   assert.equal(db.staged.length, 500);
   assert.equal(db.regionRun.status, "failed");
+});
+
+
+test("fences an obsolete writer after a newer attempt takes ownership", async () => {
+  const db = makeDb({ expireWriterAfterBatch: 1 });
+  await assert.rejects(stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: rows(300), expectedRows: 600, expectedPairs: 2
+  }), /Escritor obsoleto ou fencing perdido/);
+  assert.equal(db.staged.length, 500);
+  assert.equal(db.batches.length, 2);
+  assert.equal(db.regionRun.status, "writing");
+  assert.equal(db.regionRun.writer_token, "newer-writer-token");
 });
 
 test("refuses a second writer while the region is already claimed", async () => {
