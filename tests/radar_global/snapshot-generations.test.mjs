@@ -176,6 +176,7 @@ test("promotes only validated generations with compare-and-swap and audit histor
   const db = {
     prepare(sql) {
       return {
+        first: async () => ({ ...active }),
         bind(...values) {
           return {
             first: async () => sql.includes("snapshot_generations") ? { ...generation } : { ...active },
@@ -210,11 +211,10 @@ test("refuses promotion when the active generation changed after validation", as
   const db = {
     prepare(sql) {
       return {
+        first: async () => ({ generation_id: "generation-newer" }),
         bind() {
           return {
-            first: async () => sql.includes("snapshot_generations")
-              ? { status: "validated" }
-              : { generation_id: "generation-newer" }
+            first: async () => ({ status: "validated" })
           };
         }
       };
