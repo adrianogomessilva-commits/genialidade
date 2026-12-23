@@ -131,7 +131,7 @@ test("validates every declared region and persists the generation hash", async (
     row.payload_hash, row.source_raw_json, row.source_updated_at
   ]);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(
-    storedRows.map(canonical).sort().join("\\n")
+    storedRows.map(canonical).sort().join("\n")
   ));
   const physicalHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   const run = {
