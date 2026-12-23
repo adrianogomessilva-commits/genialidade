@@ -37,6 +37,40 @@ Estados da geração: `staging` → `validated` → `promoted`; qualquer falha d
 - Lotes parciais podem permanecer no staging após falha; como não apontam para `snapshot_active`, não se tornam visíveis como geração ativa. A retomada não apaga nem sobrescreve essas linhas: confere o hash da intenção e a igualdade canônica de cada linha existente antes de inserir somente o restante. Um estado `writing` abandonado não é retomado automaticamente; requer verificação auditada de que o escritor anterior terminou. Conteúdo divergente é rejeitado.
 - A cobertura esperada precisa vir do catálogo versionado e da resposta paginada completa da fonte. Um simples HTTP 200 não comprova completude.
 
+## Isolamento obrigatório para validação remota
+
+A auditoria da Cloudflare confirmou que o Worker `radar-global-collector-dev` usa o binding `DB` para o D1 `radar-global-dev` e possui cinco Cron schedules ativos. Portanto, esse par Worker/D1 é protegido e não pode ser alvo de teste concorrente, migration experimental ou escrita de validação.
+
+A consulta individual do D1 informou nove tabelas. O campo `num_tables` da listagem geral não deve ser usado como prova de quantidade: a especificação atual da API da Cloudflare marca esse campo como depreciado e impreciso.
+
+O ambiente remoto de validação deve ser provisionado separadamente, com estas identidades reservadas:
+
+- D1 exclusivo: `radar-global-validation`.
+- Worker exclusivo: `radar-global-validation-worker`.
+- O Worker de validação deve ter exatamente um binding D1, chamado `DB`, apontando para o UUID do D1 exclusivo.
+- O Worker de validação deve ter zero Cron schedules.
+- O Worker de validação não pode possuir service binding para `radar-global-collector-dev`.
+- O UUID do D1 de validação deve ser diferente do UUID protegido de `radar-global-dev`.
+- Metadados ausentes, incompletos ou divergentes bloqueiam a validação; não são interpretados como isolamento.
+
+### Preflight remoto somente de leitura
+
+O script `services/radar-global-collector/scripts/verify-isolated-cloudflare-target.mjs` consulta somente os endpoints GET da Cloudflare para o D1, os bindings do Worker e seus schedules. Ele não cria recursos, não aplica SQL, não executa migrations e não grava dados. O resultado só é `PASS` quando todas as condições acima são comprovadas; caso contrário, retorna `BLOCKED`.
+
+Execução manual, após provisionar os dois recursos isolados e obter um token de API com permissões somente de leitura:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=... \
+CLOUDFLARE_API_TOKEN=... \
+RADAR_GLOBAL_PROTECTED_D1_ID=... \
+RADAR_GLOBAL_VALIDATION_D1_ID=... \
+node services/radar-global-collector/scripts/verify-isolated-cloudflare-target.mjs
+```
+
+O script exige os dois UUIDs explicitamente e interrompe a execução quando são iguais. O token não deve ser salvo no repositório nem impresso nos logs. A suíte de unidade também testa cenários de banco compartilhado, binding incorreto, metadata ausente, service binding para o coletor protegido e Cron ativo.
+
+**Limite da evidência:** um preflight aprovado comprova a separação de configuração observada pela API; não prova concorrência real no D1. A prova concorrente ainda exigirá operações reais no D1 isolado, observação dos resultados e verificação de integridade, após autorização específica para as gravações nesse ambiente de teste.
+
 ## Integração ainda pendente
 
 O coletor atual e os endpoints ainda usam `observations_current`. Este protótipo não altera esses caminhos. Antes de integrar:
@@ -44,7 +78,8 @@ O coletor atual e os endpoints ainda usam `observations_current`. Este protótip
 - validar o manifesto e as combinações esperadas contra o catálogo de regiões/indicadores;
 - adaptar a consolidação diária para validar e promover somente uma geração global completa;
 - migrar leituras da API para a geração apontada por `snapshot_active`;
+- provisionar o D1 e o Worker remotos exclusivos de validação e obter um preflight `PASS`;
 - testar concorrência, repetição, falha entre lotes, reprocessamento e recuperação com D1 isolado;
-- provar a separação do D1 de validação dos Cron ativos e obter autorização específica antes de executar qualquer migration remota.
+- obter autorização específica antes de executar qualquer migration ou teste com gravação remota.
 
-**Critério de aceite:** uma geração incompleta ou inválida nunca altera o ponteiro ativo; uma geração integralmente validada só é promovida se o ponteiro anterior ainda for o esperado; a geração anterior permanece recuperável.
+**Critério de aceite:** uma geração incompleta ou inválida nunca altera o ponteiro ativo; uma geração integralmente validada só é promovida se o ponteiro anterior ainda for o esperado; a geração anterior permanece recuperável. Nenhum teste remoto é executado sem comprovação de isolamento.
