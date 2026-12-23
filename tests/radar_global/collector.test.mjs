@@ -179,7 +179,7 @@ test("preserves the failed HTTP run when a later synthetic collection succeeds",
  assert.match(db.sourceRuns[0].error_message,/HTTP 502/);
  assert.equal(db.sourceRuns[1].status,"success");
  assert.equal(db.batches.length,1);
- assert.equal(db.observations.length,0);
+ assert.equal(db.observations.length,1);
 });
 
 function makeD1Mock({failBatch=false}={}){
