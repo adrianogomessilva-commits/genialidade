@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS snapshot_region_runs (
   completed_at TEXT,
   error_message TEXT,
   content_hash TEXT,
+  writer_token TEXT,
   PRIMARY KEY (generation_id, region_id),
   UNIQUE (source_run_id),
   FOREIGN KEY (generation_id) REFERENCES snapshot_generations(generation_id)
