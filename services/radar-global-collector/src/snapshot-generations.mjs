@@ -61,12 +61,22 @@ export async function createSnapshotGeneration(db, {
     requireText(regionId, "regionId");
     const sourceRunId = requireText(sourceRunIds?.[regionId], "sourceRunIds." + regionId);
     const expectedPairs = expectedPairsByRegion?.[regionId];
-    if (!Number.isInteger(expectedPairs) || expectedPairs < 1) {
-      throw new TypeError("expectedPairsByRegion." + regionId + " precisa ser inteiro positivo.");
+    if (!Array.isArray(expectedPairs) || expectedPairs.length < 1) {
+      throw new TypeError("expectedPairsByRegion." + regionId + " precisa ser uma lista não vazia de pares.");
     }
+    const normalizedPairs = expectedPairs.map(pair => ({
+      countryCode: requireText(pair?.countryCode, "expectedPair.countryCode"),
+      indicatorCode: requireText(pair?.indicatorCode, "expectedPair.indicatorCode")
+    }));
+    const pairKeys = normalizedPairs.map(pair => pair.countryCode + "|" + pair.indicatorCode);
+    if (new Set(pairKeys).size !== pairKeys.length) throw new Error("Manifesto contém pares país/indicador duplicados.");
     statements.push(
       db.prepare("INSERT INTO snapshot_region_runs(generation_id,region_id,source_run_id,status,expected_pairs) VALUES(?,?,?,'staging',?)")
-        .bind(generationId, regionId, sourceRunId, expectedPairs)
+        .bind(generationId, regionId, sourceRunId, normalizedPairs.length)
+    );
+    for (const pair of normalizedPairs) statements.push(
+      db.prepare("INSERT INTO snapshot_expected_pairs(generation_id,region_id,country_code,indicator_code) VALUES(?,?,?,?)")
+        .bind(generationId, regionId, pair.countryCode, pair.indicatorCode)
     );
   }
   await db.batch(statements);
@@ -96,6 +106,10 @@ export async function stageSnapshotRegion(db, {
     throw new Error("A execução ou a cobertura esperada não corresponde ao manifesto da geração.");
   }
 
+  const expectedPairResult = await db.prepare("SELECT country_code,indicator_code FROM snapshot_expected_pairs WHERE generation_id=? AND region_id=? ORDER BY country_code,indicator_code")
+    .bind(generationId, regionId).all();
+  const expectedPairKeys = new Set((expectedPairResult.results || []).map(pair => pair.country_code + "|" + pair.indicator_code));
+  if (expectedPairKeys.size !== expectedPairs) throw new Error("Manifesto de pares esperado ausente ou inconsistente.");
   const keys = new Set();
   const pairs = new Set();
   const orderedRows = [...rows].sort((a, b) => canonicalRow(a).localeCompare(canonicalRow(b)));
@@ -107,8 +121,9 @@ export async function stageSnapshotRegion(db, {
     keys.add(key);
     pairs.add([row.countryCode, row.indicatorCode].join("|"));
   }
-  if (pairs.size !== expectedPairs) {
-    throw new Error("Cobertura país/indicador incompleta: pares observados diferentes dos esperados.");
+  if (pairs.size !== expectedPairs || pairs.size !== expectedPairKeys.size ||
+      [...pairs].some(pair => !expectedPairKeys.has(pair))) {
+    throw new Error("Cobertura país/indicador diverge do conjunto exato definido no manifesto.");
   }
 
   const contentHash = await sha256(orderedRows.map(canonicalRow).join("\n"));
