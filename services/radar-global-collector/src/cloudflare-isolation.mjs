@@ -1,4 +1,5 @@
 export const VALIDATION_DATABASE_NAME = "radar-global-validation";
+export const PROTECTED_DATABASE_NAME = "radar-global-dev";
 export const VALIDATION_WORKER_NAME = "radar-global-validation-worker";
 export const PROTECTED_WORKER_NAME = "radar-global-collector-dev";
 
@@ -8,6 +9,7 @@ export const PROTECTED_WORKER_NAME = "radar-global-collector-dev";
  */
 export function inspectCloudflareIsolation({
   protectedDatabaseId,
+  protectedDatabase,
   protectedWorkerName = PROTECTED_WORKER_NAME,
   validationDatabaseId,
   validationDatabase,
@@ -26,6 +28,21 @@ export function inspectCloudflareIsolation({
   checks.protectedDatabaseIdProvided = isText(protectedDatabaseId);
   if (!checks.protectedDatabaseIdProvided) {
     addFailure("O identificador do D1 protegido não foi informado.");
+  }
+
+  const observedProtectedDatabaseId = protectedDatabase?.uuid ?? protectedDatabase?.id;
+  checks.protectedDatabaseIdentityMatches =
+    isText(observedProtectedDatabaseId) &&
+    isText(protectedDatabaseId) &&
+    sameId(observedProtectedDatabaseId, protectedDatabaseId);
+  if (!checks.protectedDatabaseIdentityMatches) {
+    addFailure("A identidade retornada pela Cloudflare não corresponde ao ID informado para o D1 protegido.");
+  }
+
+  checks.protectedDatabaseNameMatches =
+    protectedDatabase?.name === PROTECTED_DATABASE_NAME;
+  if (!checks.protectedDatabaseNameMatches) {
+    addFailure("O D1 protegido não possui o nome exato esperado; isolamento não comprovado.");
   }
 
   checks.validationDatabaseIdProvided = isText(validationDatabaseId);
