@@ -221,7 +221,7 @@ function makeD1Mock({failBatch=false}={}){
    for(const statement of statements){
     if(statement.sql.includes("INSERT INTO observations_current"))observations.push({sql:statement.sql,values:statement.values});
     if(statement.sql.includes("status='success'")){
-     const run=sourceRuns.find(x=>x.run_id===statement.values[12]);
+     const run=sourceRuns.find(x=>x.run_id===statement.values[11]);
      if(run)Object.assign(run,{status:"success",http_status:statement.values[1],rows_received:statement.values[2],new_versions:statement.values[3],revised_versions:statement.values[4],unchanged_rows:statement.values[5],null_rows:statement.values[6]});
     }
    }
