@@ -89,7 +89,7 @@ test("refuses duplicate observation keys before any staging write", async () => 
   await assert.rejects(stageSnapshotRegion(db, {
     generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
     rows: duplicate, expectedRows: 3, expectedPairs: 2
-  }), /Quantidade recebida/);
+  }), /chave de observação duplicada/);
   assert.equal(db.batches.length, 0);
 });
 
