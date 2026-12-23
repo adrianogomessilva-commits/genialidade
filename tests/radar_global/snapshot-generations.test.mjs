@@ -161,9 +161,14 @@ test("validates every declared region and persists the generation hash", async (
             first: async () => ({ ...generation }),
             all: async () => sql.includes("snapshot_region_runs")
               ? { results: [{ ...run }] }
-              : sql.includes("country_name")
-                ? { results: storedRows.map(row => ({ ...row })) }
-                : { results: [{ region_id: "brazil", staged_rows: 2, actual_pairs: 2 }] },
+              : sql.includes("snapshot_expected_pairs")
+                ? { results: [
+                    { region_id: "brazil", country_code: "BRA", indicator_code: "GDP" },
+                    { region_id: "brazil", country_code: "BRA", indicator_code: "CPI" }
+                  ] }
+                : sql.includes("country_name")
+                  ? { results: storedRows.map(row => ({ ...row })) }
+                  : { results: [{ region_id: "brazil", staged_rows: 2, actual_pairs: 2 }] },
             run: async () => {
               Object.assign(generation, { status: "validated" });
               return { meta: { changes: 1 } };
@@ -319,9 +324,11 @@ test("rejects staging rows whose persisted content no longer matches the regiona
             first: async () => ({ ...generation }),
             all: async () => sql.includes("snapshot_region_runs")
               ? { results: [{ ...run }] }
-              : sql.includes("country_name")
-                ? { results: [{ ...stored }] }
-                : { results: [{ region_id: "brazil", staged_rows: 1, actual_pairs: 1 }] },
+              : sql.includes("snapshot_expected_pairs")
+                ? { results: [{ region_id: "brazil", country_code: "BRA", indicator_code: "GDP" }] }
+                : sql.includes("country_name")
+                  ? { results: [{ ...stored }] }
+                  : { results: [{ region_id: "brazil", staged_rows: 1, actual_pairs: 1 }] },
             run: async () => {
               Object.assign(generation, { status: "failed" });
               return { meta: { changes: 1 } };
