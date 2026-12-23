@@ -151,6 +151,22 @@ export async function validateSnapshotGeneration(db, generationId, validatedAt =
     "SELECT region_id,COUNT(*) AS staged_rows,COUNT(DISTINCT country_code || '|' || indicator_code) AS actual_pairs FROM snapshot_staging WHERE generation_id=? GROUP BY region_id"
   ).bind(generationId).all();
   const countsByRegion = new Map((rowCounts.results || []).map(row => [row.region_id, row]));
+  const storedRowsResult = await db.prepare(
+    "SELECT region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,source_updated_at FROM snapshot_staging WHERE generation_id=? ORDER BY region_id,country_code,indicator_code,reference_period"
+  ).bind(generationId).all();
+  const storedRowsByRegion = new Map();
+  for (const stored of storedRowsResult.results || []) {
+    const row = {
+      regionId: stored.region_id, countryCode: stored.country_code, countryName: stored.country_name,
+      indicatorCode: stored.indicator_code, referencePeriod: stored.reference_period,
+      value: stored.value, valueStatus: stored.value_status, missingReason: stored.missing_reason,
+      payloadHash: stored.payload_hash, sourceRawJson: stored.source_raw_json,
+      sourceUpdatedAt: stored.source_updated_at
+    };
+    const list = storedRowsByRegion.get(row.regionId) || [];
+    list.push(row);
+    storedRowsByRegion.set(row.regionId, list);
+  }
   const failures = [];
   if (runs.length !== generation.expected_regions) failures.push("Quantidade de regiões não corresponde ao manifesto.");
   for (const run of runs) {
@@ -159,7 +175,17 @@ export async function validateSnapshotGeneration(db, generationId, validatedAt =
     if (!Number.isInteger(run.expected_rows) || run.expected_rows !== run.staged_rows) failures.push(run.region_id + ": contagem esperada e staged divergem.");
     if (!actual || actual.staged_rows !== run.staged_rows) failures.push(run.region_id + ": contagem física do staging diverge.");
     if (!actual || actual.actual_pairs !== run.expected_pairs || run.actual_pairs !== run.expected_pairs) failures.push(run.region_id + ": cobertura país/indicador incompleta.");
-    if (typeof run.content_hash !== "string" || !/^[a-f0-9]{64}$/.test(run.content_hash)) failures.push(run.region_id + ": hash de conteúdo ausente ou inválido.");
+    if (typeof run.content_hash !== "string" || !/^[a-f0-9]{64}$/.test(run.content_hash)) {
+      failures.push(run.region_id + ": hash de conteúdo ausente ou inválido.");
+    } else if (actual) {
+      const physicalRows = (storedRowsByRegion.get(run.region_id) || []).sort((a, b) =>
+        canonicalRow(a).localeCompare(canonicalRow(b))
+      );
+      const recomputedHash = await sha256(physicalRows.map(canonicalRow).join("\\n"));
+      if (recomputedHash !== run.content_hash) {
+        failures.push(run.region_id + ": hash recalculado do staging físico diverge do hash registrado.");
+      }
+    }
   }
   const report = {
     generationId, expectedRegions: generation.expected_regions, completedRegions: runs.filter(run => run.status === "success").length,
