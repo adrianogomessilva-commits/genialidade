@@ -241,6 +241,32 @@ export async function stageSnapshotRegion(db, {
   };
 }
 
+export async function recoverAbandonedSnapshotRegion(db, {
+  generationId, regionId, expectedWriterToken, reason, recoveredAt = now()
+}) {
+  requireText(generationId, "generationId");
+  requireText(regionId, "regionId");
+  requireText(expectedWriterToken, "expectedWriterToken");
+  requireText(reason, "reason");
+  const recoveryId = crypto.randomUUID();
+  const priorWriterTokenHash = await sha256(expectedWriterToken);
+  const results = await db.batch([
+    db.prepare(
+      "UPDATE snapshot_region_runs SET status='failed',writer_token=NULL,last_recovery_id=?,error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='writing' AND writer_token=?"
+    ).bind(recoveryId, reason.slice(0, 500), recoveredAt, generationId, regionId, expectedWriterToken),
+    db.prepare(
+      "INSERT INTO snapshot_recovery_history(recovery_id,generation_id,region_id,prior_writer_token_hash,reason,recovered_at) SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM snapshot_region_runs WHERE generation_id=? AND region_id=? AND status='failed' AND last_recovery_id=?)"
+    ).bind(recoveryId, generationId, regionId, priorWriterTokenHash, reason.slice(0, 500), recoveredAt,
+      generationId, regionId, recoveryId)
+  ]);
+  if (!Array.isArray(results) || results.length !== 2 ||
+      (results[0]?.meta?.changes ?? results[0]?.meta?.rows_written ?? 0) !== 1 ||
+      (results[1]?.meta?.changes ?? results[1]?.meta?.rows_written ?? 0) !== 1) {
+    throw new Error("Recuperação recusada ou inconclusiva: token/estado não corresponde; nenhuma recuperação deve ser presumida.");
+  }
+  return { generationId, regionId, status: "failed", recoveryId, recoveredAt, auditRecorded: true };
+}
+
 export async function validateSnapshotGeneration(db, generationId, validatedAt = now()) {
   requireText(generationId, "generationId");
   const generation = await db.prepare("SELECT expected_regions,status FROM snapshot_generations WHERE generation_id=?")
