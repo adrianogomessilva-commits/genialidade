@@ -2,7 +2,7 @@ name: Verificar qualidade e segurança do GENIALIDADE
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "test/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -26,6 +26,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Executar testes automatizados do RADAR GLOBAL
+        run: node --test tests/radar_global/collector.test.mjs
 
       - name: Validar links, acessibilidade e cabeçalhos
         run: python3 .github/scripts/validate_site.py
