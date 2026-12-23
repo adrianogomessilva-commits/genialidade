@@ -87,9 +87,9 @@ O coletor atual e os endpoints ainda usam `observations_current`. Este protótip
 
 ## Recuperação de escritor abandonado — bloqueio obrigatório
 
-**Estado atual: recuperação de `writing` ainda não é segura e não deve ser executada manualmente.** O estado `writing` impede que uma segunda chamada assuma a região, mas o esquema atual não possui token de fencing/época por tentativa que impeça um escritor antigo de continuar enviando lotes depois de uma intervenção. Alterar apenas `writing` para `failed` por SQL não encerra nem invalida esse escritor; portanto, não é uma recuperação segura.
+**Implementação em revisão na PR #10:** foi adicionado `writer_token` por tentativa. A reivindicação da região grava um token novo por compare-and-swap; cada INSERT de staging só ocorre se o token ainda for o proprietário atual; finalização e marcação de falha também exigem o mesmo token e o invalidam ao concluir. Se um escritor antigo reaparecer após outra tentativa assumir a região, seus lotes são recusados. A implementação ainda depende da CI e de validação em D1 isolado; não é autorização para executar recuperação manual ou aplicar a migration em qualquer banco.
 
-Até que o mecanismo de fencing seja implementado e testado:
+Até que a implementação seja aprovada pela CI e testada em D1 comprovadamente isolado:
 
 1. Interromper o fluxo de validação da geração afetada e manter o ponteiro ativo inalterado.
 2. Preservar todas as linhas staged e os metadados da tentativa; não apagar, sobrescrever nem reinicializar a região.
