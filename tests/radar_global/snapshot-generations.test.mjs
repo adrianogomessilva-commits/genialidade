@@ -278,6 +278,7 @@ test("does not report promotion success when audit history is not confirmed", as
   const db = {
     prepare(sql) {
       return {
+        first: async () => sql.includes("snapshot_active") ? { generation_id: null } : null,
         bind() {
           return {
             first: async () => sql.includes("snapshot_generations")
