@@ -314,7 +314,7 @@ test("rejects staging rows whose persisted content no longer matches the regiona
     region_id: "brazil", country_code: "BRA", country_name: "Brasil",
     indicator_code: "GDP", reference_period: "2025",
     value: 999, value_status: "available", missing_reason: null,
-    payload_hash: "tampered", source_raw_json: "{\\"value\\":999}", source_updated_at: null
+    payload_hash: "tampered", source_raw_json: JSON.stringify({ value: 999 }), source_updated_at: null
   };
   const db = {
     prepare(sql) {
