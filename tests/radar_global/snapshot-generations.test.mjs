@@ -524,10 +524,12 @@ test("refuses abandoned-writer recovery when the expected token is stale", async
   let auditRows = 0;
   const db = {
     prepare(sql) { return { sql, bind(...values) { return { sql, values }; } }; },
-    async batch() {
-      if (region.status !== "writing") return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+    async batch(statements) {
+      if (region.status !== "writing" || region.writer_token !== statements[0].values[5]) {
+        return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+      }
       auditRows++;
-      return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }];
     }
   };
   await assert.rejects(recoverAbandonedSnapshotRegion(db, {
