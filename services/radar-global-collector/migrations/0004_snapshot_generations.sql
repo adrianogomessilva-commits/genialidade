@@ -78,3 +78,15 @@ CREATE INDEX IF NOT EXISTS idx_snapshot_generations_status_created
   ON snapshot_generations(status,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_snapshot_history_promoted
   ON snapshot_promotion_history(promoted_at DESC);
+
+
+-- Exact expected country/indicator coverage, not only a numeric count.
+CREATE TABLE IF NOT EXISTS snapshot_expected_pairs (
+  generation_id TEXT NOT NULL,
+  region_id TEXT NOT NULL,
+  country_code TEXT NOT NULL,
+  indicator_code TEXT NOT NULL,
+  PRIMARY KEY (generation_id, region_id, country_code, indicator_code),
+  FOREIGN KEY (generation_id, region_id)
+    REFERENCES snapshot_region_runs(generation_id, region_id)
+);
