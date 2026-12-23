@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MIGRATION = ROOT / "services/radar-global-collector/migrations/0004_snapshot_generations.sql"
+MIGRATIONS = ROOT / "services/radar-global-collector/migrations"
 
 
 class SnapshotGenerationMigrationTests(unittest.TestCase):
@@ -14,7 +14,13 @@ class SnapshotGenerationMigrationTests(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.executescript(MIGRATION.read_text(encoding="utf-8"))
+        for migration_name in (
+            "0001_init.sql",
+            "0002_source_data_last_updated.sql",
+            "0003_daily_report_versions.sql",
+            "0004_snapshot_generations.sql",
+        ):
+            self.db.executescript((MIGRATIONS / migration_name).read_text(encoding="utf-8"))
 
     def tearDown(self) -> None:
         self.db.close()
