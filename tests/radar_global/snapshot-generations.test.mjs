@@ -131,13 +131,13 @@ test("validates every declared region and persists the generation hash", async (
       region_id: "brazil", country_code: "BRA", country_name: "Brasil",
       indicator_code: "GDP", reference_period: "2025",
       value: 3.5, value_status: "available", missing_reason: null,
-      payload_hash: "payload-hash", source_raw_json: "{\\"value\\":3.5}", source_updated_at: null
+      payload_hash: "payload-hash", source_raw_json: JSON.stringify({ value: 3.5 }), source_updated_at: null
     },
     {
       region_id: "brazil", country_code: "BRA", country_name: "Brasil",
       indicator_code: "CPI", reference_period: "2025",
       value: 4.1, value_status: "available", missing_reason: null,
-      payload_hash: "payload-hash-2", source_raw_json: "{\\"value\\":4.1}", source_updated_at: null
+      payload_hash: "payload-hash-2", source_raw_json: JSON.stringify({ value: 4.1 }), source_updated_at: null
     }
   ];
   const canonical = row => JSON.stringify([
