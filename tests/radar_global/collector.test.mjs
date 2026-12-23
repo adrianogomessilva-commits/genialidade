@@ -265,3 +265,34 @@ test("atomic batch rejects an oversized snapshot before sending any D1 write",as
  await assert.rejects(batchAtomically(db,statements),/limite conservador/);
  assert.equal(calls,0);
 });
+
+
+test("does not commit partial pages when a later page exhausts HTTP 502",async()=>{
+ const db=makeD1Mock();
+ let requests=0;
+ const pauses=[];
+ const result=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>{
+  requests++;
+  if(requests===1){
+   return{
+    status:200,ok:true,
+    headers:{get:()=>null},
+    json:async()=>[{pages:2,lastupdated:"2026-12-01"},[{
+     date:"2024",value:"2.4",countryiso3code:"CHN",
+     indicator:{id:"NY.GDP.MKTP.KD.ZG"}
+    }]]
+   };
+  }
+  return{status:502,ok:false,headers:{get:()=>null}};
+ },async ms=>pauses.push(ms));
+ assert.equal(requests,4);
+ assert.deepEqual(pauses,[250,750]);
+ assert.equal(result.status,"failed");
+ assert.equal(result.rowsReceived,1);
+ assert.equal(db.sourceRuns.length,1);
+ assert.equal(db.sourceRuns[0].status,"failed");
+ assert.equal(db.sourceRuns[0].http_status,502);
+ assert.equal(db.sourceRuns[0].rows_received,1);
+ assert.equal(db.observations.length,0);
+ assert.equal(db.batches.length,0);
+});
