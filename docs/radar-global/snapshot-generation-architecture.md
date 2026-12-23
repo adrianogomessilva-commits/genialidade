@@ -87,15 +87,15 @@ O coletor atual e os endpoints ainda usam `observations_current`. Este protótip
 
 ## Recuperação de escritor abandonado — bloqueio obrigatório
 
-**Implementação em revisão na PR #10:** foi adicionado `writer_token` por tentativa. A reivindicação da região grava um token novo por compare-and-swap; cada INSERT de staging só ocorre se o token ainda for o proprietário atual; finalização e marcação de falha também exigem o mesmo token e o invalidam ao concluir. Se um escritor antigo reaparecer após outra tentativa assumir a região, seus lotes são recusados. A implementação ainda depende da CI e de validação em D1 isolado; não é autorização para executar recuperação manual ou aplicar a migration em qualquer banco.
+**Implementação em revisão na PR #10:** foi adicionado `writer_token` único por tentativa. A reivindicação da região grava um token novo por compare-and-swap; cada INSERT de staging só ocorre se o token ainda for o proprietário atual; finalização e marcação de falha também exigem o mesmo token e o invalidam ao concluir. A função `recoverAbandonedSnapshotRegion` invalida o token esperado por compare-and-swap e registra hash do token, motivo e horário em `snapshot_recovery_history`, no mesmo batch. Um token divergente não pode recuperar nem criar evento de auditoria. A implementação ainda depende da CI e de validação em D1 isolado; não é autorização para executar recuperação em produção ou aplicar a migration em banco protegido.
 
 Até que a implementação seja aprovada pela CI e testada em D1 comprovadamente isolado:
 
 1. Interromper o fluxo de validação da geração afetada e manter o ponteiro ativo inalterado.
 2. Preservar todas as linhas staged e os metadados da tentativa; não apagar, sobrescrever nem reinicializar a região.
 3. Registrar no PR/registro operacional o `generation_id`, `region_id`, `source_run_id`, horário observado, erro e evidências disponíveis da interrupção.
-4. Não executar UPDATE manual para mudar `writing` para `failed`, não chamar novamente `stageSnapshotRegion` e não declarar a região recuperada.
-5. Classificar a geração como bloqueada para intervenção técnica. A retomada só poderá ser liberada após implementar um token de fencing monotônico por tentativa, exigir esse token em cada lote e na finalização, invalidar a tentativa anterior por compare-and-swap e registrar a recuperação de forma auditável.
+4. Não executar UPDATE manual para mudar `writing` para `failed` nem chamar novamente `stageSnapshotRegion` enquanto o estado continuar `writing`. Após CI aprovada e confirmação de D1 exclusivo, a recuperação deve ocorrer exclusivamente por `recoverAbandonedSnapshotRegion`, com o token atualmente registrado obtido por procedimento autorizado e evidência de que o processo antigo foi interrompido.
+5. Classificar a geração como bloqueada até a recuperação CAS ser executada e seu evento de auditoria ser confirmado. A nova tentativa deve usar token novo; o escritor anterior permanece incapaz de gravar ou finalizar.
 6. Depois da implementação, testar que um escritor antigo, mesmo que volte a executar após a recuperação, não consegue inserir lotes nem finalizar; testar também duas recuperações concorrentes, conteúdo divergente, falha entre lotes e preservação do ponteiro/histórico.
 
-**Critério de saída do bloqueio:** evidência automatizada de que cada gravação e finalização valida o token de fencing atual; testes reproduzíveis de escritor obsoleto e concorrência aprovados; registro auditável da tentativa anterior e da nova tentativa. Até lá, manter a geração bloqueada é o único comportamento seguro.
+**Critério de saída do bloqueio:** evidência automatizada de que cada gravação e finalização valida o token de fencing atual; testes reproduzíveis de escritor obsoleto, token divergente, recuperação concorrente e falha entre lotes aprovados; registro auditável confirmado na mesma transação. Até lá, manter a geração bloqueada é o único comportamento seguro.
