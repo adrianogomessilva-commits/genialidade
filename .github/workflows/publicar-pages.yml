@@ -36,8 +36,11 @@ jobs:
       - name: Testar contrato JSON Schema do RADAR GLOBAL
         run: python3 -m unittest discover -s tests/radar_global -p 'test_*.py' -v
 
-      - name: Verificar sintaxe do coletor
-        run: node --check services/radar-global-collector/src/index.mjs
+      - name: Verificar sintaxe do coletor e do preflight remoto
+        run: |
+          node --check services/radar-global-collector/src/index.mjs
+          node --check services/radar-global-collector/scripts/verify-isolated-cloudflare-target.mjs
+          node --check services/radar-global-collector/src/cloudflare-isolation.mjs
 
-      - name: Testar lógica do coletor e qualidade de dados
+      - name: Testar lógica do coletor, snapshots e isolamento
         run: node --test tests/radar_global/*.test.mjs
