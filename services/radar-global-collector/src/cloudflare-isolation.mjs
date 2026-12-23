@@ -76,6 +76,14 @@ export function inspectCloudflareIsolation({
       addFailure("O Worker de validação precisa possuir exatamente um binding D1.");
     }
 
+    checks.hasOnlyExpectedBindings =
+      bindings.length === 1 &&
+      d1Bindings.length === 1 &&
+      d1Bindings[0]?.name === "DB";
+    if (!checks.hasOnlyExpectedBindings) {
+      addFailure("O Worker de validação deve possuir somente o binding D1 DB, sem outros bindings de recursos.");
+    }
+
     const databaseBinding = d1Bindings[0];
     checks.d1BindingTargetsValidationDatabase =
       d1Bindings.length === 1 &&
