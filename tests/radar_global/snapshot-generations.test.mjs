@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { stageSnapshotRegion } from "../../services/radar-global-collector/src/snapshot-generations.mjs";
+import { stageSnapshotRegion, recoverAbandonedSnapshotRegion } from "../../services/radar-global-collector/src/snapshot-generations.mjs";
 
 function makeDb({ failBatchNumber = null, expireWriterAfterBatch = null } = {}) {
   const batches = [];
@@ -481,3 +481,60 @@ test("rejects staging rows whose persisted content no longer matches the regiona
   assert.ok(result.failures.some(message => message.includes("hash recalculado do staging físico diverge")));
   assert.equal(generation.status, "failed");
 });
+
+
+test("recovers an abandoned writer with compare-and-swap and durable audit", async () => {
+  const region = { status: "writing", writer_token: "old-writer-token", last_recovery_id: null };
+  const audit = [];
+  const db = {
+    prepare(sql) {
+      return { sql, bind(...values) { return { sql, values }; } };
+    },
+    async batch(statements) {
+      const update = statements[0];
+      if (region.status !== "writing" || region.writer_token !== update.values[5]) {
+        return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+      }
+      Object.assign(region, {
+        status: "failed", writer_token: null, last_recovery_id: update.values[0]
+      });
+      const insert = statements[1];
+      if (region.last_recovery_id !== insert.values[8]) {
+        return [{ meta: { changes: 1 } }, { meta: { changes: 0 } }];
+      }
+      audit.push(insert.values);
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }];
+    }
+  };
+  const result = await recoverAbandonedSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil",
+    expectedWriterToken: "old-writer-token", reason: "processo abandonado confirmado",
+    recoveredAt: "2026-12-23T04:00:00Z"
+  });
+  assert.equal(result.status, "failed");
+  assert.equal(result.auditRecorded, true);
+  assert.equal(region.status, "failed");
+  assert.equal(region.writer_token, null);
+  assert.equal(audit.length, 1);
+  assert.notEqual(audit[0][3], "old-writer-token");
+});
+
+test("refuses abandoned-writer recovery when the expected token is stale", async () => {
+  const region = { status: "writing", writer_token: "new-writer-token", last_recovery_id: null };
+  let auditRows = 0;
+  const db = {
+    prepare(sql) { return { sql, bind(...values) { return { sql, values }; } }; },
+    async batch() {
+      if (region.status !== "writing") return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+      auditRows++;
+      return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
+    }
+  };
+  await assert.rejects(recoverAbandonedSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil",
+    expectedWriterToken: "old-writer-token", reason: "token obsoleto"
+  }), /Recuperação recusada ou inconclusiva/);
+  assert.equal(region.writer_token, "new-writer-token");
+  assert.equal(auditRows, 0);
+});
+
