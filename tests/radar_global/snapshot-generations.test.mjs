@@ -46,7 +46,7 @@ function makeDb({ failBatchNumber = null, expireWriterAfterBatch = null } = {}) 
                 });
               }
               if (sql.includes("UPDATE snapshot_region_runs SET status='success'")) {
-                if (regionRun.writer_token !== values[8]) return { success: true, meta: { changes: 0 } };
+                if (regionRun.writer_token !== values[7]) return { success: true, meta: { changes: 0 } };
                 Object.assign(regionRun, {
                   status: "success", writer_token: null, expected_rows: values[0], staged_rows: values[1],
                   actual_pairs: values[2], content_hash: values[3]
