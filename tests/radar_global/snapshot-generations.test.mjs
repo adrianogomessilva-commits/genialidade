@@ -111,9 +111,32 @@ test("preserves null source values with an explicit missing reason", async () =>
 
 test("validates every declared region and persists the generation hash", async () => {
   const generation = { status: "staging", expected_regions: 1 };
+  const storedRows = [
+    {
+      region_id: "brazil", country_code: "BRA", country_name: "Brasil",
+      indicator_code: "GDP", reference_period: "2025",
+      value: 3.5, value_status: "available", missing_reason: null,
+      payload_hash: "payload-hash", source_raw_json: "{\\"value\\":3.5}", source_updated_at: null
+    },
+    {
+      region_id: "brazil", country_code: "BRA", country_name: "Brasil",
+      indicator_code: "CPI", reference_period: "2025",
+      value: 4.1, value_status: "available", missing_reason: null,
+      payload_hash: "payload-hash-2", source_raw_json: "{\\"value\\":4.1}", source_updated_at: null
+    }
+  ];
+  const canonical = row => JSON.stringify([
+    row.region_id, row.country_code, row.country_name, row.indicator_code,
+    row.reference_period, row.value, row.value_status, row.missing_reason,
+    row.payload_hash, row.source_raw_json, row.source_updated_at
+  ]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(
+    storedRows.map(canonical).sort().join("\\n")
+  ));
+  const physicalHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   const run = {
     region_id: "brazil", status: "success", expected_rows: 2, staged_rows: 2,
-    expected_pairs: 2, actual_pairs: 2, content_hash: "a".repeat(64)
+    expected_pairs: 2, actual_pairs: 2, content_hash: physicalHash
   };
   const db = {
     prepare(sql) {
@@ -123,7 +146,9 @@ test("validates every declared region and persists the generation hash", async (
             first: async () => ({ ...generation }),
             all: async () => sql.includes("snapshot_region_runs")
               ? { results: [{ ...run }] }
-              : { results: [{ region_id: "brazil", staged_rows: 2, actual_pairs: 2 }] },
+              : sql.includes("country_name")
+                ? { results: storedRows.map(row => ({ ...row })) }
+                : { results: [{ region_id: "brazil", staged_rows: 2, actual_pairs: 2 }] },
             run: async () => {
               Object.assign(generation, { status: "validated" });
               return { meta: { changes: 1 } };
