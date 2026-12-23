@@ -116,6 +116,27 @@ test("blocks extra D1 bindings and service bindings to the protected Worker", ()
   assert.ok(report.failures.some((failure) => failure.includes("service binding")));
 });
 
+test("blocks unrelated resource bindings even when the D1 binding is isolated", () => {
+  const report = inspectCloudflareIsolation(validProfile({
+    workerSettings: {
+      bindings: [
+        {
+          type: "d1",
+          name: "DB",
+          database_id: "22222222-2222-4222-8222-222222222222"
+        },
+        {
+          type: "kv_namespace",
+          name: "OTHER_RESOURCE",
+          namespace_id: "test-namespace"
+        }
+      ]
+    }
+  }));
+  assert.equal(report.passed, false);
+  assert.ok(report.failures.some((failure) => failure.includes("somente o binding D1 DB")));
+});
+
 test("blocks any Cron schedule on the validation Worker", () => {
   const report = inspectCloudflareIsolation(validProfile({
     schedules: [{ cron: "0 * * * *" }]
