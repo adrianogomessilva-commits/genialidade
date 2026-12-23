@@ -191,7 +191,7 @@ export async function promoteSnapshotGeneration(db, {
       "UPDATE snapshot_generations SET status='promoted',promoted_at=? WHERE generation_id=? AND status='validated' AND EXISTS (SELECT 1 FROM snapshot_active WHERE singleton_id=1 AND generation_id=?)"
     ).bind(promotedAt, generationId, generationId),
     db.prepare(
-      "INSERT INTO snapshot_promotion_history(generation_id,previous_generation_id,promoted_at) SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM snapshot_active WHERE singleton_id=1 AND generation_id=?)"
+      "INSERT INTO snapshot_promotion_history(generation_id,previous_generation_id,promoted_at) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM snapshot_active WHERE singleton_id=1 AND generation_id=?)"
     ).bind(generationId, expectedActiveGenerationId, promotedAt, generationId)
   ]);
   const changed = results?.[0]?.meta?.changes ?? results?.[0]?.meta?.rows_written ?? 0;
@@ -203,7 +203,7 @@ export async function failSnapshotGeneration(db, generationId, reason, failedAt 
   requireText(generationId, "generationId");
   requireText(reason, "reason");
   const result = await db.prepare(
-    "UPDATE snapshot_generations SET status='failed',failure_reason=? WHERE generation_id=? AND status IN ('staging','validated')"
-  ).bind(reason.slice(0, 1000), generationId).run();
+    "UPDATE snapshot_generations SET status='failed',failure_reason=?,failed_at=? WHERE generation_id=? AND status IN ('staging','validated')"
+  ).bind(reason.slice(0, 1000), failedAt, generationId).run();
   return { generationId, status: "failed", changed: result?.meta?.changes ?? null, failedAt };
 }
