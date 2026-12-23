@@ -47,7 +47,7 @@ O ambiente remoto de validação deve ser provisionado separadamente, com estas 
 
 - D1 exclusivo: `radar-global-validation`.
 - Worker exclusivo: `radar-global-validation-worker`.
-- O Worker de validação deve ter exatamente um binding D1, chamado `DB`, apontando para o UUID do D1 exclusivo.
+- O Worker de validação deve ter somente um binding de recurso: D1 chamado `DB`, apontando para o UUID do D1 exclusivo. Não deve ter bindings adicionais de D1, KV, Queue, R2, Service ou outros recursos.
 - O Worker de validação deve ter zero Cron schedules.
 - O Worker de validação não pode possuir service binding para `radar-global-collector-dev`.
 - O UUID do D1 de validação deve ser diferente do UUID protegido de `radar-global-dev`.
