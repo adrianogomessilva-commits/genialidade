@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS snapshot_region_runs (
   error_message TEXT,
   content_hash TEXT,
   writer_token TEXT,
+  last_recovery_id TEXT,
   PRIMARY KEY (generation_id, region_id),
   UNIQUE (source_run_id),
   FOREIGN KEY (generation_id) REFERENCES snapshot_generations(generation_id)
@@ -91,3 +92,18 @@ CREATE TABLE IF NOT EXISTS snapshot_expected_pairs (
   FOREIGN KEY (generation_id, region_id)
     REFERENCES snapshot_region_runs(generation_id, region_id)
 );
+
+-- Auditable operator-initiated fencing of abandoned writers.
+CREATE TABLE IF NOT EXISTS snapshot_recovery_history (
+  recovery_id TEXT PRIMARY KEY,
+  generation_id TEXT NOT NULL,
+  region_id TEXT NOT NULL,
+  prior_writer_token_hash TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  recovered_at TEXT NOT NULL,
+  FOREIGN KEY (generation_id, region_id)
+    REFERENCES snapshot_region_runs(generation_id, region_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_snapshot_recovery_region_time
+  ON snapshot_recovery_history(generation_id, region_id, recovered_at DESC);
