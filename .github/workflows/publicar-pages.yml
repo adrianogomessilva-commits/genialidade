@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "docs/radar-global-risco-ia-controle"]
   workflow_dispatch:
 
 permissions:
@@ -29,3 +29,15 @@ jobs:
 
       - name: Validar links, acessibilidade e cabeçalhos
         run: python3 .github/scripts/validate_site.py
+
+      - name: Instalar validador do contrato de dados
+        run: python3 -m pip install --requirement .github/requirements-validation.txt
+
+      - name: Testar contrato JSON Schema do RADAR GLOBAL
+        run: python3 -m unittest discover -s tests/radar_global -p 'test_*.py' -v
+
+      - name: Verificar sintaxe do coletor
+        run: node --check services/radar-global-collector/src/index.mjs
+
+      - name: Testar lógica do coletor e qualidade de dados
+        run: node --test tests/radar_global/*.test.mjs

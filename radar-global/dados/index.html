@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071629">
+<meta name="description" content="Painel de séries históricas do RADAR GLOBAL com proveniência, versões e status de coleta.">
+<title>RADAR GLOBAL — Séries Históricas</title>
+<link rel="stylesheet" href="/acessibilidade.css">
+<style>
+:root{color-scheme:dark;--bg:#071629;--panel:#102743;--line:#294361;--text:#f4f1e9;--muted:#b9c4d1;--gold:#d6b36a;--green:#68c9a0;--yellow:#f0c66b;--red:#ed8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071629,#0d2540 65%,#102b49);color:var(--text);font:15px/1.55 system-ui,Arial,sans-serif}
+a{color:var(--gold)}main{width:min(1180px,94%);margin:auto;padding:28px 0 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:800}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:28px 0 10px}.intro{color:var(--muted);max-width:880px}
+.note{padding:14px 16px;border:1px solid #806c43;background:#302a1d;border-radius:12px;color:#f5dfaa;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.card,.panel{border:1px solid var(--line);background:linear-gradient(155deg,#122d4b,#0d223b);border-radius:14px;padding:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 8px}.muted,small{color:var(--muted)}.status{font-weight:800}.current{color:var(--green)}.delayed{color:var(--yellow)}.unavailable{color:var(--red)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.controls label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+select{width:100%;background:#091b30;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px}
+.panel{margin-top:18px}h2.section{font-size:19px;margin:0 0 12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#243a55;font-size:11px}
+#connection{padding:10px 13px;border:1px solid var(--line);border-radius:10px;margin:18px 0;color:var(--muted)}
+#report{color:var(--muted);white-space:pre-wrap}
+footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+<main id="main-content">
+<header>
+<div><div class="brand">GENIALIDADE · RADAR GLOBAL</div><small>Dados históricos, proveniência e integridade da informação</small></div>
+<a href="../alerta-antecipado/">Voltar ao Radar Global</a>
+</header>
+<h1>Painel de séries históricas</h1>
+<p class="intro">Consulta do conjunto World Development Indicators (WDI), com período de referência, frequência, fonte original, data de coleta e preservação de revisões. O status exibido nesta página descreve a operação do coletor, não a situação econômica de um país.</p>
+<div class="note"><strong>Limite do piloto:</strong> os indicadores desta primeira integração são anuais. Ásia e Europa são amostras declaradas de economias, não cobertura integral dos continentes. Não há aqui cotações de bolsas, índices intradiários ou criptoativos.</div>
+<div id="connection" role="status" aria-live="polite">Conectando ao serviço de dados...</div>
+<section aria-label="Status das regiões"><div class="grid" id="regions"></div></section>
+<section class="panel">
+<h2 class="section">Consultar histórico</h2>
+<div class="controls">
+<label>Região<select id="region"><option value="asia">Ásia — amostra</option><option value="europe">Europa — amostra</option><option value="usa">Estados Unidos</option><option value="brazil">Brasil</option></select></label>
+<label>País<select id="country"><option value="">Todos da região</option></select></label>
+<label>Indicador<select id="indicator"><option value="">Todos os indicadores</option></select></label>
+</div>
+<p id="result-count" class="muted" aria-live="polite">Carregando observações...</p>
+<div class="tablewrap"><table><thead><tr><th>País</th><th>Indicador</th><th>Período</th><th>Valor</th><th>Versão</th><th>Primeira coleta</th></tr></thead><tbody id="observations"><tr><td colspan="6">Aguardando API.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+<h2 class="section">Histórico de versões e revisões</h2>
+<p class="muted">A primeira captura é a versão 1. Cada mudança posterior detectada na resposta original da fonte fica arquivada com horário, valor e número de versão. Isso preserva o histórico; não significa que toda mudança represente um erro ou uma revisão oficial do provedor.</p>
+<p id="version-count" class="muted" aria-live="polite">Carregando histórico...</p>
+<div class="tablewrap"><table><thead><tr><th>País</th><th>Indicador</th><th>Período</th><th>Versão</th><th>Valor arquivado</th><th>Capturado em</th></tr></thead><tbody id="versions"><tr><td colspan="6">Aguardando API.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+<h2 class="section">Consolidação diária</h2>
+<div id="report">Aguardando a primeira consolidação agendada.</div>
+<p id="report-version-count" class="muted" aria-live="polite">Histórico de relatórios ainda não carregado.</p>
+<div class="tablewrap"><table><thead><tr><th>Versão</th><th>Gerada em</th><th>Estado da coleta</th><th>Registros recebidos</th><th>Novas versões</th><th>Revisões</th></tr></thead><tbody id="report-versions"><tr><td colspan="6">Aguardando API.</td></tr></tbody></table></div>
+</section>
+<footer>
+<p><strong>Fonte:</strong> World Bank, World Development Indicators (WDI). Atribuição e licença: <a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators" target="_blank" rel="noopener">catálogo WDI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p>Indicadores: crescimento real do PIB; inflação ao consumidor; desemprego total estimado pela ILO. A periodicidade de cada série é anual. A informação de atualização da fonte, quando fornecida pela API, é exibida separadamente do período observado.</p>
+<p>O histórico de versões é preservado no banco do coletor. Valores nulos permanecem indisponíveis e nunca são convertidos em zero. A consolidação é descritiva e operacional; não é previsão, análise causal nem recomendação financeira.</p>
+</footer>
+</main>
+<script src="./app.js" defer></script>
+</body>
+</html>
