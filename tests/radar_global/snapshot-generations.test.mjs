@@ -7,8 +7,12 @@ function makeDb() {
   const staged = [];
   const generation = { status: "staging" };
   const regionRun = { status: "staging", source_run_id: "source-run-1", expected_pairs: 2 };
+  const expectedPairRows = [
+    { country_code: "BRA", indicator_code: "NY.GDP.MKTP.KD.ZG" },
+    { country_code: "BRA", indicator_code: "FP.CPI.TOTL.ZG" }
+  ];
   return {
-    batches, staged, generation, regionRun,
+    batches, staged, generation, regionRun, expectedPairRows,
     prepare(sql) {
       return {
         sql,
@@ -16,7 +20,7 @@ function makeDb() {
           return {
             sql, values,
             first: async () => sql.includes("FROM snapshot_generations") ? { ...generation } : { ...regionRun },
-            all: async () => ({ results: [] }),
+            all: async () => sql.includes("snapshot_expected_pairs") ? ({ results: expectedPairRows }) : ({ results: [] }),
             run: async () => {
               if (sql.includes("UPDATE snapshot_region_runs SET status='success'")) {
                 Object.assign(regionRun, { status: "success", expected_rows: values[0], staged_rows: values[1], actual_pairs: values[2], content_hash: values[3] });
@@ -69,6 +73,17 @@ test("stages rows in bounded batches without writing current observations", asyn
   assert.equal(db.staged.length, 600);
   assert.equal(db.regionRun.status, "success");
   assert.ok(db.batches.flat().every(statement => !statement.sql.includes("observations_current")));
+});
+
+test("rejects a same-sized but incorrect country/indicator pair set", async () => {
+  const db = makeDb();
+  db.expectedPairRows[1] = { country_code: "BRA", indicator_code: "WRONG.INDICATOR" };
+  await assert.rejects(stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: rows(1), expectedRows: 2, expectedPairs: 2
+  }), /conjunto exato definido no manifesto/);
+  assert.equal(db.batches.length, 0);
+  assert.equal(db.staged.length, 0);
 });
 
 test("refuses an incomplete page set before writing staging rows", async () => {
