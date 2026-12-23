@@ -22,6 +22,11 @@ async function sha256(value) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function requireOneChange(result, message) {
+  const changes = result?.meta?.changes ?? result?.meta?.rows_written ?? 0;
+  if (changes !== 1) throw new Error(message);
+}
+
 function validateRow(row) {
   for (const field of ["regionId", "countryCode", "countryName", "indicatorCode", "referencePeriod", "payloadHash", "sourceRawJson"]) {
     requireText(row?.[field], "row." + field);
@@ -118,9 +123,10 @@ export async function stageSnapshotRegion(db, {
       const chunk = orderedRows.slice(offset, offset + MAX_BATCH_STATEMENTS).map(insert);
       await db.batch(chunk);
     }
-    await db.prepare(
+    const finalized = await db.prepare(
       "UPDATE snapshot_region_runs SET status='success',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,completed_at=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status='staging'"
     ).bind(expectedRows, orderedRows.length, pairs.size, contentHash, completedAt, generationId, regionId).run();
+    requireOneChange(finalized, "Finalização regional não foi confirmada; a região permanece não promovível.");
   } catch (error) {
     await db.prepare(
       "UPDATE snapshot_region_runs SET status='failed',error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='staging'"
@@ -161,13 +167,15 @@ export async function validateSnapshotGeneration(db, generationId, validatedAt =
     failures
   };
   if (failures.length) {
-    await db.prepare("UPDATE snapshot_generations SET status='failed',validation_report_json=?,failure_reason=? WHERE generation_id=? AND status='staging'")
-      .bind(JSON.stringify(report), failures.join(" ").slice(0, 1000), generationId).run();
+    const failed = await db.prepare("UPDATE snapshot_generations SET status='failed',validation_report_json=?,failure_reason=?,failed_at=? WHERE generation_id=? AND status='staging'")
+      .bind(JSON.stringify(report), failures.join(" ").slice(0, 1000), validatedAt, generationId).run();
+    requireOneChange(failed, "Falha de validação não foi persistida no manifesto da geração.");
     return { ...report, status: "failed" };
   }
   const contentHash = await sha256(runs.map(run => run.region_id + ":" + run.content_hash).join("\n"));
-  await db.prepare("UPDATE snapshot_generations SET status='validated',validated_at=?,content_hash=?,validation_report_json=?,failure_reason=NULL WHERE generation_id=? AND status='staging'")
+  const validated = await db.prepare("UPDATE snapshot_generations SET status='validated',validated_at=?,content_hash=?,validation_report_json=?,failure_reason=NULL WHERE generation_id=? AND status='staging'")
     .bind(validatedAt, contentHash, JSON.stringify(report), generationId).run();
+  requireOneChange(validated, "Validação concorrente: o manifesto deixou de estar em staging; não foi liberado para promoção.");
   return { ...report, status: "validated", contentHash };
 }
 
@@ -205,5 +213,6 @@ export async function failSnapshotGeneration(db, generationId, reason, failedAt 
   const result = await db.prepare(
     "UPDATE snapshot_generations SET status='failed',failure_reason=?,failed_at=? WHERE generation_id=? AND status IN ('staging','validated')"
   ).bind(reason.slice(0, 1000), failedAt, generationId).run();
-  return { generationId, status: "failed", changed: result?.meta?.changes ?? null, failedAt };
+  requireOneChange(result, "A geração não pôde ser marcada como failed; verifique se já foi promovida ou encerrada.");
+  return { generationId, status: "failed", changed: 1, failedAt };
 }
