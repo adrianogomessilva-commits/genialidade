@@ -107,3 +107,123 @@ test("preserves null source values with an explicit missing reason", async () =>
   assert.equal(result.status, "success");
   assert.equal(db.staged.length, 2);
 });
+
+
+test("validates every declared region and persists the generation hash", async () => {
+  const generation = { status: "staging", expected_regions: 1 };
+  const run = {
+    region_id: "brazil", status: "success", expected_rows: 2, staged_rows: 2,
+    expected_pairs: 2, actual_pairs: 2, content_hash: "a".repeat(64)
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            first: async () => ({ ...generation }),
+            all: async () => sql.includes("snapshot_region_runs")
+              ? { results: [{ ...run }] }
+              : { results: [{ region_id: "brazil", staged_rows: 2, actual_pairs: 2 }] },
+            run: async () => {
+              Object.assign(generation, { status: "validated" });
+              return { meta: { changes: 1 } };
+            }
+          };
+        }
+      };
+    }
+  };
+  const { validateSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  const result = await validateSnapshotGeneration(db, "generation-1", "2026-12-22T12:00:00Z");
+  assert.equal(result.status, "validated");
+  assert.equal(result.completedRegions, 1);
+  assert.equal(result.stagedRows, 2);
+  assert.match(result.contentHash, /^[a-f0-9]{64}$/);
+  assert.equal(generation.status, "validated");
+});
+
+test("marks an incomplete generation failed instead of validating it", async () => {
+  const generation = { status: "staging", expected_regions: 1 };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            first: async () => ({ ...generation }),
+            all: async () => sql.includes("snapshot_region_runs")
+              ? { results: [{ region_id: "brazil", status: "failed", expected_rows: null, staged_rows: 0, expected_pairs: 2, actual_pairs: 0, content_hash: null }] }
+              : { results: [] },
+            run: async () => {
+              Object.assign(generation, { status: "failed" });
+              return { meta: { changes: 1 } };
+            }
+          };
+        }
+      };
+    }
+  };
+  const { validateSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  const result = await validateSnapshotGeneration(db, "generation-1", "2026-12-22T12:00:00Z");
+  assert.equal(result.status, "failed");
+  assert.ok(result.failures.length > 0);
+  assert.equal(generation.status, "failed");
+});
+
+test("promotes only validated generations with compare-and-swap and audit history", async () => {
+  const generation = { status: "validated" };
+  const active = { generation_id: "generation-old" };
+  let history = null;
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          return {
+            first: async () => sql.includes("snapshot_generations") ? { ...generation } : { ...active },
+            run: async () => ({ meta: { changes: 1 } }),
+            sql, values
+          };
+        }
+      };
+    },
+    async batch(statements) {
+      assert.equal(statements.length, 3);
+      active.generation_id = statements[0].values[0];
+      generation.status = "promoted";
+      history = statements[2].values;
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }];
+    }
+  };
+  const { promoteSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  const result = await promoteSnapshotGeneration(db, {
+    generationId: "generation-new", expectedActiveGenerationId: "generation-old",
+    promotedAt: "2026-12-22T12:00:00Z"
+  });
+  assert.equal(result.status, "promoted");
+  assert.equal(result.previousGenerationId, "generation-old");
+  assert.equal(active.generation_id, "generation-new");
+  assert.equal(generation.status, "promoted");
+  assert.deepEqual(history, ["generation-new", "generation-old", "2026-12-22T12:00:00Z", "generation-new"]);
+});
+
+test("refuses promotion when the active generation changed after validation", async () => {
+  let batches = 0;
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            first: async () => sql.includes("snapshot_generations")
+              ? { status: "validated" }
+              : { generation_id: "generation-newer" }
+          };
+        }
+      };
+    },
+    async batch() { batches++; return [{ meta: { changes: 1 } }]; }
+  };
+  const { promoteSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  await assert.rejects(promoteSnapshotGeneration(db, {
+    generationId: "generation-candidate", expectedActiveGenerationId: "generation-old"
+  }), /Promoção recusada/);
+  assert.equal(batches, 0);
+});
