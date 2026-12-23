@@ -177,7 +177,7 @@ test("preserves the failed HTTP run when a later synthetic collection succeeds",
  assert.equal(db.sourceRuns[0].status,"failed");
  assert.equal(db.sourceRuns[0].http_status,502);
  assert.match(db.sourceRuns[0].error_message,/HTTP 502/);
- assert.equal(db.sourceRuns[1].status,"running");
+ assert.equal(db.sourceRuns[1].status,"success");
  assert.equal(db.batches.length,1);
  assert.equal(db.observations.length,0);
 });
@@ -218,6 +218,13 @@ function makeD1Mock({failBatch=false}={}){
   batch:async(statements)=>{
    batches.push(statements);
    if(failBatch)throw new Error("synthetic batch failure");
+   for(const statement of statements){
+    if(statement.sql.includes("INSERT INTO observations_current"))observations.push({sql:statement.sql,values:statement.values});
+    if(statement.sql.includes("status='success'")){
+     const run=sourceRuns.find(x=>x.run_id===statement.values[12]);
+     if(run)Object.assign(run,{status:"success",http_status:statement.values[1],rows_received:statement.values[2],new_versions:statement.values[3],revised_versions:statement.values[4],unchanged_rows:statement.values[5],null_rows:statement.values[6]});
+    }
+   }
    return statements.map(()=>({success:true}));
   }
  };
