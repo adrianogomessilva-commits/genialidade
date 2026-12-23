@@ -2,7 +2,7 @@ name: Verificar qualidade e segurança do GENIALIDADE
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "test/**"]
   pull_request:
     branches: ["main", "docs/radar-global-risco-ia-controle"]
   workflow_dispatch:

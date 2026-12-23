@@ -130,19 +130,87 @@ test("preserves successful HTTP status when source returns no records for the re
  );
 });
 
+test("persists exhausted HTTP 502 as a failed run without touching current observations",async()=>{
+ const db=makeD1Mock();
+ let attempts=0;
+ const pauses=[];
+ const result=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>{
+  attempts++;
+  return{
+   status:502,ok:false,
+   headers:{get:(name)=>name==="etag"?"synthetic-etag":name==="last-modified"?"Mon, 21 Dec 2026 00:00:00 GMT":null}
+  };
+ },async ms=>pauses.push(ms));
+ assert.equal(attempts,3);
+ assert.deepEqual(pauses,[250,750]);
+ assert.equal(result.status,"failed");
+ assert.equal(result.rowsReceived,0);
+ assert.equal(result.newVersions,0);
+ assert.equal(result.revisedVersions,0);
+ assert.equal(db.sourceRuns.length,1);
+ assert.equal(db.sourceRuns[0].status,"failed");
+ assert.equal(db.sourceRuns[0].http_status,502);
+ assert.equal(db.sourceRuns[0].rows_received,0);
+ assert.equal(db.sourceRuns[0].new_versions,0);
+ assert.equal(db.sourceRuns[0].revised_versions,0);
+ assert.equal(db.sourceRuns[0].error_class,"Error");
+ assert.match(db.sourceRuns[0].error_message,/HTTP 502/);
+ assert.equal(db.observations.length,0);
+ assert.equal(db.batches.length,0);
+ assert.ok(db.calls.some(call=>call.sql.includes("status='failed'")));
+ assert.ok(!db.calls.some(call=>call.sql.includes("observations_current")));
+});
+
+test("preserves the failed HTTP run when a later synthetic collection succeeds",async()=>{
+ const db=makeD1Mock();
+ let failedAttempts=0;
+ const pauses=[];
+ const failed=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>{
+  failedAttempts++;
+  return{status:502,ok:false,headers:{get:()=>null}};
+ },async ms=>pauses.push(ms));
+ const succeeded=await collectRegion(db,"asia","2026-12-22T10:00:00.000Z",async()=>syntheticWdiResponse());
+ assert.equal(failedAttempts,3);
+ assert.equal(failed.status,"failed");
+ assert.equal(succeeded.status,"success");
+ assert.equal(db.sourceRuns.length,2);
+ assert.equal(db.sourceRuns[0].status,"failed");
+ assert.equal(db.sourceRuns[0].http_status,502);
+ assert.match(db.sourceRuns[0].error_message,/HTTP 502/);
+ assert.equal(db.sourceRuns[1].status,"success");
+ assert.equal(db.batches.length,1);
+ assert.equal(db.observations.length,1);
+});
+
 function makeD1Mock({failBatch=false}={}){
  const batches=[];
  const calls=[];
+ const sourceRuns=[];
+ const observations=[];
  return {
-  batches,calls,
+  batches,calls,sourceRuns,observations,
   prepare(sql){
    return{
     bind(...values){
      return{
       sql,values,
-      run:async()=>{calls.push({kind:"run",sql,values});return{success:true,meta:{changes:1}};},
+      run:async()=>{
+       calls.push({kind:"run",sql,values});
+       if(sql.startsWith("INSERT INTO source_runs")){
+        sourceRuns.push({run_id:values[0],status:"running",http_status:null,rows_received:0,new_versions:0,revised_versions:0,unchanged_rows:0,null_rows:0});
+       }else if(sql.includes("UPDATE source_runs SET finished_at=?")&&sql.includes("status='failed'")){
+        const run=sourceRuns.find(x=>x.run_id===values[8]);
+        if(run)Object.assign(run,{status:"failed",http_status:values[1],rows_received:values[2],new_versions:0,revised_versions:0,unchanged_rows:0,null_rows:0,error_class:values[4],error_message:values[5]});
+       }else if(sql.includes("observations_current")){
+        observations.push({sql,values});
+       }
+       return{success:true,meta:{changes:1}};
+      },
       all:async()=>({results:[]}),
-      first:async()=>({status:"running"})
+      first:async()=>{
+       const run=sourceRuns.find(x=>x.run_id===values[0]);
+       return run?{...run}:{status:"running"};
+      }
      };
     }
    };
@@ -150,6 +218,13 @@ function makeD1Mock({failBatch=false}={}){
   batch:async(statements)=>{
    batches.push(statements);
    if(failBatch)throw new Error("synthetic batch failure");
+   for(const statement of statements){
+    if(statement.sql.includes("INSERT INTO observations_current"))observations.push({sql:statement.sql,values:statement.values});
+    if(statement.sql.includes("status='success'")){
+     const run=sourceRuns.find(x=>x.run_id===statement.values[11]);
+     if(run)Object.assign(run,{status:"success",http_status:statement.values[1],rows_received:statement.values[2],new_versions:statement.values[3],revised_versions:statement.values[4],unchanged_rows:statement.values[5],null_rows:statement.values[6]});
+    }
+   }
    return statements.map(()=>({success:true}));
   }
  };
@@ -189,4 +264,35 @@ test("atomic batch rejects an oversized snapshot before sending any D1 write",as
  const statements=Array.from({length:MAX_ATOMIC_BATCH_STATEMENTS+1},()=>({}));
  await assert.rejects(batchAtomically(db,statements),/limite conservador/);
  assert.equal(calls,0);
+});
+
+
+test("does not commit partial pages when a later page exhausts HTTP 502",async()=>{
+ const db=makeD1Mock();
+ let requests=0;
+ const pauses=[];
+ const result=await collectRegion(db,"asia","2026-12-22T06:00:00.000Z",async()=>{
+  requests++;
+  if(requests===1){
+   return{
+    status:200,ok:true,
+    headers:{get:()=>null},
+    json:async()=>[{pages:2,lastupdated:"2026-12-01"},[{
+     date:"2024",value:"2.4",countryiso3code:"CHN",
+     indicator:{id:"NY.GDP.MKTP.KD.ZG"}
+    }]]
+   };
+  }
+  return{status:502,ok:false,headers:{get:()=>null}};
+ },async ms=>pauses.push(ms));
+ assert.equal(requests,4);
+ assert.deepEqual(pauses,[250,750]);
+ assert.equal(result.status,"failed");
+ assert.equal(result.rowsReceived,1);
+ assert.equal(db.sourceRuns.length,1);
+ assert.equal(db.sourceRuns[0].status,"failed");
+ assert.equal(db.sourceRuns[0].http_status,502);
+ assert.equal(db.sourceRuns[0].rows_received,1);
+ assert.equal(db.observations.length,0);
+ assert.equal(db.batches.length,0);
 });

@@ -90,11 +90,11 @@ export function regionsForJob(job){
  if(job==="asia"||job==="europe"||job==="usa"||job==="brazil")return [job];
  return [];
 }
-export async function fetchRecords(region,fetcher=fetch){
+export async function fetchRecords(region,fetcher=fetch,pause=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))){
  const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;let sourceDataLastUpdated=null;
  try{
   for(let page=1;page<=pages;page++){
-   const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}},fetcher);
+   const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}},fetcher,pause);
    httpStatus=response.status;etag=response.headers?.get?.("etag")??null;lastModified=response.headers?.get?.("last-modified")??null;
    if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
    const payload=await response.json();
@@ -123,13 +123,13 @@ async function getExisting(db,regionId){
  const r=await db.prepare("SELECT indicator_code,country_code,reference_period,payload_hash FROM observations_current WHERE region_id=?").bind(regionId).all();
  return r.results||[];
 }
-export async function collectRegion(db,regionId,scheduledFor=now(),fetcher=fetch){
+export async function collectRegion(db,regionId,scheduledFor=now(),fetcher=fetch,pause=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))){
  const region=REGION_BY_ID[regionId];if(!region)throw new Error("Região desconhecida.");
  const runId=crypto.randomUUID();const started=now();
  await db.prepare("INSERT INTO source_runs(run_id,source_id,region_id,scheduled_for,started_at,status) VALUES(?,?,?,?,?,'running')").bind(runId,SOURCE.id,regionId,scheduledFor,started).run();
  let inserted=0,revised=0,unchanged=0,received=0,nulls=0,latestPeriod=null,httpStatus=null,etag=null,lastModified=null,sourceDataLastUpdated=null;
  try{
-  const fetched=await fetchRecords(region,fetcher);({httpStatus,etag,lastModified,sourceDataLastUpdated}=fetched);received=fetched.records.length;
+  const fetched=await fetchRecords(region,fetcher,pause);({httpStatus,etag,lastModified,sourceDataLastUpdated}=fetched);received=fetched.records.length;
   const prior=await getExisting(db,regionId);
   const oldHashes=new Map(prior.map(x=>[x.indicator_code+"|"+x.country_code+"|"+x.reference_period,x.payload_hash]));
   const stmts=[];
