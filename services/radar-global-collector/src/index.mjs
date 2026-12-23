@@ -90,11 +90,11 @@ export function regionsForJob(job){
  if(job==="asia"||job==="europe"||job==="usa"||job==="brazil")return [job];
  return [];
 }
-export async function fetchRecords(region,fetcher=fetch){
+export async function fetchRecords(region,fetcher=fetch,pause=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))){
  const records=[];let pages=1;let httpStatus=null;let etag=null;let lastModified=null;let sourceDataLastUpdated=null;
  try{
   for(let page=1;page<=pages;page++){
-   const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}},fetcher);
+   const response=await fetchWithRetry(apiUrl(region,page),{headers:{Accept:"application/json"},cf:{cacheTtl:0}},fetcher,pause);
    httpStatus=response.status;etag=response.headers?.get?.("etag")??null;lastModified=response.headers?.get?.("last-modified")??null;
    if(!response.ok)throw new Error("World Bank API respondeu HTTP "+response.status+".");
    const payload=await response.json();
