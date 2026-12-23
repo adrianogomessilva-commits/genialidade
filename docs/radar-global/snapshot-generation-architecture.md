@@ -16,13 +16,13 @@ Uma coleta regional não deve substituir imediatamente o conjunto atualmente pub
 - `snapshot_active`: ponteiro singleton para a última geração promovida.
 - `snapshot_promotion_history`: histórico de cada troca do ponteiro e da geração anterior.
 
-Estados da geração: `staging` → `validated` → `promoted`; qualquer falha de validação pode terminar em `failed`. O estado da região é independente: `staging`, `success` ou `failed`.
+Estados da geração: `staging` → `validated` → `promoted`; qualquer falha de validação pode terminar em `failed`. O estado da região é independente: `staging` → `writing` → `success`; falhas terminam em `failed`.
 
 ## Fluxo proposto
 
 1. Criar um manifesto com `generation_id`, `cycle_key`, lista fechada de regiões esperadas e identificadores das execuções regionais.
-2. Cada região grava somente em `snapshot_staging`. A escrita é segmentada em lotes limitados; uma falha deixa a geração não promovível.
-3. A região só recebe estado `success` quando todas as linhas esperadas foram gravadas e a cobertura país/indicador corresponde ao manifesto.
+2. Cada região adquire o estado `writing` por compare-and-swap antes de gravar somente em `snapshot_staging`. A escrita é segmentada em lotes limitados; uma falha deixa a região `failed` e a geração não promovível.
+3. A região só recebe estado `success` quando todas as linhas esperadas foram gravadas e a cobertura país/indicador corresponde ao manifesto. O hash de intenção é persistido antes do primeiro lote. Repetição idêntica após conclusão retorna sucesso idempotente sem novas escritas; após falha parcial, a retomada só insere linhas ausentes quando o hash integral e cada linha já persistida correspondem exatamente à tentativa original. Conteúdo divergente é recusado.
 4. A validação global exige todas as regiões, igualdade entre contagens esperadas e staged, cobertura completa e hashes SHA-256 válidos.
 5. A promoção exige estado `validated` e comparação otimista do ponteiro anterior (`expectedActiveGenerationId`). O ponteiro, estado promovido e histórico são gravados em um único `D1.batch()`.
 6. Se coleta, validação ou promoção falhar, o ponteiro ativo permanece na última geração válida. Gerações anteriores e histórico não são apagados.
@@ -34,7 +34,7 @@ Estados da geração: `staging` → `validated` → `promoted`; qualquer falha d
 - Valores indisponíveis continuam nulos e exigem justificativa; não são convertidos em zero.
 - Hashes detectam alterações no conteúdo staged; não provam que a fonte é verdadeira ou que a interpretação econômica está correta.
 - A promoção usa compare-and-swap para impedir que uma geração validada sobreponha silenciosamente um ponteiro que mudou durante a revisão.
-- Lotes parciais podem permanecer no staging após falha; como não apontam para `snapshot_active`, não se tornam visíveis como geração ativa. A política de reprocessamento e retenção precisa ser definida antes da operação.
+- Lotes parciais podem permanecer no staging após falha; como não apontam para `snapshot_active`, não se tornam visíveis como geração ativa. A retomada não apaga nem sobrescreve essas linhas: confere o hash da intenção e a igualdade canônica de cada linha existente antes de inserir somente o restante. Um estado `writing` abandonado não é retomado automaticamente; requer verificação auditada de que o escritor anterior terminou. Conteúdo divergente é rejeitado.
 - A cobertura esperada precisa vir do catálogo versionado e da resposta paginada completa da fonte. Um simples HTTP 200 não comprova completude.
 
 ## Integração ainda pendente

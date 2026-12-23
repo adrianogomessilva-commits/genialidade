@@ -2,11 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { stageSnapshotRegion } from "../../services/radar-global-collector/src/snapshot-generations.mjs";
 
-function makeDb() {
+function makeDb({ failBatchNumber = null } = {}) {
   const batches = [];
   const staged = [];
   const generation = { status: "staging" };
-  const regionRun = { status: "staging", source_run_id: "source-run-1", expected_pairs: 2 };
+  const regionRun = {
+    status: "staging", source_run_id: "source-run-1", expected_pairs: 2,
+    expected_rows: null, staged_rows: 0, actual_pairs: 0, content_hash: null
+  };
   const expectedPairRows = [
     { country_code: "BRA", indicator_code: "NY.GDP.MKTP.KD.ZG" },
     { country_code: "BRA", indicator_code: "FP.CPI.TOTL.ZG" }
@@ -20,13 +23,35 @@ function makeDb() {
           return {
             sql, values,
             first: async () => sql.includes("FROM snapshot_generations") ? { ...generation } : { ...regionRun },
-            all: async () => sql.includes("snapshot_expected_pairs") ? ({ results: expectedPairRows }) : ({ results: [] }),
+            all: async () => {
+              if (sql.includes("snapshot_expected_pairs")) return { results: expectedPairRows };
+              if (sql.includes("FROM snapshot_staging")) {
+                return { results: staged.map(values => ({
+                  region_id: values[1], country_code: values[2], country_name: values[3],
+                  indicator_code: values[4], reference_period: values[5], value: values[6],
+                  value_status: values[7], missing_reason: values[8], payload_hash: values[9],
+                  source_raw_json: values[10], source_updated_at: values[11]
+                })) };
+              }
+              return { results: [] };
+            },
             run: async () => {
+              if (sql.includes("SET status='writing'")) {
+                const expectedStatus = values[6];
+                if (regionRun.status !== expectedStatus) return { success: true, meta: { changes: 0 } };
+                Object.assign(regionRun, {
+                  status: "writing", expected_rows: values[0], staged_rows: values[1],
+                  actual_pairs: values[2], content_hash: values[3], error_message: null
+                });
+              }
               if (sql.includes("UPDATE snapshot_region_runs SET status='success'")) {
-                Object.assign(regionRun, { status: "success", expected_rows: values[0], staged_rows: values[1], actual_pairs: values[2], content_hash: values[3] });
+                Object.assign(regionRun, {
+                  status: "success", expected_rows: values[0], staged_rows: values[1],
+                  actual_pairs: values[2], content_hash: values[3]
+                });
               }
               if (sql.includes("UPDATE snapshot_region_runs SET status='failed'")) {
-                Object.assign(regionRun, { status: "failed", error_message: values[0] });
+                Object.assign(regionRun, { status: "failed", error_message: values[4] });
               }
               return { success: true, meta: { changes: 1 } };
             }
@@ -36,6 +61,7 @@ function makeDb() {
     },
     async batch(statements) {
       batches.push(statements);
+      if (failBatchNumber === batches.length) throw new Error("falha sintética entre lotes");
       for (const statement of statements) {
         if (statement.sql.startsWith("INSERT INTO snapshot_staging")) staged.push(statement.values);
       }
@@ -43,7 +69,6 @@ function makeDb() {
     }
   };
 }
-
 function rows(countPerPair = 300) {
   const result = [];
   for (const indicatorCode of ["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG"]) {
@@ -123,6 +148,81 @@ test("preserves null source values with an explicit missing reason", async () =>
   assert.equal(db.staged.length, 2);
 });
 
+
+
+test("recognizes an identical completed replay without writing duplicate rows", async () => {
+  const db = makeDb();
+  const input = rows(1);
+  const first = await stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: input, expectedRows: 2, expectedPairs: 2
+  });
+  const batchCount = db.batches.length;
+  const replay = await stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: input, expectedRows: 2, expectedPairs: 2
+  });
+  assert.equal(first.idempotent, false);
+  assert.equal(replay.idempotent, true);
+  assert.equal(replay.status, "success");
+  assert.equal(db.batches.length, batchCount);
+  assert.equal(db.staged.length, 2);
+});
+
+test("rejects a divergent replay after a successful staging without overwriting rows", async () => {
+  const db = makeDb();
+  await stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: rows(1), expectedRows: 2, expectedPairs: 2
+  });
+  const stagedBefore = db.staged.length;
+  const changed = rows(1);
+  changed[0] = { ...changed[0], value: 999, sourceRawJson: JSON.stringify({ value: 999 }) };
+  await assert.rejects(stageSnapshotRegion(db, {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: changed, expectedRows: 2, expectedPairs: 2
+  }), /Conflito de staging|Conflito de idempotência/);
+  assert.equal(db.staged.length, stagedBefore);
+  assert.equal(db.regionRun.status, "success");
+});
+
+test("resumes a failed partial batch only when persisted rows match the original intent", async () => {
+  const db = makeDb({ failBatchNumber: 2 });
+  const input = rows(300);
+  const args = {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: input, expectedRows: 600, expectedPairs: 2
+  };
+  await assert.rejects(stageSnapshotRegion(db, args), /falha sintética entre lotes/);
+  assert.equal(db.regionRun.status, "failed");
+  assert.equal(db.staged.length, 500);
+  const resumed = await stageSnapshotRegion(db, args);
+  assert.equal(resumed.status, "success");
+  assert.equal(resumed.resumed, true);
+  assert.equal(db.staged.length, 600);
+  assert.equal(db.regionRun.status, "success");
+  assert.equal(db.batches.at(-1).length, 100);
+});
+
+test("rejects changed intent after a partial failure before adding more rows", async () => {
+  const db = makeDb({ failBatchNumber: 2 });
+  const input = rows(300);
+  const args = {
+    generationId: "generation-1", regionId: "brazil", sourceRunId: "source-run-1",
+    rows: input, expectedRows: 600, expectedPairs: 2
+  };
+  await assert.rejects(stageSnapshotRegion(db, args), /falha sintética entre lotes/);
+  const batchCount = db.batches.length;
+  const changed = rows(300);
+  changed[changed.length - 1] = {
+    ...changed[changed.length - 1], value: 12345,
+    sourceRawJson: JSON.stringify({ value: 12345 })
+  };
+  await assert.rejects(stageSnapshotRegion(db, { ...args, rows: changed }), /Reprocessamento divergente/);
+  assert.equal(db.batches.length, batchCount);
+  assert.equal(db.staged.length, 500);
+  assert.equal(db.regionRun.status, "failed");
+});
 
 test("validates every declared region and persists the generation hash", async () => {
   const generation = { status: "staging", expected_regions: 1 };

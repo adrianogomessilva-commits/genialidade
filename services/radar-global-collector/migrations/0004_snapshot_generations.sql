@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS snapshot_region_runs (
   generation_id TEXT NOT NULL,
   region_id TEXT NOT NULL,
   source_run_id TEXT NOT NULL,
-  status TEXT NOT NULL CHECK(status IN ('staging','success','failed')),
+  status TEXT NOT NULL CHECK(status IN ('staging','writing','success','failed')),
   expected_rows INTEGER,
   staged_rows INTEGER NOT NULL DEFAULT 0,
   expected_pairs INTEGER NOT NULL CHECK(expected_pairs > 0),

@@ -95,21 +95,25 @@ export async function stageSnapshotRegion(db, {
   if (!Number.isInteger(expectedPairs) || expectedPairs < 1) {
     throw new TypeError("expectedPairs precisa ser inteiro positivo.");
   }
+
   const generation = await db.prepare("SELECT status FROM snapshot_generations WHERE generation_id=?")
     .bind(generationId).first();
-  const regionRun = await db.prepare("SELECT status,source_run_id,expected_pairs FROM snapshot_region_runs WHERE generation_id=? AND region_id=?")
-    .bind(generationId, regionId).first();
-  if (generation?.status !== "staging" || regionRun?.status !== "staging") {
-    throw new Error("Geração e região precisam estar em staging.");
+  const regionRun = await db.prepare(
+    "SELECT status,source_run_id,expected_pairs,expected_rows,staged_rows,actual_pairs,content_hash FROM snapshot_region_runs WHERE generation_id=? AND region_id=?"
+  ).bind(generationId, regionId).first();
+  if (generation?.status !== "staging" || !regionRun) {
+    throw new Error("Geração precisa estar em staging e a região precisa existir no manifesto.");
   }
   if (regionRun.source_run_id !== sourceRunId || regionRun.expected_pairs !== expectedPairs) {
     throw new Error("A execução ou a cobertura esperada não corresponde ao manifesto da geração.");
   }
 
-  const expectedPairResult = await db.prepare("SELECT country_code,indicator_code FROM snapshot_expected_pairs WHERE generation_id=? AND region_id=? ORDER BY country_code,indicator_code")
-    .bind(generationId, regionId).all();
+  const expectedPairResult = await db.prepare(
+    "SELECT country_code,indicator_code FROM snapshot_expected_pairs WHERE generation_id=? AND region_id=? ORDER BY country_code,indicator_code"
+  ).bind(generationId, regionId).all();
   const expectedPairKeys = new Set((expectedPairResult.results || []).map(pair => pair.country_code + "|" + pair.indicator_code));
   if (expectedPairKeys.size !== expectedPairs) throw new Error("Manifesto de pares esperado ausente ou inconsistente.");
+
   const keys = new Set();
   const pairs = new Set();
   const orderedRows = [...rows].sort((a, b) => canonicalRow(a).localeCompare(canonicalRow(b)));
@@ -133,22 +137,100 @@ export async function stageSnapshotRegion(db, {
     row.referencePeriod, row.value, row.valueStatus, row.missingReason ?? null,
     row.payloadHash, row.sourceRawJson, row.sourceUpdatedAt ?? null);
 
+  const storedResult = await db.prepare(
+    "SELECT region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,source_updated_at FROM snapshot_staging WHERE generation_id=? AND region_id=? ORDER BY country_code,indicator_code,reference_period"
+  ).bind(generationId, regionId).all();
+  const storedRows = (storedResult.results || []).map(stored => ({
+    regionId: stored.region_id,
+    countryCode: stored.country_code,
+    countryName: stored.country_name,
+    indicatorCode: stored.indicator_code,
+    referencePeriod: stored.reference_period,
+    value: stored.value,
+    valueStatus: stored.value_status,
+    missingReason: stored.missing_reason,
+    payloadHash: stored.payload_hash,
+    sourceRawJson: stored.source_raw_json,
+    sourceUpdatedAt: stored.source_updated_at
+  }));
+  const submittedByKey = new Map(orderedRows.map(row => [
+    [row.countryCode, row.indicatorCode, row.referencePeriod].join("|"), row
+  ]));
+  const storedKeys = new Set();
+  for (const stored of storedRows) {
+    const key = [stored.countryCode, stored.indicatorCode, stored.referencePeriod].join("|");
+    const submitted = submittedByKey.get(key);
+    if (!submitted || canonicalRow(submitted) !== canonicalRow(stored)) {
+      throw new Error("Conflito de staging: conteúdo persistido diverge da repetição solicitada; nenhuma linha foi sobrescrita.");
+    }
+    storedKeys.add(key);
+  }
+
+  if (regionRun.status === "success") {
+    const identical = storedRows.length === orderedRows.length &&
+      Number(regionRun.expected_rows) === expectedRows &&
+      Number(regionRun.staged_rows) === expectedRows &&
+      Number(regionRun.actual_pairs) === pairs.size &&
+      regionRun.content_hash === contentHash;
+    if (!identical) {
+      throw new Error("Conflito de idempotência: região concluída não corresponde integralmente ao conteúdo reenviado.");
+    }
+    return {
+      generationId, regionId, status: "success", stagedRows: orderedRows.length,
+      actualPairs: pairs.size, contentHash, idempotent: true
+    };
+  }
+
+  if (regionRun.status === "writing") {
+    throw new Error("A região já possui um escritor em andamento; recuperação automática não é permitida.");
+  }
+  if (regionRun.status !== "staging" && regionRun.status !== "failed") {
+    throw new Error("Estado regional não permite staging ou retomada segura.");
+  }
+  if (regionRun.status === "staging" && storedRows.length > 0) {
+    throw new Error("Staging contém linhas sem uma tentativa failed registrada; intervenção auditada necessária.");
+  }
+  if (regionRun.status === "failed") {
+    if (regionRun.content_hash !== contentHash) {
+      throw new Error("Reprocessamento divergente: o hash da intenção original não corresponde ao novo conteúdo.");
+    }
+    if (regionRun.expected_rows != null && Number(regionRun.expected_rows) !== expectedRows) {
+      throw new Error("Reprocessamento divergente: quantidade esperada difere da tentativa original.");
+    }
+  }
+
+  const previousStatus = regionRun.status;
+  const existingPairs = new Set(storedRows.map(row => row.countryCode + "|" + row.indicatorCode));
+  const claimed = await db.prepare(
+    "UPDATE snapshot_region_runs SET status='writing',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status=? AND source_run_id=? AND expected_pairs=?"
+  ).bind(expectedRows, storedRows.length, existingPairs.size, contentHash,
+    generationId, regionId, previousStatus, sourceRunId, expectedPairs).run();
+  requireOneChange(claimed, "Outra execução assumiu a região ou o estado mudou; staging recusado pelo compare-and-swap.");
+
+  const missingRows = orderedRows.filter(row =>
+    !storedKeys.has([row.countryCode, row.indicatorCode, row.referencePeriod].join("|"))
+  );
   try {
-    for (let offset = 0; offset < orderedRows.length; offset += MAX_BATCH_STATEMENTS) {
-      const chunk = orderedRows.slice(offset, offset + MAX_BATCH_STATEMENTS).map(insert);
-      await db.batch(chunk);
+    for (let offset = 0; offset < missingRows.length; offset += MAX_BATCH_STATEMENTS) {
+      const chunk = missingRows.slice(offset, offset + MAX_BATCH_STATEMENTS).map(insert);
+      if (chunk.length) await db.batch(chunk);
     }
     const finalized = await db.prepare(
-      "UPDATE snapshot_region_runs SET status='success',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,completed_at=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status='staging'"
+      "UPDATE snapshot_region_runs SET status='success',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,completed_at=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status='writing'"
     ).bind(expectedRows, orderedRows.length, pairs.size, contentHash, completedAt, generationId, regionId).run();
     requireOneChange(finalized, "Finalização regional não foi confirmada; a região permanece não promovível.");
   } catch (error) {
     await db.prepare(
-      "UPDATE snapshot_region_runs SET status='failed',error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='staging'"
-    ).bind(String(error?.message || error).slice(0, 500), completedAt, generationId, regionId).run();
+      "UPDATE snapshot_region_runs SET status='failed',staged_rows=(SELECT COUNT(*) FROM snapshot_staging WHERE generation_id=? AND region_id=?),actual_pairs=(SELECT COUNT(DISTINCT country_code || '|' || indicator_code) FROM snapshot_staging WHERE generation_id=? AND region_id=?),error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='writing'"
+    ).bind(generationId, regionId, generationId, regionId,
+      String(error?.message || error).slice(0, 500), completedAt, generationId, regionId).run();
     throw error;
   }
-  return { generationId, regionId, status: "success", stagedRows: orderedRows.length, actualPairs: pairs.size, contentHash };
+  return {
+    generationId, regionId, status: "success", stagedRows: orderedRows.length,
+    actualPairs: pairs.size, contentHash, idempotent: false,
+    resumed: previousStatus === "failed"
+  };
 }
 
 export async function validateSnapshotGeneration(db, generationId, validatedAt = now()) {
