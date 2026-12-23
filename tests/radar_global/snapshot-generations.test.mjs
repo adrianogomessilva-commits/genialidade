@@ -227,3 +227,33 @@ test("refuses promotion when the active generation changed after validation", as
   }), /Promoção recusada/);
   assert.equal(batches, 0);
 });
+
+
+test("does not report promotion success when audit history is not confirmed", async () => {
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            first: async () => sql.includes("snapshot_generations")
+              ? { status: "validated" }
+              : { generation_id: null }
+          };
+        }
+      };
+    },
+    async batch() {
+      return [
+        { meta: { changes: 1 } },
+        { meta: { changes: 1 } },
+        { meta: { changes: 0 } }
+      ];
+    }
+  };
+  const { promoteSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  await assert.rejects(promoteSnapshotGeneration(db, {
+    generationId: "generation-candidate",
+    expectedActiveGenerationId: null,
+    promotedAt: "2026-12-22T12:00:00Z"
+  }), /histórico de promoção/);
+});
