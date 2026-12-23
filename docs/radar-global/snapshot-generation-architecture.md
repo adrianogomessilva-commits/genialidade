@@ -83,3 +83,19 @@ O coletor atual e os endpoints ainda usam `observations_current`. Este protótip
 - obter autorização específica antes de executar qualquer migration ou teste com gravação remota.
 
 **Critério de aceite:** uma geração incompleta ou inválida nunca altera o ponteiro ativo; uma geração integralmente validada só é promovida se o ponteiro anterior ainda for o esperado; a geração anterior permanece recuperável. Nenhum teste remoto é executado sem comprovação de isolamento.
+
+
+## Recuperação de escritor abandonado — bloqueio obrigatório
+
+**Estado atual: recuperação de `writing` ainda não é segura e não deve ser executada manualmente.** O estado `writing` impede que uma segunda chamada assuma a região, mas o esquema atual não possui token de fencing/época por tentativa que impeça um escritor antigo de continuar enviando lotes depois de uma intervenção. Alterar apenas `writing` para `failed` por SQL não encerra nem invalida esse escritor; portanto, não é uma recuperação segura.
+
+Até que o mecanismo de fencing seja implementado e testado:
+
+1. Interromper o fluxo de validação da geração afetada e manter o ponteiro ativo inalterado.
+2. Preservar todas as linhas staged e os metadados da tentativa; não apagar, sobrescrever nem reinicializar a região.
+3. Registrar no PR/registro operacional o `generation_id`, `region_id`, `source_run_id`, horário observado, erro e evidências disponíveis da interrupção.
+4. Não executar UPDATE manual para mudar `writing` para `failed`, não chamar novamente `stageSnapshotRegion` e não declarar a região recuperada.
+5. Classificar a geração como bloqueada para intervenção técnica. A retomada só poderá ser liberada após implementar um token de fencing monotônico por tentativa, exigir esse token em cada lote e na finalização, invalidar a tentativa anterior por compare-and-swap e registrar a recuperação de forma auditável.
+6. Depois da implementação, testar que um escritor antigo, mesmo que volte a executar após a recuperação, não consegue inserir lotes nem finalizar; testar também duas recuperações concorrentes, conteúdo divergente, falha entre lotes e preservação do ponteiro/histórico.
+
+**Critério de saída do bloqueio:** evidência automatizada de que cada gravação e finalização valida o token de fencing atual; testes reproduzíveis de escritor obsoleto e concorrência aprovados; registro auditável da tentativa anterior e da nova tentativa. Até lá, manter a geração bloqueada é o único comportamento seguro.
