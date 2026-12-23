@@ -282,3 +282,43 @@ test("does not report promotion success when audit history is not confirmed", as
     promotedAt: "2026-12-22T12:00:00Z"
   }), /histórico de promoção/);
 });
+
+
+test("rejects staging rows whose persisted content no longer matches the regional hash", async () => {
+  const generation = { status: "staging", expected_regions: 1 };
+  const run = {
+    region_id: "brazil", status: "success", expected_rows: 1, staged_rows: 1,
+    expected_pairs: 1, actual_pairs: 1, content_hash: "a".repeat(64)
+  };
+  const stored = {
+    region_id: "brazil", country_code: "BRA", country_name: "Brasil",
+    indicator_code: "GDP", reference_period: "2025",
+    value: 999, value_status: "available", missing_reason: null,
+    payload_hash: "tampered", source_raw_json: "{\\"value\\":999}", source_updated_at: null
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            first: async () => ({ ...generation }),
+            all: async () => sql.includes("snapshot_region_runs")
+              ? { results: [{ ...run }] }
+              : sql.includes("country_name")
+                ? { results: [{ ...stored }] }
+                : { results: [{ region_id: "brazil", staged_rows: 1, actual_pairs: 1 }] },
+            run: async () => {
+              Object.assign(generation, { status: "failed" });
+              return { meta: { changes: 1 } };
+            }
+          };
+        }
+      };
+    }
+  };
+  const { validateSnapshotGeneration } = await import("../../services/radar-global-collector/src/snapshot-generations.mjs");
+  const result = await validateSnapshotGeneration(db, "generation-1", "2026-12-22T12:00:00Z");
+  assert.equal(result.status, "failed");
+  assert.ok(result.failures.some(message => message.includes("hash recalculado do staging físico diverge")));
+  assert.equal(generation.status, "failed");
+});
