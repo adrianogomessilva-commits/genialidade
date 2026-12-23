@@ -131,11 +131,13 @@ export async function stageSnapshotRegion(db, {
   }
 
   const contentHash = await sha256(orderedRows.map(canonicalRow).join("\n"));
+  const writerToken = crypto.randomUUID();
   const insert = row => db.prepare(
-    "INSERT INTO snapshot_staging(generation_id,region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,source_updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)"
+    "INSERT INTO snapshot_staging(generation_id,region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,source_updated_at) SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM snapshot_region_runs WHERE generation_id=? AND region_id=? AND status='writing' AND writer_token=?)"
   ).bind(generationId, row.regionId, row.countryCode, row.countryName, row.indicatorCode,
     row.referencePeriod, row.value, row.valueStatus, row.missingReason ?? null,
-    row.payloadHash, row.sourceRawJson, row.sourceUpdatedAt ?? null);
+    row.payloadHash, row.sourceRawJson, row.sourceUpdatedAt ?? null,
+    generationId, regionId, writerToken);
 
   const storedResult = await db.prepare(
     "SELECT region_id,country_code,country_name,indicator_code,reference_period,value,value_status,missing_reason,payload_hash,source_raw_json,source_updated_at FROM snapshot_staging WHERE generation_id=? AND region_id=? ORDER BY country_code,indicator_code,reference_period"
@@ -202,8 +204,8 @@ export async function stageSnapshotRegion(db, {
   const previousStatus = regionRun.status;
   const existingPairs = new Set(storedRows.map(row => row.countryCode + "|" + row.indicatorCode));
   const claimed = await db.prepare(
-    "UPDATE snapshot_region_runs SET status='writing',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status=? AND source_run_id=? AND expected_pairs=?"
-  ).bind(expectedRows, storedRows.length, existingPairs.size, contentHash,
+    "UPDATE snapshot_region_runs SET status='writing',writer_token=?,expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status=? AND source_run_id=? AND expected_pairs=? AND (writer_token IS NULL OR status='failed')"
+  ).bind(writerToken, expectedRows, storedRows.length, existingPairs.size, contentHash,
     generationId, regionId, previousStatus, sourceRunId, expectedPairs).run();
   requireOneChange(claimed, "Outra execução assumiu a região ou o estado mudou; staging recusado pelo compare-and-swap.");
 
@@ -213,17 +215,23 @@ export async function stageSnapshotRegion(db, {
   try {
     for (let offset = 0; offset < missingRows.length; offset += MAX_BATCH_STATEMENTS) {
       const chunk = missingRows.slice(offset, offset + MAX_BATCH_STATEMENTS).map(insert);
-      if (chunk.length) await db.batch(chunk);
+      if (chunk.length) {
+        const results = await db.batch(chunk);
+        if (!Array.isArray(results) || results.length !== chunk.length ||
+            results.some(result => (result?.meta?.changes ?? result?.meta?.rows_written ?? 0) !== 1)) {
+          throw new Error("Escritor obsoleto ou fencing perdido: lote recusado; nenhuma retomada automática será presumida.");
+        }
+      }
     }
     const finalized = await db.prepare(
-      "UPDATE snapshot_region_runs SET status='success',expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,completed_at=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status='writing'"
-    ).bind(expectedRows, orderedRows.length, pairs.size, contentHash, completedAt, generationId, regionId).run();
+      "UPDATE snapshot_region_runs SET status='success',writer_token=NULL,expected_rows=?,staged_rows=?,actual_pairs=?,content_hash=?,completed_at=?,error_message=NULL WHERE generation_id=? AND region_id=? AND status='writing' AND writer_token=?"
+    ).bind(expectedRows, orderedRows.length, pairs.size, contentHash, completedAt, generationId, regionId, writerToken).run();
     requireOneChange(finalized, "Finalização regional não foi confirmada; a região permanece não promovível.");
   } catch (error) {
     await db.prepare(
-      "UPDATE snapshot_region_runs SET status='failed',staged_rows=(SELECT COUNT(*) FROM snapshot_staging WHERE generation_id=? AND region_id=?),actual_pairs=(SELECT COUNT(DISTINCT country_code || '|' || indicator_code) FROM snapshot_staging WHERE generation_id=? AND region_id=?),error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='writing'"
+      "UPDATE snapshot_region_runs SET status='failed',writer_token=NULL,staged_rows=(SELECT COUNT(*) FROM snapshot_staging WHERE generation_id=? AND region_id=?),actual_pairs=(SELECT COUNT(DISTINCT country_code || '|' || indicator_code) FROM snapshot_staging WHERE generation_id=? AND region_id=?),error_message=?,completed_at=? WHERE generation_id=? AND region_id=? AND status='writing' AND writer_token=?"
     ).bind(generationId, regionId, generationId, regionId,
-      String(error?.message || error).slice(0, 500), completedAt, generationId, regionId).run();
+      String(error?.message || error).slice(0, 500), completedAt, generationId, regionId, writerToken).run();
     throw error;
   }
   return {
