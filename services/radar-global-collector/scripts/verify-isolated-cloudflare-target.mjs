@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import {
   inspectCloudflareIsolation,
+  PROTECTED_DATABASE_NAME,
   PROTECTED_WORKER_NAME,
   VALIDATION_DATABASE_NAME,
   VALIDATION_WORKER_NAME
@@ -59,7 +60,12 @@ async function main() {
     throw new Error("Bloqueio imediato: o D1 de validação não pode ser o D1 protegido.");
   }
 
-  const [validationDatabase, workerSettings, scheduleMetadata] = await Promise.all([
+  const [protectedDatabase, validationDatabase, workerSettings, scheduleMetadata] = await Promise.all([
+    cloudflareGet(
+      accountId,
+      apiToken,
+      "/d1/database/" + encodeURIComponent(protectedDatabaseId)
+    ),
     cloudflareGet(
       accountId,
       apiToken,
@@ -79,6 +85,7 @@ async function main() {
 
   const report = inspectCloudflareIsolation({
     protectedDatabaseId,
+    protectedDatabase,
     protectedWorkerName: PROTECTED_WORKER_NAME,
     validationDatabaseId,
     validationDatabase,
@@ -93,9 +100,15 @@ async function main() {
     writesPerformed: false,
     protectedWorker: PROTECTED_WORKER_NAME,
     validationWorker: VALIDATION_WORKER_NAME,
+    protectedDatabase: {
+      id: protectedDatabase?.uuid ?? null,
+      name: protectedDatabase?.name ?? null,
+      expectedName: PROTECTED_DATABASE_NAME
+    },
     validationDatabase: {
       id: validationDatabase?.uuid ?? null,
-      name: validationDatabase?.name ?? null
+      name: validationDatabase?.name ?? null,
+      expectedName: VALIDATION_DATABASE_NAME
     },
     checks: report.checks,
     failures: report.failures
