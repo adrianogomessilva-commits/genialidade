@@ -181,7 +181,7 @@ export async function validateSnapshotGeneration(db, generationId, validatedAt =
       const physicalRows = (storedRowsByRegion.get(run.region_id) || []).sort((a, b) =>
         canonicalRow(a).localeCompare(canonicalRow(b))
       );
-      const recomputedHash = await sha256(physicalRows.map(canonicalRow).join("\\n"));
+      const recomputedHash = await sha256(physicalRows.map(canonicalRow).join("\n"));
       if (recomputedHash !== run.content_hash) {
         failures.push(run.region_id + ": hash recalculado do staging físico diverge do hash registrado.");
       }
