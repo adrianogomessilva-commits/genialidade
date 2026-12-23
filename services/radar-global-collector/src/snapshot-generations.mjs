@@ -202,8 +202,17 @@ export async function promoteSnapshotGeneration(db, {
       "INSERT INTO snapshot_promotion_history(generation_id,previous_generation_id,promoted_at) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM snapshot_active WHERE singleton_id=1 AND generation_id=?)"
     ).bind(generationId, expectedActiveGenerationId, promotedAt, generationId)
   ]);
-  const changed = results?.[0]?.meta?.changes ?? results?.[0]?.meta?.rows_written ?? 0;
-  if (changed !== 1) throw new Error("Promoção não confirmada pelo D1; o ponteiro ativo não foi alterado.");
+  if (!Array.isArray(results) || results.length !== 3) {
+    throw new Error("Promoção inconclusiva: o D1 não retornou o resultado das três operações atômicas.");
+  }
+  const operationNames = ["ponteiro ativo", "estado da geração", "histórico de promoção"];
+  for (let index = 0; index < operationNames.length; index++) {
+    const changes = results[index]?.meta?.changes ?? results[index]?.meta?.rows_written ?? 0;
+    if (changes !== 1) {
+      throw new Error("Promoção inconclusiva: a operação de " + operationNames[index] +
+        " não confirmou exatamente uma alteração; não declarar a geração como promovida.");
+    }
+  }
   return { generationId, previousGenerationId: expectedActiveGenerationId, status: "promoted", promotedAt };
 }
 
