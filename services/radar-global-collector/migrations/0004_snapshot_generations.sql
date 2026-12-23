@@ -9,7 +9,9 @@ CREATE TABLE IF NOT EXISTS snapshot_generations (
   validated_at TEXT,
   promoted_at TEXT,
   validation_report_json TEXT,
-  failure_reason TEXT
+  failure_reason TEXT,
+  content_hash TEXT,
+  failed_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS snapshot_region_runs (
@@ -23,6 +25,7 @@ CREATE TABLE IF NOT EXISTS snapshot_region_runs (
   actual_pairs INTEGER NOT NULL DEFAULT 0,
   completed_at TEXT,
   error_message TEXT,
+  content_hash TEXT,
   PRIMARY KEY (generation_id, region_id),
   UNIQUE (source_run_id),
   FOREIGN KEY (generation_id) REFERENCES snapshot_generations(generation_id)
