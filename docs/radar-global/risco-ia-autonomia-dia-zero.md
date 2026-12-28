@@ -520,3 +520,129 @@ Cada alerta terá trilha de auditoria com versão do método, dados de entrada, 
 
 ### Resultado esperado
 O RADAR deverá sinalizar deterioração com antecedência útil, explicar por que o sinal apareceu, indicar o que ainda não se sabe e acompanhar se houve contenção, agravamento ou recuperação. O sucesso será medido pela qualidade e tempestividade dos alertas, não pelo número de empresas classificadas como problemáticas.
+
+
+
+## 18. Boletim semanal — 28 de dezembro de 2026
+
+**Janela de observação:** 21 a 28 de dezembro de 2026.  
+**Corte editorial:** 28/12/2026.  
+**Natureza:** síntese de sinais públicos; não é previsão de colapso nem recomendação de investimento.  
+**Regra de leitura:** dados de mercado de fontes comerciais são snapshots e podem diferir por horário, metodologia e cobertura. Quando não há série primária comparável, a lacuna é explicitada.
+
+### 18.1. Resumo executivo
+
+1. **Criptoativos:** Bitcoin teve forte oscilação semanal e permanece sob pressão estrutural no balanço anual. A Reuters reportou em 18/12 que o BTC acumulava queda aproximada de 46% em 2026; em 22/12, outra notícia registrou alta diária de cerca de 6%, para US$ 47.580,80. A recuperação de curto prazo não invalida a fraqueza anual, e tampouco prova contração estrutural irreversível. Dados consolidados comparáveis de ETH, profundidade, spreads, alavancagem e fluxos líquidos de fundos ainda precisam ser fechados com fontes primárias e horários uniformes.
+2. **Economia mundial:** a OCDE, em 04/12, projetou crescimento global de 3,2% em 2026 e 3,3% em 2027 e 2028, mas alertou que os amortecedores diante do choque energético estão se reduzindo. O cenário-base institucional é de crescimento moderado, não de depressão global confirmada.
+3. **Choques sistêmicos:** em 28/12, a ONU condenou os ataques militares dos EUA contra Cuba e pediu contenção e desescalada. A ocorrência de ataques foi reportada por múltiplas fontes; justificativas, extensão dos danos e risco de escalada continuam sujeitos a apuração e versões divergentes. É um novo choque geopolítico relevante, mas ainda não há evidência suficiente de contágio financeiro global.
+4. **Saúde pública:** a OMS informou em 18/12 que o surto de Ebola Bundibugyo na RDC seguia com transmissão sustentada e resposta prejudicada por insegurança. A OMS registrou melhora onde equipes tiveram acesso seguro e contenção de transmissão em áreas sem violência, evidenciando que a resposta e o acesso humanitário alteram a trajetória do risco.
+5. **Clima e alimentos:** a OMM informou em 22/12 que o El Niño excepcional se aproxima do pico esperado em janeiro de 2027, com impactos persistentes em temperatura, chuva, água, alimentos e cadeias de suprimento.
+6. **1929:** a manchete “crise maior do que 1929” permanece **cenário/atribuição, não fato**. As fontes desta semana não demonstram uma depressão global comparável à Grande Depressão; a comparação precisa de séries históricas de produção, emprego, crédito, preços, falências, comércio e duração.
+
+### 18.2. Quadro de evidências e classificação
+
+| Tema | Evidência observada | Classificação | Confiança e lacunas |
+|---|---|---|---|
+| Bitcoin | Reuters reportou queda aproximada de 46% no acumulado de 2026 em 18/12 e alta diária de cerca de 6% em 22/12 | Fato parcial | Alta para os números reportados pela agência; falta fechar a série de fechamento semanal em uma única fonte e metodologia |
+| Ethereum e estrutura cripto | Fontes comerciais indicam recuperação curta e liquidez sazonalmente baixa; não há aqui série primária uniforme de profundidade, spreads e alavancagem | Parcial / lacuna | Baixa a moderada; não concluir contração estrutural sem dados de uso, financiamento, custódia, stablecoins e solvência |
+| Crescimento global | OCDE projeta 3,2% em 2026 e 3,3% em 2027–28, com amortecedores mais estreitos | Fato confirmado como projeção institucional | Alta quanto ao conteúdo da projeção; projeções não são resultados observados |
+| Cuba | ONU confirmou e condenou ataques dos EUA em 28/12; governos apresentam justificativas e avaliações divergentes | Fato confirmado quanto à ocorrência reportada; atribuições quanto a justificativas | Alta para a declaração da ONU; danos, alcance militar e evolução diplomática ainda em apuração |
+| Ebola na RDC | OMS informou transmissão sustentada, dificuldades de acesso e progressos em áreas seguras | Fato confirmado | Alta para o boletim OMS; números epidemiológicos têm data de corte e podem ser revisados |
+| El Niño | OMM prevê pico próximo em janeiro de 2027 e efeitos persistentes | Fato confirmado como previsão científica | Alta para o outlook sazonal; impactos locais dependem de região, exposição e adaptação |
+| “Crise maior que 1929” | Nenhuma evidência desta semana estabelece uma depressão global equivalente ou superior | Não comprovado | Alta confiança de que a alegação não está demonstrada pelos materiais consultados; não equivale a afirmar risco zero |
+
+### 18.3. Frente 1 — Era do Gelo das Criptomoedas
+
+**Bitcoin.** A Reuters reportou em 18/12 queda aproximada de 46% no ano, a pior performance anual desde 2022 segundo a reportagem. Em 22/12, o preço subiu cerca de 6% em uma sessão. A leitura correta é coexistência de pressão anual e repique de curto prazo. Não chamar o repique de reversão estrutural sem confirmação por fluxo, liquidez, demanda e atividade.
+
+**Ethereum.** O conjunto consultado não fornece uma série suficientemente consistente para afirmar tendência semanal, volume ajustado, uso de rede e fluxos de fundos. O indicador fica como **não fechado** nesta edição.
+
+**Liquidez, spreads e profundidade.** Faltam séries auditáveis, sincronizadas e comparáveis de livros de ofertas entre plataformas, além de medidas de slippage e spreads em condições normais e de estresse. Baixo volume em feriados pode ampliar movimentos sem representar, por si só, deterioração permanente.
+
+**ETFs, fundos e stablecoins.** Há relatos comerciais de entradas pontuais após semanas de saídas, mas os números e universos variam. Não consolidar fluxos sem reconciliação com dados dos emissores, bolsas e provedores de dados identificados. Reservas de stablecoins, composição, vencimentos, custódia e qualidade dos atestados permanecem itens prioritários de verificação.
+
+**Diagnóstico provisório:** pressão de mercado confirmada; contração estrutural ainda **não demonstrada**. Para elevar a classificação, exigir persistência em vários indicadores: queda de atividade e uso de rede, deterioração de liquidez, saídas sustentadas de fundos, retração de financiamento, falhas de custódia/contrapartes, perda de confiança em stablecoins e aumento de insolvências.
+
+### 18.4. Frente 2 — Era do Gelo da Economia Mundial
+
+A OCDE publicou seu Economic Outlook em 04/12/2026. A instituição projeta crescimento global de 3,2% em 2026 e 3,3% em 2027 e 2028. Destaca o impacto de perturbações de petróleo e gás, preços de energia, inflação, rendimentos de longo prazo e custos de financiamento. Estoques, fornecedores alternativos, substituição energética e apoio fiscal amorteceram o choque até aqui, mas alguns desses amortecedores estão se esgotando.
+
+**Leitura:** resiliência agregada não significa ausência de vulnerabilidade. O risco é assimétrico e pode ser mais severo em países e famílias com menor espaço fiscal, maior dependência de importações energéticas e menor capacidade de absorver inflação.
+
+**Comparação com 1929:** não usar somente índices acionários. A comparação permanece aberta e deverá incluir produção industrial e PIB real, desemprego, crédito e oferta monetária, falências bancárias e empresariais, deflação, comércio internacional, duração e respostas de política econômica. As projeções atuais da OCDE, isoladamente, não sustentam a afirmação de uma nova Grande Depressão.
+
+### 18.5. Frente 3 — Choques sistêmicos
+
+**Geopolítica — Cuba, 28/12.** A ONU informou que os Estados Unidos realizaram ataques militares contra Cuba e o Secretário-Geral pediu máxima contenção, ausência de novas ações militares e solução diplomática. O presidente dos EUA atribuiu a operação a uma ameaça militar; autoridades cubanas rejeitaram essa justificativa. Essas justificativas são **atribuições**, não conclusões independentes do RADAR. Canais a monitorar: escalada militar, sanções e retaliações, transporte marítimo e aéreo, energia, turismo, migração, seguros e confiança regional. Ainda não há evidência nesta coleta de interrupção global de comércio ou de contágio financeiro sistêmico.
+
+**Saúde — Ebola Bundibugyo na RDC.** Em 18/12, a OMS registrou 13.392 casos confirmados e 6.710 mortes, com corte de dados indicado pela própria OMS, e transmissão sustentada em áreas afetadas. A insegurança restringe vigilância, rastreamento de contatos e atendimento. Em 20/12, a OMS relatou que a transmissão diminuiu em áreas com acesso seguro e reiterou a necessidade de tréguas humanitárias. A prioridade de prevenção é garantir acesso humanitário, vigilância, diagnóstico, atendimento, comunicação comunitária e continuidade de serviços.
+
+**Clima — El Niño.** Em 22/12, a OMM informou que o evento excepcional se aproxima do pico esperado em janeiro de 2027 e pode continuar influenciando padrões de chuva e temperatura. Canais: seca, enchentes, calor, água, produtividade agrícola, energia, saúde, seguros e preços de alimentos. O outlook global não determina o impacto em cada localidade; monitoramento regional é necessário.
+
+**Risco nuclear e guerra de grande escala.** Não foi identificada nesta coleta evidência de escalada nuclear confirmada. O RADAR continuará avaliando apenas consequências humanitárias, ambientais, econômicas e diplomáticas, com base em declarações oficiais verificáveis e sem detalhes operacionais.
+
+**Cibersegurança e infraestrutura.** Nenhum incidente global de infraestrutura essencial foi confirmado nas fontes selecionadas para esta edição. A ausência de confirmação nesta amostra não prova ausência de incidentes; manter acompanhamento de autoridades nacionais e operadores de serviços essenciais.
+
+### 18.6. Canais causais e risco composto
+
+| Choque ou vulnerabilidade | Canal de transmissão plausível | Evidência nesta semana | Condição que ampliaria o impacto |
+|---|---|---|---|
+| Escalada EUA–Cuba | sanções, transporte, energia, turismo, confiança e risco regional | choque geopolítico confirmado; contágio global não demonstrado | novas ações militares, retaliação, interrupção prolongada de rotas ou energia |
+| Energia e El Niño | alimentos, inflação, renda real, produção e seguros | alerta sazonal da OMM e análise macro da OCDE | eventos extremos simultâneos em regiões produtoras e baixa capacidade fiscal |
+| Ebola e insegurança | saúde, deslocamento, comércio local e continuidade de serviços | transmissão e restrições de resposta confirmadas pela OMS | expansão geográfica, interrupção de cuidados e falha de cooperação transfronteiriça |
+| Pressão cripto e macro | dólar, juros, liquidez, resgates, garantias e exposição de credores | queda anual do BTC e oscilações de curto prazo | alavancagem elevada, falha de contraparte, resgates e exposição institucional concentrada |
+
+**Cenário de contenção:** diplomacia impede novas ações em Cuba; resposta sanitária mantém acesso seguro; efeitos climáticos são mitigados por preparação; mercados cripto mantêm liquidez suficiente e perdas não alcançam instituições essenciais.
+
+**Cenário de agravamento sequencial:** escalada geopolítica pressiona energia e seguros; eventos climáticos atingem produção e alimentos; inflação e juros permanecem elevados; liquidez e crédito se apertam; perdas em cripto afetam credores ou fundos conectados. É um cenário condicional, não uma previsão.
+
+**Cenário de ausência de contágio:** choques permanecem localizados, amortecedores funcionam, instituições têm capital e liquidez, rotas e fornecedores são substituídos e os serviços essenciais continuam operando.
+
+### 18.7. Radar de autoridades e influência
+
+| Autoridade/instituição | Data da declaração/publicação | Conteúdo e estágio | Leitura |
+|---|---|---|---|
+| Secretário-Geral da ONU | 28/12/2026 | Condenou os ataques contra Cuba e pediu contenção e diplomacia | Declaração pública; não é política executiva vinculante |
+| Presidente dos EUA | 28/12/2026 | Atribuiu os ataques a uma ameaça militar e anunciou a ação | Declaração e alegação oficial; justificativa não validada de forma independente nesta edição |
+| Presidente de Cuba | 28/12/2026 | Rejeitou a justificativa dos EUA e declarou intenção de evitar escalada, preservando o direito de defesa | Declaração oficial; acompanhar atos concretos posteriores |
+| OCDE | 04/12/2026 | Publicou projeções e avaliação de riscos macroeconômicos | Projeção institucional, não política executada |
+| OMS | 18–20/12/2026 | Atualizou situação do Ebola e pediu segurança e tréguas humanitárias | Avaliação sanitária e apelo humanitário |
+| OMM | 22/12/2026 | Atualizou outlook do El Niño | Previsão sazonal baseada em modelos |
+
+Não atribuir movimentos de mercado a uma autoridade sem comparar janelas antes/depois, volume, liquidez, notícias concorrentes e condições de calendário. O mercado de fim de ano tem liquidez reduzida e movimentos podem ser amplificados.
+
+### 18.8. Indicadores a atualizar na próxima edição
+
+- BTC e ETH: preço de fechamento semanal, variação de 7 e 30 dias, volume spot e derivativos, volatilidade realizada, funding, open interest e liquidações.
+- Estrutura de mercado: spreads, profundidade em bandas de 1% e 2%, slippage, concentração por plataforma e qualidade de execução.
+- Fundos: fluxos diários e semanais por produto, ativos sob gestão, resgates e reconciliação com fontes primárias.
+- Stablecoins: oferta circulante, reservas por classe, atestados, vencimentos, concentração de custodiantes e desvios de paridade.
+- Macro: PIB/produção, emprego, inflação, juros, curva soberana, spreads de crédito, dívida, inadimplência, comércio, energia e confiança.
+- Choques: atualizações oficiais sobre Cuba, Ebola, El Niño, desastres, ciberincidentes e resposta institucional.
+- IDEI: origem primária, verificabilidade, contexto, tempo de publicação, correções, propagação e impacto mensurável.
+
+### 18.9. Prevenção e resiliência
+
+1. Proteger civis, serviços de saúde e trabalhadores humanitários; apoiar corredores seguros e cooperação diplomática.
+2. Manter planos de continuidade para energia, água, saúde, telecomunicações, pagamentos, transporte e abastecimento alimentar.
+3. Diversificar fornecedores críticos e rotas, testar estoques e alternativas e publicar dependências materiais.
+4. Reforçar vigilância epidemiológica, comunicação comunitária, diagnóstico e acesso a cuidados.
+5. Planejar para calor, seca, enchentes e falhas de abastecimento com alertas locais e proteção a grupos vulneráveis.
+6. Exigir transparência de riscos, auditoria independente proporcional e divulgação tempestiva de informações materiais.
+7. Em cripto e finanças, acompanhar alavancagem, liquidez, custódia, reservas e exposições cruzadas sem recomendar compra ou venda.
+8. Preservar registros, corrigir erros publicamente e separar fatos, atribuições, hipóteses e cenários.
+
+### 18.10. Fontes consultadas nesta edição
+
+- Reuters, 18/12/2026 — [Bitcoin likely to remain subdued next year after a painful 2026](https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/). Fonte jornalística; números de mercado devem ser reconciliados com séries de bolsas e provedores.
+- Reuters, 22/12/2026 — [Bitcoin rises 6% to $47,580](https://www.reuters.com/). Relato de variação diária; não representa fechamento semanal nem fluxo de fundos.
+- OCDE, 04/12/2026 — [Economic Outlook 2026, Volume 2](https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html).
+- OCDE, 04/12/2026 — [General assessment of the macroeconomic situation](https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/general-assessment-of-the-macroeconomic-situation_295642a8.html).
+- ONU, 28/12/2026 — [Noon briefing of 28 December 2026](https://www.un.org/sg/fr/node/401528).
+- Reuters, 28/12/2026 — [US strikes and Cuban response](https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-28/). Contexto de mercado e declarações; não usar isoladamente para atribuir causalidade.
+- OMS, 18/12/2026 — [Ebola disease caused by Bundibugyo virus — DRC](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636).
+- OMS, 20/12/2026 — [WHO chief concludes DR Congo visit](https://www.who.int/news/item/20-12-2026-who-chief-concludes-dr-congo-visit-to-stop-ebola).
+- OMM, 22/12/2026 — [Exceptional El Niño nears its peak, impacts will persist into 2027](https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027).
+- BIS — [Global liquidity indicators](https://data.bis.org/topics/GLI). Última publicação listada: 07/12/2026; próxima prevista: 29/01/2027.
+
+**Conclusão desta edição:** há pressão relevante em cripto, amortecedores macroeconômicos mais estreitos, um novo choque geopolítico envolvendo Cuba, um surto sanitário grave na RDC e riscos climáticos elevados associados ao El Niño. Esses fatos justificam vigilância reforçada e preparação institucional, mas **não demonstram uma crise sistêmica global nem uma depressão maior que 1929**. O RADAR manterá a distinção entre choque, vulnerabilidade, propagação e crise confirmada.
