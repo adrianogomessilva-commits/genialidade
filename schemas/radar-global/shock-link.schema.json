@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genialidade-system.pages.dev/schemas/radar-global/shock-link.schema.json",
+  "title": "RADAR GLOBAL — Shock Transmission Link",
+  "description": "Contract for a conceptual or evidence-backed link in the systemic shock map. Structural validity does not establish causality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "link_id",
+    "source_node",
+    "target_node",
+    "mechanism",
+    "evidence_class",
+    "status",
+    "limitations",
+    "alternative_explanations",
+    "review"
+  ],
+  "properties": {
+    "link_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "source_node": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "target_node": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "mechanism": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "evidence_class": {
+      "type": "string",
+      "enum": ["conceptual_mechanism", "observation", "corroborated_evidence", "hypothesis_scenario"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "not_collected", "under_review", "supported", "divergent", "rejected", "superseded"]
+    },
+    "indicator_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_name", "source_type", "reference", "accessed_at"],
+        "properties": {
+          "source_name": { "type": "string", "minLength": 1, "maxLength": 256 },
+          "source_type": {
+            "type": "string",
+            "enum": ["official", "regulatory_audited", "independent_research", "company_disclosure", "press", "estimate", "unverified_claim"]
+          },
+          "reference": { "type": "string", "minLength": 1, "maxLength": 2048 },
+          "accessed_at": { "type": "string", "format": "date-time" },
+          "publication_time": { "type": ["string", "null"], "format": "date-time" },
+          "supporting_detail": { "type": ["string", "null"], "maxLength": 2000 }
+        }
+      },
+      "maxItems": 100
+    },
+    "reference_period": { "type": ["string", "null"], "maxLength": 128 },
+    "coverage": { "type": ["string", "null"], "maxLength": 512 },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "alternative_explanations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "mitigation_notes": { "type": ["string", "null"], "maxLength": 2000 },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_status", "reviewed_at"],
+      "properties": {
+        "review_status": { "type": "string", "enum": ["not_reviewed", "human_reviewed", "independent_reviewed"] },
+        "reviewer": { "type": ["string", "null"], "maxLength": 256 },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "decision_note": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "evidence_class": { "enum": ["observation", "corroborated_evidence"] } },
+        "required": ["evidence_class"]
+      },
+      "then": {
+        "properties": {
+          "evidence": { "minItems": 1 },
+          "reference_period": { "type": "string", "minLength": 1 },
+          "coverage": { "type": "string", "minLength": 1 }
+        },
+        "required": ["evidence", "reference_period", "coverage"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "evidence_class": { "const": "hypothesis_scenario" } },
+        "required": ["evidence_class"]
+      },
+      "then": {
+        "properties": {
+          "status": { "enum": ["draft", "not_collected", "under_review"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "supported" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "evidence_class": { "enum": ["observation", "corroborated_evidence"] },
+          "review": {
+            "properties": {
+              "review_status": { "enum": ["human_reviewed", "independent_reviewed"] },
+              "reviewer": { "type": "string", "minLength": 1 },
+              "reviewed_at": { "type": "string", "format": "date-time" }
+            },
+            "required": ["reviewer", "reviewed_at"]
+          }
+        }
+      }
+    }
+  ]
+}
