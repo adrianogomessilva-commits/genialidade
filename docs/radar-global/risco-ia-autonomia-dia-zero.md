@@ -635,7 +635,7 @@ Não atribuir movimentos de mercado a uma autoridade sem comparar janelas antes/
 ### 18.10. Fontes consultadas nesta edição
 
 - Reuters, 18/12/2026 — [Bitcoin likely to remain subdued next year after a painful 2026](https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/). Fonte jornalística; números de mercado devem ser reconciliados com séries de bolsas e provedores.
-- Reuters, 22/12/2026 — [Bitcoin rises 6% to $47,580](https://www.reuters.com/). Relato de variação diária; não representa fechamento semanal nem fluxo de fundos.
+- Reuters, 22/12/2026 — [Bitcoin rises 6% to $47,580](https://www.investing.com/news/forex-news/bitcoin-rises-6-to-47580-5101284). Republicação sindicada; usar como contexto e reconciliar com série de mercado. Relato de variação diária; não representa fechamento semanal nem fluxo de fundos.
 - OCDE, 04/12/2026 — [Economic Outlook 2026, Volume 2](https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html).
 - OCDE, 04/12/2026 — [General assessment of the macroeconomic situation](https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/general-assessment-of-the-macroeconomic-situation_295642a8.html).
 - ONU, 28/12/2026 — [Noon briefing of 28 December 2026](https://www.un.org/sg/fr/node/401528).
