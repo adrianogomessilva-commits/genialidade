@@ -50,3 +50,9 @@ O aplicativo é educacional e não reivindica descoberta científica própria. U
 
 ## Publicação
 O conteúdo fica no caminho `/educacao-quantica/` do Cloudflare Pages existente. O desenvolvimento ocorre em branch e pull request; a `main` não deve ser alterada até a revisão e aprovação correspondentes.
+
+## Tabela periódica e configurações eletrônicas
+A tabela interativa cobre os primeiros 20 elementos, em átomos neutros e no estado fundamental. O diagrama representa a ocupação dos orbitais s e p usados até cálcio (4s), seguindo Aufbau, Pauli e Hund. Não deve ser extrapolado mecanicamente a todos os elementos: há exceções e interações mais complexas em blocos d e f.
+
+Fonte didática:
+- OpenStax, Chemistry 2e, 6.4 — Electronic Structure of Atoms (Electron Configurations): https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations
