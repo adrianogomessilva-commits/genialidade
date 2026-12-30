@@ -1,0 +1,47 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+require("../physics.js");
+
+const physics = globalThis.GenialidadePhysics;
+const calculate = physics.computeHydrogenLikeTransition;
+
+test("H: transição n=3 para n=2 é emissão e produz linha na região visível", () => {
+  const result = calculate(1, 3, 2);
+  assert.ok(result);
+  assert.equal(result.process, "emission");
+  assert.ok(Math.abs(result.photonEnergyEv - 1.88968) < 0.0001);
+  assert.ok(result.wavelengthNm > 650 && result.wavelengthNm < 660);
+});
+
+test("He+ tem quatro vezes a diferença de energia de H para a mesma transição", () => {
+  const hydrogen = calculate(1, 3, 2);
+  const heliumIon = calculate(2, 3, 2);
+  assert.ok(Math.abs(heliumIon.photonEnergyEv / hydrogen.photonEnergyEv - 4) < 1e-12);
+});
+
+test("subir de nível representa absorção", () => {
+  const result = calculate(1, 2, 3);
+  assert.ok(result);
+  assert.equal(result.process, "absorption");
+  assert.ok(result.deltaEnergyEv > 0);
+});
+
+test("estados iguais não representam uma transição", () => {
+  assert.equal(calculate(1, 2, 2), null);
+});
+
+test("números atômicos e níveis inválidos são rejeitados", () => {
+  assert.equal(calculate(0, 2, 1), null);
+  assert.equal(calculate(119, 2, 1), null);
+  assert.equal(calculate(1, 0, 1), null);
+  assert.equal(calculate(1, 2.5, 1), null);
+  assert.equal(calculate(1, 2, -1), null);
+});
+
+test("comprimento de onda corresponde à relação hc dividido pela energia", () => {
+  const result = calculate(3, 4, 2);
+  assert.ok(result);
+  assert.ok(Math.abs(result.wavelengthNm * result.photonEnergyEv - physics.constants.planckTimesLightEvNm) < 1e-9);
+});
