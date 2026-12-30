@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/acessibilidade.css">
   <link rel="stylesheet" href="/educacao-quantica/style.css">
   <script src="/educacao-quantica/physics.js" defer></script>
+  <script src="/educacao-quantica/elements.js" defer></script>
   <script src="/educacao-quantica/app.js" defer></script>
 </head>
 <body>
@@ -49,6 +50,23 @@
           <li>Spin, tunelamento e emaranhamento</li>
         </ul>
       </article>
+    </section>
+
+    <section class="periodic-explorer" aria-labelledby="periodic-title">
+      <h2 id="periodic-title">Tabela periódica interativa — primeiros 20 elementos</h2>
+      <p>Selecione um elemento para explorar número atômico, família, distribuição por camadas e configuração eletrônica no estado fundamental.</p>
+      <div class="table-scroll" tabindex="0" aria-label="Tabela periódica; deslize horizontalmente em telas estreitas">
+        <div class="periodic-table" id="periodicTable" role="group" aria-label="Seleção dos primeiros vinte elementos químicos"></div>
+      </div>
+      <div class="element-detail" id="elementDetail" aria-live="polite" aria-atomic="true">
+        <p>Escolha um elemento na tabela para visualizar sua estrutura eletrônica.</p>
+      </div>
+      <div class="orbital-section">
+        <h3>Diagrama de orbitais</h3>
+        <p>As caixas representam orbitais; as setas representam projeções possíveis do spin. O preenchimento segue Aufbau, Pauli e Hund.</p>
+        <div class="orbital-grid" id="orbitalDiagram" aria-label="Diagrama de orbitais"></div>
+        <p class="caveat">Escopo: elementos de 1 a 20, em átomos neutros isolados no estado fundamental. É uma representação didática; elementos mais complexos e exceções exigem análise própria.</p>
+      </div>
     </section>
 
     <section id="laboratorio" aria-labelledby="lab-title">
@@ -184,6 +202,7 @@
       <h2 id="references-title">Fontes científicas para aprofundamento</h2>
       <ul>
         <li><a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noopener">NIST — Atomic Spectra Database</a>: níveis de energia, comprimentos de onda e probabilidades de transição avaliados.</li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations" target="_blank" rel="noopener">OpenStax — Estrutura eletrônica dos átomos</a>: Aufbau, Pauli, Hund e configurações eletrônicas.</li>
         <li><a href="https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom" target="_blank" rel="noopener">OpenStax — O átomo de hidrogênio</a>: estados quânticos, função de onda e níveis de energia.</li>
         <li><a href="https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table" target="_blank" rel="noopener">OpenStax — Princípio da exclusão e tabela periódica</a>: conexão entre números quânticos e estrutura eletrônica.</li>
         <li><a href="https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids" target="_blank" rel="noopener">OpenStax — Teoria de bandas dos sólidos</a>: ligação entre estados eletrônicos e propriedades dos materiais.</li>
