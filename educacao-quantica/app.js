@@ -93,6 +93,78 @@
     });
   });
 
+  const elementData = window.GenialidadeElements;
+  const periodicTable = document.getElementById("periodicTable");
+  const elementDetail = document.getElementById("elementDetail");
+  const orbitalDiagram = document.getElementById("orbitalDiagram");
+
+  function renderOrbitalDiagram(orbitals) {
+    orbitalDiagram.replaceChildren();
+    orbitals.forEach((subshell) => {
+      subshell.occupancy.forEach((count, index) => {
+        const item = document.createElement("div");
+        item.className = "orbital-item";
+        const box = document.createElement("div");
+        box.className = "orbital-box";
+        const arrows = count === 2 ? "↑↓" : count === 1 ? "↑" : "vazio";
+        box.setAttribute("role", "img");
+        box.setAttribute("aria-label", subshell.label + ", orbital " + (index + 1) + ": " + arrows);
+        box.textContent = count === 2 ? "↑↓" : count === 1 ? "↑" : "·";
+        const label = document.createElement("span");
+        label.textContent = subshell.label + (subshell.occupancy.length > 1 ? " · " + (index + 1) : "");
+        item.append(box, label);
+        orbitalDiagram.append(item);
+      });
+    });
+  }
+
+  function selectElement(z) {
+    const model = elementData.calculateGroundState(z);
+    if (!model) return;
+    periodicTable.querySelectorAll("button[data-z]").forEach((button) => {
+      const selected = Number(button.dataset.z) === model.element.z;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("selected", selected);
+    });
+    const heading = document.createElement("h3");
+    heading.textContent = model.element.name + " (" + model.element.symbol + ")";
+    const summary = document.createElement("p");
+    summary.textContent = "Número atômico: " + model.element.z + " · Período: " +
+      model.element.period + " · Grupo: " + model.element.group + " · Família: " + model.element.family;
+    const configuration = document.createElement("p");
+    configuration.className = "element-configuration";
+    configuration.textContent = "Configuração eletrônica: " + model.configuration;
+    const shells = document.createElement("p");
+    shells.textContent = "Distribuição por camadas (K, L, M, N): " +
+      model.shells.filter((count) => count > 0).join(" · ");
+    elementDetail.replaceChildren(heading, summary, configuration, shells);
+    renderOrbitalDiagram(model.orbitals);
+  }
+
+  if (elementData && periodicTable) {
+    elementData.elements.forEach((element) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "element-tile position-p" + element.period + "-g" + element.group;
+      button.dataset.z = String(element.z);
+      button.setAttribute("aria-label", element.name + ", símbolo " + element.symbol +
+        ", número atômico " + element.z + ", " + element.family);
+      button.setAttribute("aria-pressed", "false");
+      const number = document.createElement("span");
+      number.className = "element-number";
+      number.textContent = String(element.z);
+      const symbol = document.createElement("strong");
+      symbol.className = "element-symbol";
+      symbol.textContent = element.symbol;
+      const name = document.createElement("small");
+      name.textContent = element.name;
+      button.append(number, symbol, name);
+      button.addEventListener("click", () => selectElement(element.z));
+      periodicTable.append(button);
+    });
+    selectElement(1);
+  }
+
   const generateButton = document.getElementById("generateHypothesis");
   generateButton.addEventListener("click", () => {
     const phenomenon = document.getElementById("phenomenon").value.trim();
