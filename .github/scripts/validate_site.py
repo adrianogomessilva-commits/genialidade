@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida links locais, acessibilidade essencial, cabeçalhos e sintaxe JavaScript."""
+"""Valida links locais, acessibilidade, cabeçalhos, sintaxe JavaScript e testes do app educacional."""
 from __future__ import annotations
 
 import re
@@ -180,10 +180,25 @@ for js_file in js_files:
     if result.returncode:
         ERRORS.append(f"{js_file.relative_to(ROOT)}: sintaxe JavaScript inválida. {result.stderr.strip()}")
 
+test_directory = ROOT / "educacao-quantica" / "tests"
+if test_directory.is_dir():
+    result = subprocess.run(
+        ["node", "--test", str(test_directory)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        details = (result.stdout + result.stderr).strip()
+        ERRORS.append("Testes do Laboratório Quântico falharam: " + details)
+    else:
+        print(result.stdout.strip())
+
 if ERRORS:
     print("FALHAS NA VALIDACAO DO SITE:")
     for error in ERRORS:
         print(f"- {error}")
     raise SystemExit(1)
 
-print(f"Validação aprovada: {len(pages)} páginas HTML, {len(js_files)} arquivos JavaScript, links locais, acessibilidade básica e cabeçalhos de segurança.")
+print(f"Validação aprovada: {len(pages)} páginas HTML, {len(js_files)} arquivos JavaScript, links locais, acessibilidade básica, cabeçalhos e testes educacionais.")
