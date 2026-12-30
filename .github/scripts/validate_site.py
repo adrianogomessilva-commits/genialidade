@@ -180,10 +180,10 @@ for js_file in js_files:
     if result.returncode:
         ERRORS.append(f"{js_file.relative_to(ROOT)}: sintaxe JavaScript inválida. {result.stderr.strip()}")
 
-test_directory = ROOT / "educacao-quantica" / "tests"
-if test_directory.is_dir():
+test_file = ROOT / "educacao-quantica" / "tests" / "physics.test.js"
+if test_file.is_file():
     result = subprocess.run(
-        ["node", "--test", str(test_directory)],
+        ["node", "--test", str(test_file)],
         cwd=ROOT,
         text=True,
         capture_output=True,
