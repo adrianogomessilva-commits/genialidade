@@ -32,7 +32,7 @@ A aproximação trata o núcleo como muito mais massivo que o elétron. Não inc
 ## Testes
 Com Node.js 22 ou compatível:
 ```bash
-node --test educacao-quantica/tests
+node --test educacao-quantica/tests/*.test.js
 ```
 Os testes cobrem emissão, absorção, escalonamento com Z², transições inválidas e a relação entre energia e comprimento de onda. O validador geral do repositório também executa essa suíte quando a pasta de testes está presente.
 
