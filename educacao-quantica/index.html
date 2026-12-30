@@ -1,21 +1,199 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a35"><meta name="description" content="Laboratório educacional que conecta fundamentos atômicos e física quântica por modelos, experimentos, perguntas e investigação científica.">
-<title>GENIALIDADE | Laboratório Quântico & Base Atômica</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Laboratório educacional que conecta estrutura atômica, física quântica, simulação de níveis de energia e investigação científica.">
+  <title>GENIALIDADE | Laboratório Quântico &amp; Base Atômica</title>
+  <link rel="stylesheet" href="/acessibilidade.css">
+  <link rel="stylesheet" href="/educacao-quantica/style.css">
+  <script src="/educacao-quantica/physics.js" defer></script>
+  <script src="/educacao-quantica/app.js" defer></script>
 </head>
 <body>
-<header class="hero"><div class="brand">GENIALIDADE <span>EDUCAÇÃO • CIÊNCIA • DESCOBERTA</span></div><p class="eyebrow">LABORATÓRIO INTERDISCIPLINAR</p><h1>Do átomo ao <em>mundo quântico</em></h1><p class="lead">Explore como a estrutura da matéria e as leis quânticas se conectam — da tabela periódica às tecnologias emergentes.</p><a class="cta" href="#laboratorio">Começar a explorar ↓</a></header>
-<main>
-<section class="intro"><h2>Duas áreas, uma realidade física</h2><p>A física atômica estuda átomos, elétrons, núcleos e suas interações. A física quântica fornece princípios — quantização, estados, superposição, probabilidades e interação com a medição — que explicam muitos desses fenômenos. A conexão ajuda a compreender a matéria e a formular perguntas de pesquisa.</p></section>
-<section class="map"><article><span class="symbol">⚛</span><h3>Base atômica</h3><ul><li>Núcleo: prótons e nêutrons</li><li>Elétrons e orbitais</li><li>Número atômico e isótopos</li><li>Espectros e ligações químicas</li></ul></article><div class="bridge">↔<small>modelos • evidências • previsões</small></div><article><span class="symbol">Ψ</span><h3>Fundamentos quânticos</h3><ul><li>Estados e níveis de energia</li><li>Superposição e amplitudes</li><li>Probabilidade e medição</li><li>Spin, tunelamento e emaranhamento</li></ul></article></section>
-<section id="laboratorio"><h2>Laboratório interativo</h2><div class="tabs" role="tablist"><button class="tab active" data-tab="modelo">Modelo atômico</button><button class="tab" data-tab="energia">Níveis de energia</button><button class="tab" data-tab="conexao">Conexões e descobertas</button></div>
-<div class="panel" id="modelo"><div class="atom" aria-label="Representação esquemática de um átomo"><div class="nucleus">+</div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div></div><div><h3>Átomo: modelo visual simplificado</h3><p>O núcleo concentra prótons e nêutrons. Elétrons são descritos por estados quânticos; orbitais representam distribuições de probabilidade, não trajetórias planetárias fixas.</p><label for="element">Escolha um exemplo</label><select id="element"><option value="Hidrogênio — 1 próton, 1 elétron">Hidrogênio</option><option value="Hélio — 2 prótons, 2 elétrons">Hélio</option><option value="Carbono — 6 prótons, 6 elétrons">Carbono</option><option value="Oxigênio — 8 prótons, 8 elétrons">Oxigênio</option></select><p class="result" id="elementInfo">Hidrogênio — 1 próton, 1 elétron</p></div></div>
-<div class="panel hidden" id="energia"><div><h3>Saltos entre estados</h3><p>Um átomo pode absorver energia e transitar para um estado excitado. Ao retornar a um estado de menor energia, pode emitir um fóton. A energia do fóton corresponde à diferença entre os estados.</p><label for="level">Estado final (modelo ilustrativo)</label><input id="level" type="range" min="1" max="5" value="3"><p>Estado selecionado: <strong id="levelValue">3</strong></p><div class="levels"><span>E5</span><span>E4</span><span class="selected">E3</span><span>E2</span><span>E1</span></div><p class="result">Relação: ΔE = E<sub>final</sub> − E<sub>inicial</sub> ; energia do fóton = |ΔE|. Valores reais dependem do átomo e de seus estados.</p></div></div>
-<div class="panel hidden" id="conexao"><div><h3>Da explicação à inovação</h3><div class="discoveries"><div><b>Espectroscopia</b><p>Linhas espectrais revelam estrutura e composição da matéria.</p></div><div><b>Semicondutores</b><p>Bandas de energia e comportamento eletrônico fundamentam chips, LEDs e células solares.</p></div><div><b>Computação quântica</b><p>Qubits exploram estados quânticos; aplicações e vantagens dependem de problemas e hardware específicos.</p></div><div><b>Materiais avançados</b><p>Modelos quânticos ajudam a investigar propriedades magnéticas, ópticas e químicas.</p></div></div><p class="result">Estas conexões são conhecimento científico estabelecido; novas descobertas exigem hipótese testável, dados, revisão e reprodução independente.</p></div></div>
-</section>
-<section class="challenge"><h2>Desafio de investigação</h2><p>Qual evidência permite inferir os níveis de energia de um átomo?</p><div id="quiz"><button class="answer" data-correct="false">Uma fotografia comum do átomo</button><button class="answer" data-correct="true">Seu espectro de absorção ou emissão</button><button class="answer" data-correct="false">Apenas o tamanho do núcleo</button></div><p id="feedback" aria-live="polite"></p></section>
-<section class="method"><h2>Rota para novas descobertas</h2><ol><li>Observar um fenômeno atômico ou quântico.</li><li>Formular uma pergunta e hipótese mensurável.</li><li>Construir um modelo e prever resultados.</li><li>Comparar previsões com dados experimentais confiáveis.</li><li>Registrar limites, incertezas e fontes; repetir e buscar revisão independente.</li></ol></section>
-</main><footer>GENIALIDADE — GLOBAL TECHNOLOGY & SECURITY SYSTEM<br><small>Recurso educacional. Modelos visuais são simplificações; não substituem experimento, fontes científicas nem ensino especializado.</small></footer><script src="app.js"></script></body></html>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+  <header class="hero">
+    <div class="brand">GENIALIDADE <span>EDUCAÇÃO • CIÊNCIA • DESCOBERTA</span></div>
+    <p class="eyebrow">LABORATÓRIO INTERDISCIPLINAR</p>
+    <h1>Do átomo ao <em>mundo quântico</em></h1>
+    <p class="lead">Explore como a estrutura da matéria e as leis quânticas se conectam — da tabela periódica às tecnologias e perguntas de pesquisa.</p>
+    <a class="cta" href="#laboratorio">Começar a explorar ↓</a>
+  </header>
+
+  <main id="main-content">
+    <section class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Duas áreas, uma realidade física</h2>
+      <p>A física atômica investiga átomos, elétrons, núcleos e suas interações. A mecânica quântica fornece o quadro teórico para descrever estados, níveis de energia, probabilidades e medições. Juntas, essas áreas ajudam a explicar a matéria e a formular hipóteses que podem ser testadas.</p>
+    </section>
+
+    <section class="map" aria-label="Relação entre estrutura atômica e física quântica">
+      <article>
+        <span class="symbol" aria-hidden="true">⚛</span>
+        <h3>Base atômica</h3>
+        <ul>
+          <li>Núcleo: prótons e nêutrons</li>
+          <li>Elétrons e orbitais</li>
+          <li>Número atômico e isótopos</li>
+          <li>Espectros e ligações químicas</li>
+        </ul>
+      </article>
+      <div class="bridge" aria-hidden="true">↔<small>modelos • evidências • previsões</small></div>
+      <article>
+        <span class="symbol" aria-hidden="true">Ψ</span>
+        <h3>Fundamentos quânticos</h3>
+        <ul>
+          <li>Estados e níveis de energia</li>
+          <li>Superposição e amplitudes</li>
+          <li>Probabilidade e medição</li>
+          <li>Spin, tunelamento e emaranhamento</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="laboratorio" aria-labelledby="lab-title">
+      <h2 id="lab-title">Laboratório interativo</h2>
+      <div class="tabs" role="tablist" aria-label="Módulos do laboratório">
+        <button class="tab active" id="tab-modelo" type="button" role="tab" aria-selected="true" aria-controls="panel-modelo" tabindex="0" data-tab="modelo">Modelo atômico</button>
+        <button class="tab" id="tab-energia" type="button" role="tab" aria-selected="false" aria-controls="panel-energia" tabindex="-1" data-tab="energia">Níveis de energia</button>
+        <button class="tab" id="tab-conexao" type="button" role="tab" aria-selected="false" aria-controls="panel-conexao" tabindex="-1" data-tab="conexao">Conexões e descobertas</button>
+      </div>
+
+      <section class="panel" id="panel-modelo" role="tabpanel" aria-labelledby="tab-modelo" tabindex="0">
+        <div class="atom" role="img" aria-label="Ilustração esquemática: núcleo central e regiões que simbolizam estados eletrônicos, sem representar trajetórias reais.">
+          <div class="nucleus">+</div>
+          <div class="orbit o1"><i></i></div>
+          <div class="orbit o2"><i></i></div>
+        </div>
+        <div>
+          <h3>Átomo: modelo visual simplificado</h3>
+          <p>O núcleo contém prótons e nêutrons. Elétrons são descritos por estados quânticos; orbitais representam distribuições de probabilidade, não trajetórias planetárias fixas.</p>
+          <label for="element">Escolha um exemplo de átomo neutro</label>
+          <select id="element" aria-describedby="elementInfo">
+            <option value="Hidrogênio — 1 próton e 1 elétron">Hidrogênio (H)</option>
+            <option value="Hélio — 2 prótons e 2 elétrons">Hélio (He)</option>
+            <option value="Carbono — 6 prótons e 6 elétrons">Carbono (C)</option>
+            <option value="Oxigênio — 8 prótons e 8 elétrons">Oxigênio (O)</option>
+          </select>
+          <p class="result" id="elementInfo" aria-live="polite">Hidrogênio — 1 próton e 1 elétron</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-energia" role="tabpanel" aria-labelledby="tab-energia" tabindex="0" hidden>
+        <div class="energy-intro">
+          <span class="symbol" aria-hidden="true">ΔE</span>
+          <h3>Simulador de transições hidrogenoides</h3>
+          <p>Compare estados de energia de sistemas com apenas um elétron: H, He⁺ e Li²⁺. Ao mudar o número quântico principal, o simulador estima a energia do fóton absorvido ou emitido.</p>
+          <p class="formula">E<sub>n</sub> ≈ −13,605693 × Z² / n² eV</p>
+          <p class="formula">λ ≈ 1.239,841984 / |ΔE| nm</p>
+        </div>
+        <div class="calculator">
+          <div class="field">
+            <label for="species">Espécie de um elétron</label>
+            <select id="species">
+              <option value="1">H — hidrogênio neutro (Z = 1)</option>
+              <option value="2">He⁺ — hélio ionizado (Z = 2)</option>
+              <option value="3">Li²⁺ — lítio duplamente ionizado (Z = 3)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="initialN">Estado inicial (n)</label>
+            <select id="initialN">
+              <option value="1">n = 1</option>
+              <option value="2">n = 2</option>
+              <option value="3" selected>n = 3</option>
+              <option value="4">n = 4</option>
+              <option value="5">n = 5</option>
+              <option value="6">n = 6</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="finalN">Estado final (n)</label>
+            <select id="finalN">
+              <option value="1">n = 1</option>
+              <option value="2" selected>n = 2</option>
+              <option value="3">n = 3</option>
+              <option value="4">n = 4</option>
+              <option value="5">n = 5</option>
+              <option value="6">n = 6</option>
+            </select>
+          </div>
+          <output class="result transition-result" id="transitionResult" aria-live="polite" aria-atomic="true">H: transição de n = 3 para n = 2. Calculando...</output>
+        </div>
+        <p class="caveat"><strong>Limite do modelo:</strong> esta é uma aproximação não relativística para espécies hidrogenoides, tratando o núcleo como muito mais massivo que o elétron. Não representa átomos neutros com vários elétrons, moléculas ou sólidos; também não inclui correções de massa reduzida, estrutura fina, estrutura hiperfina ou campos externos. Para valores de referência, consulte os dados avaliados do NIST.</p>
+      </section>
+
+      <section class="panel" id="panel-conexao" role="tabpanel" aria-labelledby="tab-conexao" tabindex="0" hidden>
+        <div>
+          <h3>Da explicação à inovação</h3>
+          <div class="discoveries">
+            <article><b>Espectroscopia</b><p>Linhas espectrais ajudam a identificar transições de energia e a estudar a composição da matéria.</p></article>
+            <article><b>Semicondutores</b><p>Estados eletrônicos e bandas de energia ajudam a explicar diodos, LEDs, células solares e circuitos.</p></article>
+            <article><b>Relógios atômicos</b><p>Transições atômicas bem definidas permitem referências de frequência extremamente estáveis.</p></article>
+            <article><b>Computação quântica</b><p>Qubits usam estados quânticos; utilidade e vantagem dependem do algoritmo, do hardware e do problema.</p></article>
+            <article><b>Materiais avançados</b><p>Modelos quânticos apoiam o estudo de propriedades magnéticas, ópticas, térmicas e elétricas.</p></article>
+            <article><b>Sensores quânticos</b><p>Sistemas atômicos e outros sistemas quânticos podem medir campos e frequências com alta sensibilidade.</p></article>
+          </div>
+          <p class="result">Essas são conexões de pesquisa e tecnologia já estabelecidas. Uma descoberta nova exige hipótese clara, método, dados, incertezas documentadas e verificação independente.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="challenge" aria-labelledby="challenge-title">
+      <h2 id="challenge-title">Desafio de investigação</h2>
+      <p>Qual evidência experimental pode revelar diferenças entre níveis de energia atômicos?</p>
+      <div id="quiz">
+        <button class="answer" type="button" data-correct="false">Uma fotografia comum do átomo</button>
+        <button class="answer" type="button" data-correct="true">Seu espectro de absorção ou emissão</button>
+        <button class="answer" type="button" data-correct="false">Apenas o tamanho do núcleo</button>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">Rota para novas descobertas</h2>
+      <ol>
+        <li>Observar um fenômeno atômico, molecular ou quântico.</li>
+        <li>Formular uma pergunta e uma hipótese mensurável.</li>
+        <li>Construir um modelo e registrar a previsão antes de medir.</li>
+        <li>Comparar a previsão com dados experimentais confiáveis.</li>
+        <li>Registrar método, incertezas, limitações e fontes.</li>
+        <li>Repetir o estudo e buscar revisão e reprodução independente.</li>
+      </ol>
+      <div class="planner">
+        <h3>Oficina de hipótese</h3>
+        <p>Organize uma pergunta de pesquisa. O texto gerado é um roteiro inicial, não uma conclusão científica.</p>
+        <div class="field">
+          <label for="phenomenon">Fenômeno que deseja investigar</label>
+          <input id="phenomenon" type="text" value="Espectro de emissão do hidrogênio" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="variable">O que será alterado ou comparado?</label>
+          <input id="variable" type="text" value="Estado inicial do elétron" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="measurement">Qual evidência será medida?</label>
+          <input id="measurement" type="text" value="Comprimento de onda dos fótons" maxlength="120">
+        </div>
+        <button class="answer generate" id="generateHypothesis" type="button">Montar roteiro de hipótese</button>
+        <p class="result" id="hypothesisOutput" aria-live="polite">Preencha os campos e gere um roteiro para sua pergunta de pesquisa.</p>
+      </div>
+    </section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">Fontes científicas para aprofundamento</h2>
+      <ul>
+        <li><a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noopener">NIST — Atomic Spectra Database</a>: níveis de energia, comprimentos de onda e probabilidades de transição avaliados.</li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom" target="_blank" rel="noopener">OpenStax — O átomo de hidrogênio</a>: estados quânticos, função de onda e níveis de energia.</li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table" target="_blank" rel="noopener">OpenStax — Princípio da exclusão e tabela periódica</a>: conexão entre números quânticos e estrutura eletrônica.</li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids" target="_blank" rel="noopener">OpenStax — Teoria de bandas dos sólidos</a>: ligação entre estados eletrônicos e propriedades dos materiais.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    GENIALIDADE — GLOBAL TECHNOLOGY &amp; SECURITY SYSTEM
+    <small>Recurso educacional. Simulações são modelos com hipóteses e limites declarados; não constituem resultado experimental nem alegação de descoberta inédita.</small>
+  </footer>
+</body>
+</html>
