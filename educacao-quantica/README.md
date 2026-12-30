@@ -1,12 +1,14 @@
 # GENIALIDADE — Laboratório Quântico & Base Atômica
 
-Primeira versão de um app educacional web estático, responsivo e sem dependência de backend.
+Aplicativo educacional web estático, responsivo e sem backend. Integra fundamentos de estrutura atômica e mecânica quântica por explicações, uma simulação quantitativa limitada, perguntas e uma oficina para estruturar hipóteses.
 
 ## Conteúdo
-- Introdução à estrutura atômica e aos princípios quânticos.
-- Modelo visual simplificado de átomo, seleção de elementos e níveis de energia.
-- Relações com espectroscopia, semicondutores, computação quântica e materiais.
-- Desafio de aprendizagem e rota metodológica para investigação.
+- Estrutura atômica, orbitais e estados quânticos.
+- Relação entre transições de energia, absorção/emissão e espectros.
+- Simulador de transições em espécies hidrogenoides de um elétron: H, He+ e Li2+.
+- Relações com espectroscopia, semicondutores, relógios atômicos, sensores e computação quântica.
+- Quiz, roteiro para investigação e oficina de hipótese.
+- Fontes de referência abertas e dados avaliados.
 
 ## Executar localmente
 Na raiz do repositório:
@@ -15,8 +17,36 @@ python -m http.server 8000
 ```
 Acesse http://localhost:8000/educacao-quantica/
 
-## Limites científicos
-O desenho é esquemático, não representa órbitas clássicas reais. O controle de níveis é ilustrativo e não calcula espectros específicos. Conteúdo introdutório, sem alegar descoberta científica própria. Evolução futura deve adicionar referências confiáveis, simulações numéricas validadas, acessibilidade, testes automatizados e avaliação pedagógica.
+## Modelo numérico e limites
+Para uma espécie hidrogenoide, o aplicativo usa a aproximação não relativística:
+
+```
+E_n ≈ -13.605693122994 × Z² / n² eV
+ΔE = E_final - E_inicial
+E_fóton = |ΔE|
+λ ≈ 1239.8419843320026 / E_fóton nm
+```
+
+A aproximação trata o núcleo como muito mais massivo que o elétron. Não inclui correção de massa reduzida, estrutura fina/hiperfina, efeitos relativísticos ou campos externos. Não se aplica a átomos neutros multieletrônicos, moléculas, sólidos ou a qualquer resultado experimental medido. O aplicativo identifica explicitamente o modelo e seus limites; valores de referência devem ser comparados com bases avaliadas como a NIST Atomic Spectra Database.
+
+## Testes
+Com Node.js 22 ou compatível:
+```bash
+node --test educacao-quantica/tests
+```
+Os testes cobrem emissão, absorção, escalonamento com Z², transições inválidas e a relação entre energia e comprimento de onda. O validador geral do repositório também executa essa suíte quando a pasta de testes está presente.
+
+## Acessibilidade
+A página utiliza a folha compartilhada `/acessibilidade.css`, link para saltar ao conteúdo principal, regiões semânticas, controles rotulados, abas com navegação por teclado e mensagens anunciadas por leitores de tela.
+
+## Fontes de estudo e referência
+- NIST, Atomic Spectra Database: https://www.nist.gov/pml/atomic-spectra-database
+- OpenStax, University Physics Vol. 3, The Hydrogen Atom: https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom
+- OpenStax, The Exclusion Principle and the Periodic Table: https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table
+- OpenStax, Band Theory of Solids: https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids
+
+## Integridade científica
+O aplicativo é educacional e não reivindica descoberta científica própria. Uma descoberta exige hipótese testável, protocolo reprodutível, dados, incertezas, comparação com referências, revisão crítica e reprodução independente.
 
 ## Publicação
-Pode ser servido pelo Cloudflare Pages existente na raiz do projeto, no caminho `/educacao-quantica/`. Esta entrega não altera a branch main nem publica automaticamente uma nova versão.
+O conteúdo fica no caminho `/educacao-quantica/` do Cloudflare Pages existente. O desenvolvimento ocorre em branch e pull request; a `main` não deve ser alterada até a revisão e aprovação correspondentes.
