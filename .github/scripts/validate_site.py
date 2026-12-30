@@ -183,7 +183,7 @@ for js_file in js_files:
 test_file = ROOT / "educacao-quantica" / "tests" / "physics.test.js"
 if test_file.is_file():
     result = subprocess.run(
-        ["node", "--test", str(test_file)],
+        ["node", "--test", *[str(path) for path in sorted(test_directory.glob("*.test.js"))]],
         cwd=ROOT,
         text=True,
         capture_output=True,
