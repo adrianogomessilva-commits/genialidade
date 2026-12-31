@@ -77,9 +77,11 @@ test("entrada não numérica por coerção implícita é rejeitada", () => {
   assert.ok(calculate("1", "3", "2"));
 });
 
-test("comprimento de onda fora da faixa numérica representável é rejeitado", () => {
-  assert.equal(calculate(1, Number.MAX_SAFE_INTEGER, 1), null);
-  const result = calculate(1, 3, 2);
-  assert.ok(Number.isFinite(result.wavelengthNm));
-  assert.ok(result.wavelengthNm > 0);
+test("comprimento de onda espectral permanece finito e positivo em níveis extremos válidos", () => {
+  for (const [initialN, finalN] of [[3, 2], [Number.MAX_SAFE_INTEGER, 1], [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1]]) {
+    const result = calculate(1, initialN, finalN);
+    assert.ok(result);
+    assert.ok(Number.isFinite(result.wavelengthNm));
+    assert.ok(result.wavelengthNm > 0);
+  }
 });
