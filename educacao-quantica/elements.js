@@ -34,7 +34,12 @@
   const superscript = ["⁰","¹","²","³","⁴","⁵","⁶"];
 
   function getElementByAtomicNumber(value) {
-    return elements.find((element) => element.z === Number(value)) || null;
+    const validInput = typeof value === "number"
+      || (typeof value === "string" && value.trim() !== "");
+    if (!validInput) return null;
+    const atomicNumber = Number(value);
+    if (!Number.isSafeInteger(atomicNumber)) return null;
+    return elements.find((element) => element.z === atomicNumber) || null;
   }
 
   function calculateGroundState(value) {
