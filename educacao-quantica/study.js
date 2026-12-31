@@ -13,7 +13,9 @@
   const HC_EV_NM = 1239.8419843320026; // eV nm
 
   function positiveFinite(value, name) {
-    const number = Number(value);
+    const validInputType = typeof value === "number"
+      || (typeof value === "string" && value.trim() !== "");
+    const number = validInputType ? Number(value) : Number.NaN;
     if (!Number.isFinite(number) || number <= 0) {
       throw new RangeError(name + " deve ser um número finito maior que zero.");
     }
