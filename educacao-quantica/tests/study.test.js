@@ -1,0 +1,38 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const study = require("../study.js");
+
+test("energia de fóton a 500 nm", () => {
+  assert.ok(Math.abs(study.photonEnergyEv(500) - 2.479683968664005) < 1e-10);
+});
+
+test("energia do fóton cresce quando o comprimento de onda diminui", () => {
+  assert.ok(study.photonEnergyEv(250) > study.photonEnergyEv(500));
+});
+
+test("comprimento de onda de de Broglie de elétron a 1e6 m/s", () => {
+  const actual = study.deBroglieWavelengthNm(1e6);
+  assert.ok(actual > 0.72 && actual < 0.74);
+});
+
+test("de Broglie rejeita velocidade fora da aproximação declarada", () => {
+  assert.throws(() => study.deBroglieWavelengthNm(0.1 * 299792458), RangeError);
+  assert.throws(() => study.deBroglieWavelengthNm(0), RangeError);
+});
+
+test("limite de incerteza para Δx = 0,1 nm", () => {
+  const actual = study.minimumMomentumUncertainty(0.1);
+  assert.ok(actual > 5.2e-25 && actual < 5.4e-25);
+});
+
+test("incerteza de momento aumenta quando Δx diminui", () => {
+  assert.ok(study.minimumMomentumUncertainty(0.05) > study.minimumMomentumUncertainty(0.1));
+});
+
+test("explorador classifica escalas atômica, nuclear e nano", () => {
+  assert.match(study.scaleDescription(-15).title, /nuclear/);
+  assert.match(study.scaleDescription(-10).title, /atômica/);
+  assert.match(study.scaleDescription(-9).title, /molecular/);
+  assert.throws(() => study.scaleDescription(-2), RangeError);
+});
