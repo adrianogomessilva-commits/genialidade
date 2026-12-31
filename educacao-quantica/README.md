@@ -95,7 +95,7 @@ A experiência permanece em uma única aplicação, integrada ao portal e public
 - Nome do aplicativo: **Genialidade Quântico & Atômico**.
 - Autoria/crédito: **Adriano Gomes Da Silva**.
 - Ano: **2026**.
-- A arte do cabeçalho foi redesenhada em SVG vetorial para preservar nitidez em telas de diferentes tamanhos. O conteúdo visual conserva a composição científica de referência; não é uma cópia pixel a pixel do arquivo enviado.
+- A imagem oficial confirmada pelo usuário é a referência visual definitiva. Enquanto o arquivo WebP original otimizado não for integrado e validado nos previews, o SVG existente é apenas provisório e não deve ser descrito como reprodução da marca oficial.
 
 
 ### Referências científicas adicionais no aplicativo
