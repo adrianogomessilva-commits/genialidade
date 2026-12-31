@@ -4,7 +4,7 @@ Aplicativo educacional web estático, responsivo e sem backend. A mesma aplicaç
 
 
 ## Identidade visual e formas de acesso
-- A arte aprovada para o site e o aplicativo está em `assets/genialidade-quantico-atomico.svg`; ela preserva a imagem oficial fornecida para este projeto.
+- A imagem oficial original foi confirmada pelo usuário e otimizada em WebP (960 × 640). A incorporação desse arquivo ao repositório ainda está pendente; até a integração e a validação dos previews, `assets/genialidade-quantico-atomico.svg` é somente uma arte provisória, não a imagem oficial.
 - A página usa caminhos relativos para estilo, scripts e imagem, permitindo servir a pasta `educacao-quantica/` tanto em `/educacao-quantica/` no portal integrado quanto como raiz de uma publicação individual.
 - A pasta inclui uma cópia da folha de acessibilidade em `acessibilidade.css`; no portal integrado, a página continua usando a folha compartilhada da raiz. Assim, a publicação individual não depende de arquivos externos à pasta.
 - A pasta também contém uma cópia sincronizada de `_headers`; o validador exige que ela permaneça idêntica aos cabeçalhos compartilhados do portal, protegendo ambas as publicações com a mesma política.
