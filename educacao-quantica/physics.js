@@ -5,6 +5,10 @@
   const PLANCK_C_EV_NM = 1239.8419843320026;
 
   function computeHydrogenLikeTransition(atomicNumber, initialN, finalN) {
+    const validInput = (value) => typeof value === "number"
+      || (typeof value === "string" && value.trim() !== "");
+    if (!validInput(atomicNumber) || !validInput(initialN) || !validInput(finalN)) return null;
+
     const z = Number(atomicNumber);
     const nInitial = Number(initialN);
     const nFinal = Number(finalN);
