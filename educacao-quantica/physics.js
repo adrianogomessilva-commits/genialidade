@@ -23,6 +23,8 @@
     const photonEnergyEv = Math.abs(deltaEnergyEv);
 
     if (!Number.isFinite(photonEnergyEv) || photonEnergyEv <= 0) return null;
+    const wavelengthNm = PLANCK_C_EV_NM / photonEnergyEv;
+    if (!Number.isFinite(wavelengthNm) || wavelengthNm <= 0) return null;
 
     return Object.freeze({
       atomicNumber: z,
@@ -32,7 +34,7 @@
       energyFinalEv,
       deltaEnergyEv,
       photonEnergyEv,
-      wavelengthNm: PLANCK_C_EV_NM / photonEnergyEv,
+      wavelengthNm,
       process: deltaEnergyEv > 0 ? "absorption" : "emission"
     });
   }
