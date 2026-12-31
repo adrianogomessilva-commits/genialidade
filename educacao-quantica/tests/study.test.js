@@ -69,3 +69,10 @@ test("pesquisa vazia mantém todos os conceitos visíveis", () => {
   assert.equal(study.matchesConcept("Energia de um fóton", ""), true);
   assert.equal(study.matchesConcept("Energia de um fóton", "   "), true);
 });
+
+test("pesquisa remove marcas diacríticas sem alterar letras da palavra", () => {
+  assert.equal(study.matchesConcept("Emissão de fótons", "EMISSAO"), true);
+  assert.equal(study.matchesConcept("Princípio da incerteza", "PRINCIPIO"), true);
+  assert.equal(study.matchesConcept("Estrutura atômica", "ATOMICA"), true);
+  assert.equal(study.matchesConcept("Ação e reação", "ACAO"), true);
+});
