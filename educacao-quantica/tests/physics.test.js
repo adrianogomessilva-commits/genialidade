@@ -67,3 +67,12 @@ test("entrada não finita ou fora do domínio inteiro seguro é rejeitada", () =
   assert.equal(calculate(1, Number.MAX_SAFE_INTEGER + 1, 1), null);
   assert.equal(calculate(1, 2, Number.NaN), null);
 });
+
+test("entrada não numérica por coerção implícita é rejeitada", () => {
+  for (const invalid of [true, false, [], [1], {}, "", "   "]) {
+    assert.equal(calculate(invalid, 2, 1), null);
+    assert.equal(calculate(1, invalid, 1), null);
+    assert.equal(calculate(1, 2, invalid), null);
+  }
+  assert.ok(calculate("1", "3", "2"));
+});
