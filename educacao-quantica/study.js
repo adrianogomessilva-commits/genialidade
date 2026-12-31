@@ -10,8 +10,7 @@
   const HBAR = PLANCK / (2 * Math.PI);
   const ELECTRON_MASS = 9.1093837139e-31; // kg
   const LIGHT_SPEED = 299792458; // m/s
-  const EV_JOULE = 1.602176634e-19; // J
-  const HC_EV_NM = 1239.8419843320026; // eV nm
+    const HC_EV_NM = 1239.8419843320026; // eV nm
 
   function positiveFinite(value, name) {
     const number = Number(value);
@@ -50,7 +49,7 @@
         detail: "Núcleos atômicos e dimensões características de sistemas subatômicos. A descrição exige modelos nucleares e de partículas."
       };
     }
-    if (n <= -11) {
+    if (n <= -10) {
       return {
         title: "Escala atômica",
         detail: "Dimensões características de átomos e distribuição de probabilidade dos elétrons em orbitais."
