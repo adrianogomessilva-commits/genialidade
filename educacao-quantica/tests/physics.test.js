@@ -45,3 +45,25 @@ test("comprimento de onda corresponde à relação hc dividido pela energia", ()
   assert.ok(result);
   assert.ok(Math.abs(result.wavelengthNm * result.photonEnergyEv - physics.constants.planckTimesLightEvNm) < 1e-9);
 });
+
+test("transições inversas têm a mesma energia e comprimento de onda", () => {
+  const emission = calculate(1, 4, 2);
+  const absorption = calculate(1, 2, 4);
+  assert.equal(emission.process, "emission");
+  assert.equal(absorption.process, "absorption");
+  assert.ok(Math.abs(emission.photonEnergyEv - absorption.photonEnergyEv) < 1e-12);
+  assert.ok(Math.abs(emission.wavelengthNm - absorption.wavelengthNm) < 1e-10);
+});
+
+test("resultados publicados são imutáveis", () => {
+  const result = calculate(1, 3, 2);
+  assert.ok(Object.isFrozen(result));
+  assert.throws(() => { result.photonEnergyEv = 0; }, TypeError);
+});
+
+test("entrada não finita ou fora do domínio inteiro seguro é rejeitada", () => {
+  assert.equal(calculate(Number.NaN, 2, 1), null);
+  assert.equal(calculate(Number.POSITIVE_INFINITY, 2, 1), null);
+  assert.equal(calculate(1, Number.MAX_SAFE_INTEGER + 1, 1), null);
+  assert.equal(calculate(1, 2, Number.NaN), null);
+});
