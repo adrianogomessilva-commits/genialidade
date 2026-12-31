@@ -145,7 +145,8 @@
       if (!positionInput || !uncertaintyOutput) return;
       try {
         const momentum = minimumMomentumUncertainty(positionInput.value);
-        setOutput(uncertaintyOutput, momentum.toExponential(3).replace(".", ",") + " kg·m/s", false);
+        const scientific = momentum.toExponential(3).split("e");
+        setOutput(uncertaintyOutput, scientific[0].replace(".", ",") + " × 10" + superscript(Number(scientific[1])) + " kg·m/s", false);
       } catch (error) {
         setOutput(uncertaintyOutput, error.message, true);
       }
