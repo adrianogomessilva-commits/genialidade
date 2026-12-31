@@ -10,7 +10,7 @@
   const HBAR = PLANCK / (2 * Math.PI);
   const ELECTRON_MASS = 9.1093837139e-31; // kg
   const LIGHT_SPEED = 299792458; // m/s
-    const HC_EV_NM = 1239.8419843320026; // eV nm
+  const HC_EV_NM = 1239.8419843320026; // eV nm
 
   function positiveFinite(value, name) {
     const number = Number(value);
@@ -72,7 +72,6 @@
       detail: "Componentes, sensores, circuitos e instrumentos. Os modelos quânticos ajudam a explicar propriedades que aparecem em escala maior."
     };
   }
-
 
   function normalizeSearch(value) {
     return String(value || "")
