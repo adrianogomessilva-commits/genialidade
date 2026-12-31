@@ -269,3 +269,67 @@ footer small { display: block; color: var(--muted); max-width: 800px; margin: 8p
   .hero-actions { flex-direction: column; gap: 0; }
   .hero-actions .cta, .portal-link { width: min(100%, 360px); }
 }
+
+
+/* Expansão da trilha científica, escalas e bancada de cálculos */
+.study-atlas, .scale-studio, .applications-atlas, .study-calculators {
+  width: min(1180px, calc(100% - 40px));
+  margin: clamp(42px, 7vw, 86px) auto;
+}
+.section-heading { max-width: 850px; margin: 0 auto 28px; text-align: center; }
+.section-heading .eyebrow { color: #69ddff; font-size: .78rem; font-weight: 800; letter-spacing: .18em; }
+.section-heading h2 { margin: 10px 0 12px; color: #f5f9ff; font-size: clamp(1.8rem, 3.8vw, 2.8rem); line-height: 1.12; }
+.section-heading p { color: #c3d1e5; line-height: 1.7; }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.study-card, .application-card, .calculator-card, .scale-explorer {
+  min-width: 0; padding: 23px; border: 1px solid rgba(90, 187, 236, .32);
+  border-radius: 17px; background: linear-gradient(145deg, rgba(11, 35, 72, .91), rgba(7, 18, 42, .97));
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .18);
+}
+.study-number { display: inline-block; margin-bottom: 9px; color: #f1c96b; font-size: .74rem; font-weight: 850; letter-spacing: .14em; }
+.study-card h3, .application-card h3, .calculator-card h3 { margin: 0 0 10px; color: #f5fbff; font-size: 1.17rem; }
+.study-card ul { margin: 0; padding-left: 19px; color: #c8d8ec; line-height: 1.68; }
+.study-card li + li { margin-top: 5px; }
+.scale-ruler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 28px 0 18px; }
+.scale-node { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 17px 13px; border-top: 3px solid #53d7ff; border-radius: 10px; background: rgba(8, 28, 61, .9); }
+.scale-node strong { color: #ffdb81; font-size: 1.08rem; }
+.scale-node span { color: #f0f7ff; font-weight: 750; }
+.scale-node small { color: #a9bed9; line-height: 1.4; }
+.scale-explorer { max-width: 850px; margin: 0 auto; }
+.scale-explorer label, .calculator-card label { display: block; margin: 12px 0 8px; color: #e6f4ff; font-weight: 700; }
+.scale-explorer input[type="range"] { width: 100%; accent-color: #56dafa; cursor: pointer; }
+.scale-explorer output { display: block; margin: 14px 0 8px; color: #ffdb81; font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+.scale-explorer p, .calculator-card p { color: #b9cbe0; line-height: 1.6; }
+.applications-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.application-card { display: flex; flex-direction: column; gap: 7px; padding: 20px; }
+.application-card p { flex: 1; margin: 0; color: #c1d1e5; line-height: 1.58; }
+.application-card span { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 5px 9px; border: 1px solid rgba(255, 213, 108, .35); border-radius: 999px; color: #ffda82; font-size: .72rem; font-weight: 750; }
+.science-caveat { margin: 18px 0 0; padding: 14px 17px; border-left: 3px solid #f2c96e; background: rgba(11, 31, 62, .65); color: #c6d4e8; line-height: 1.6; }
+.calculator-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.calculator-card { display: flex; flex-direction: column; }
+.calculator-card input[type="number"] {
+  width: 100%; min-height: 46px; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid #4f7fae; border-radius: 9px; background: #07152d; color: #f5fbff;
+  font: inherit; font-variant-numeric: tabular-nums;
+}
+.calculator-card input[type="number"]:focus-visible { outline: 3px solid #6ee3ff; outline-offset: 2px; }
+.calculator-card output { display: block; min-height: 34px; margin: 14px 0 8px; color: #a5f4ff; font-size: 1.35rem; font-weight: 850; overflow-wrap: anywhere; }
+.calculator-card output.is-error { color: #ff9a9a; font-size: .95rem; }
+.calculator-card small { margin-top: auto; color: #9fb4d0; line-height: 1.5; }
+.site-footer { margin-top: 72px; padding: 34px 20px 40px; border-top: 1px solid rgba(90, 187, 236, .3); background: #050d1e; text-align: center; }
+.site-footer p { margin: 6px 0; color: #aebfd6; line-height: 1.6; }
+.site-footer p:first-child { color: #eaf8ff; letter-spacing: .04em; }
+.site-footer strong { color: #f3d17b; }
+@media (max-width: 900px) {
+  .applications-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calculator-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .study-atlas, .scale-studio, .applications-atlas, .study-calculators { width: min(100% - 26px, 1180px); margin: 44px auto; }
+  .study-grid, .applications-grid { grid-template-columns: 1fr; }
+  .scale-ruler { grid-template-columns: 1fr; gap: 8px; }
+  .scale-node { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; }
+  .scale-node small { grid-column: 2; }
+  .study-card, .application-card, .calculator-card, .scale-explorer { padding: 19px; }
+  .site-footer { padding-bottom: 34px; }
+}
