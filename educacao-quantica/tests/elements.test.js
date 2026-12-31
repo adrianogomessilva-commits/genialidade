@@ -55,3 +55,11 @@ test("números atômicos fora do escopo são rejeitados",()=>{
   assert.equal(data.calculateGroundState(1.5),null);
   assert.equal(data.calculateGroundState(-1),null);
 });
+
+test("consulta de elemento rejeita coerções implícitas e números não inteiros", () => {
+  for (const invalid of [true, false, [], [1], {}, "", "   ", 1.5, Number.NaN, Infinity]) {
+    assert.equal(data.getElementByAtomicNumber(invalid), null);
+    assert.equal(data.calculateGroundState(invalid), null);
+  }
+  assert.equal(data.getElementByAtomicNumber("1").symbol, "H");
+});
