@@ -1,6 +1,13 @@
-# GENIALIDADE — Laboratório Quântico & Base Atômica
+# Genialidade Quântico & Atômico
 
-Aplicativo educacional web estático, responsivo e sem backend. Integra fundamentos de estrutura atômica e mecânica quântica por explicações, uma simulação quantitativa limitada, perguntas e uma oficina para estruturar hipóteses.
+Aplicativo educacional web estático, responsivo e sem backend. A mesma aplicação pode ser acessada individualmente pelo seu endereço próprio ou como módulo do portal GENIALIDADE System. Integra fundamentos de estrutura atômica e mecânica quântica por explicações, uma simulação quantitativa limitada, perguntas e uma oficina para estruturar hipóteses.
+
+
+## Identidade visual e formas de acesso
+- A arte aprovada para o site e o aplicativo está em `assets/genialidade-quantico-atomico.svg`; ela preserva a imagem oficial fornecida para este projeto.
+- A página usa caminhos relativos para estilos, scripts e imagem, permitindo servir a pasta `educacao-quantica/` tanto em `/educacao-quantica/` no portal integrado quanto como raiz de uma publicação individual.
+- A entrada integrada pode ser ligada ao portal GENIALIDADE System; a entrada individual abre diretamente esta aplicação, sem separar ou duplicar seus módulos científicos.
+- Para uma publicação individual no Cloudflare Pages, configure a pasta `educacao-quantica` como diretório de saída do site estático. A publicação integrada permanece no projeto existente, sob o caminho `/educacao-quantica/`.
 
 ## Conteúdo
 - Estrutura atômica, orbitais e estados quânticos.
