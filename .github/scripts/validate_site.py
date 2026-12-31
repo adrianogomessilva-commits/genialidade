@@ -157,6 +157,12 @@ else:
     for item in required:
         if item not in header_text:
             ERRORS.append(f"_headers: cabeçalho obrigatório ausente: {item}")
+
+standalone_headers_path = ROOT / "educacao-quantica" / "_headers"
+if not standalone_headers_path.is_file():
+    ERRORS.append("educacao-quantica/_headers ausente para publicação independente.")
+elif headers_path.is_file() and standalone_headers_path.read_text(encoding="utf-8") != headers_path.read_text(encoding="utf-8"):
+    ERRORS.append("educacao-quantica/_headers diverge dos cabeçalhos de segurança compartilhados.")
     csp = re.search(r"(?im)^\s*Content-Security-Policy:\s*(.+)$", header_text)
     if not csp:
         ERRORS.append("_headers: Content-Security-Policy inválida ou ausente.")
