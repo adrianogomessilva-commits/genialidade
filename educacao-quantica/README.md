@@ -104,3 +104,25 @@ A experiência permanece em uma única aplicação, integrada ao portal e public
 - NIST Time and Frequency Division: https://www.nist.gov/pml/time-and-frequency-division
 - IBM Quantum Learning: https://learning.quantum.ibm.com/
 - NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/
+
+
+## Módulos integrados na página principal
+A navegação do aplicativo conduz a uma única trilha com:
+1. Fundamentos quânticos: quantização, fótons, efeito fotoelétrico, dualidade, de Broglie, função de onda, Schrödinger, incerteza, superposição, interferência, tunelamento e emaranhamento.
+2. Estrutura atômica: núcleo, isótopos, íons, níveis e orbitais, números quânticos, spin, configuração eletrônica, excitação e espectros.
+3. Matéria e materiais: ligações, estruturas cristalinas, bandas, semicondutores, supercondutores, dopagem, defeitos e nanomateriais.
+4. Fenômenos e medição: estados, observáveis, spin, dupla fenda, tunelamento e correlações.
+5. Escalas da matéria: nuclear/subatômica, atômica, molecular/nanométrica, microestrutural e macroscópica.
+6. Método científico: hipóteses testáveis, comparação com dados, unidades, incertezas, reprodutibilidade e revisão independente.
+
+### Aplicações ligadas à ciência
+O catálogo explica espectroscopia, lasers/fotônica, semicondutores, relógios atômicos, ressonância magnética, sensores quânticos, materiais quânticos e computação/comunicação quânticas. Cada cartão distingue usos estabelecidos, usos especializados e tecnologias em desenvolvimento.
+
+### Bancada interativa
+O arquivo `study.js` fornece três calculadoras com validação de entradas:
+- Energia do fóton: (E=hc/\lambda), com comprimento de onda em nanômetros e energia em elétron-volts.
+- Comprimento de onda de de Broglie: (\lambda=h/(m_ev)), restrito ao modelo de elétron livre não relativístico com (v<0{,}1c).
+- Limite de incerteza: (\Delta p\geq\hbar/(2\Delta x)), com incerteza de posição em nanômetros.
+- Explorador de escalas: classifica ordens de grandeza entre (10^{-15}) m e (10^{-3}) m, destacando que a classificação é aproximada.
+
+A página principal carrega `study.js` junto aos módulos de física e tabela periódica. Os testes verificam valores de referência, relações de proporcionalidade, limites do modelo e entradas inválidas.
