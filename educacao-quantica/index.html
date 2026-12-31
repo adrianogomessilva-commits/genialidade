@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Adriano Gomes Da Silva">
+  <meta name="copyright" content="© 2026 Adriano Gomes Da Silva">
   <meta name="theme-color" content="#101a35">
   <link rel="stylesheet" href="acessibilidade.css">
   <meta name="description" content="Genialidade Quântico &amp; Atômico: aprenda, explore e descubra a conexão entre estrutura atômica e mecânica quântica.">
@@ -13,13 +14,14 @@
   <script src="physics.js" defer></script>
   <script src="elements.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="study.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header class="hero">
     <figure class="hero-art">
-      <img src="assets/genialidade-quantico-atomico.svg" alt="Arte oficial Genialidade Quântico &amp; Atômico, com núcleo atômico, orbitais, ondas quânticas, elementos químicos e espectro de luz em azul, ciano e dourado." width="640" height="427" fetchpriority="high">
-      <figcaption>Identidade visual oficial do aplicativo Genialidade Quântico &amp; Atômico.</figcaption>
+      <img src="assets/genialidade-quantico-atomico.svg" alt="Arte vetorial Genialidade Quântico &amp; Atômico com núcleo e orbitais atômicos, onda quântica, elementos químicos, espectro de luz e orbital p." width="1536" height="1024" fetchpriority="high" decoding="async">
+      <figcaption>Ilustração científica vetorial da aplicação Genialidade Quântico &amp; Atômico.</figcaption>
     </figure>
     <p class="eyebrow">EDUCAÇÃO • CIÊNCIA • DESCOBERTA</p>
     <h1>Genialidade <em>Quântico &amp; Atômico</em></h1>
@@ -30,7 +32,15 @@
     </div>
   </header>
 
-  <main id="main-content">
+    <nav class="study-nav" aria-label="Navegação pelos módulos científicos">
+    <a href="#trilha-cientifica">Trilha de estudos</a>
+    <a href="#escalas-da-materia">Escalas da matéria</a>
+    <a href="#aplicacoes-quanticas">Aplicações</a>
+    <a href="#bancada-quantica">Bancada de cálculos</a>
+    <a href="#laboratorio">Laboratório atômico</a>
+  </nav>
+
+<main id="main-content">
     <section class="intro" aria-labelledby="intro-title">
       <h2 id="intro-title">Duas áreas, uma realidade física</h2>
       <p>A física atômica investiga átomos, elétrons, núcleos e suas interações. A mecânica quântica fornece o quadro teórico para descrever estados, níveis de energia, probabilidades e medições. Juntas, essas áreas ajudam a explicar a matéria e a formular hipóteses que podem ser testadas.</p>
@@ -216,16 +226,102 @@
         <li><a href="https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids" target="_blank" rel="noopener">OpenStax — Teoria de bandas dos sólidos</a>: ligação entre estados eletrônicos e propriedades dos materiais.</li>
       </ul>
     </section>
+  
+    <section class="study-atlas" id="trilha-cientifica" aria-labelledby="study-atlas-title">
+      <div class="section-heading">
+        <p class="eyebrow">TRILHA INTEGRADA DE APRENDIZAGEM</p>
+        <h2 id="study-atlas-title">Do mundo subatômico às tecnologias do cotidiano</h2>
+        <p>Estude em sequência, conecte os modelos e avance da observação para a investigação científica. Os módulos se complementam dentro de uma única aplicação.</p>
+      </div>
+      <div class="study-grid">
+        <article class="study-card"><span class="study-number">01 · FUNDAMENTOS</span><h3>Fundamentos da física quântica</h3><ul>
+          <li>Quantização de energia, constantes fundamentais e fótons.</li><li>Efeito fotoelétrico e interação entre luz e matéria.</li><li>Dualidade onda-partícula e hipótese de de Broglie.</li><li>Função de onda, interpretação probabilística e equação de Schrödinger.</li><li>Princípio da incerteza e limites de previsões simultâneas.</li><li>Superposição, interferência, tunelamento e emaranhamento.</li>
+        </ul></article>
+        <article class="study-card"><span class="study-number">02 · ESTRUTURA ATÔMICA</span><h3>Como o átomo é organizado</h3><ul>
+          <li>Prótons, nêutrons, elétrons, isótopos e íons.</li><li>Níveis e subníveis de energia e orbitais s, p, d e f.</li><li>Números quânticos, spin e princípio da exclusão de Pauli.</li><li>Configurações eletrônicas, camadas e tabela periódica.</li><li>Excitação, relaxação e transições eletrônicas.</li><li>Espectros de absorção e emissão como evidência experimental.</li>
+        </ul></article>
+        <article class="study-card"><span class="study-number">03 · MATÉRIA E MATERIAIS</span><h3>Do átomo às propriedades dos materiais</h3><ul>
+          <li>Átomos, moléculas, ligações e estrutura eletrônica.</li><li>Estruturas cristalinas, bandas de energia e estados eletrônicos.</li><li>Metais, isolantes, semicondutores e supercondutores.</li><li>Dopagem, defeitos, interfaces e confinamento quântico.</li><li>Nanopartículas, pontos quânticos e materiais bidimensionais.</li><li>Como fenômenos microscópicos influenciam propriedades macroscópicas.</li>
+        </ul></article>
+        <article class="study-card"><span class="study-number">04 · FENÔMENOS E MEDIÇÃO</span><h3>O que pode ser observado?</h3><ul>
+          <li>Probabilidade, observáveis e preparação de estados.</li><li>Spin, momento angular e quantização.</li><li>Interferência e experimentos de dupla fenda.</li><li>Tunelamento e barreiras de potencial.</li><li>Emaranhamento e correlações entre sistemas.</li><li>Diferenças entre modelo teórico, simulação e medição real.</li>
+        </ul></article>
+        <article class="study-card"><span class="study-number">05 · ESCALAS E CONEXÕES</span><h3>Uma natureza, diferentes escalas</h3><ul>
+          <li>Escalas nuclear, subatômica e atômica.</li><li>Escalas molecular, nanométrica e microestrutural.</li><li>Estruturas coletivas e sistemas macroscópicos.</li><li>Quando efeitos quânticos precisam ser considerados.</li><li>Como modelos estatísticos conectam o microscópico ao macroscópico.</li><li>Ordens de grandeza, unidades e incertezas de medida.</li>
+        </ul></article>
+        <article class="study-card"><span class="study-number">06 · MÉTODO CIENTÍFICO</span><h3>Da pergunta à descoberta verificável</h3><ul>
+          <li>Separar observação, hipótese, modelo e conclusão.</li><li>Definir variáveis e previsões que possam ser testadas.</li><li>Consultar dados experimentais e referências rastreáveis.</li><li>Registrar condições, unidades, incertezas e limitações.</li><li>Reproduzir cálculos e confrontar resultados independentes.</li><li>Não confundir simulação didática com descoberta experimental.</li>
+        </ul></article>
+      </div>
+    </section>
+
+    <section class="scale-studio" id="escalas-da-materia" aria-labelledby="scale-title">
+      <div class="section-heading"><p class="eyebrow">EXPLORADOR DE ESCALAS</p><h2 id="scale-title">Da escala subatômica à macroscópica</h2><p>Compare ordens de grandeza. As faixas são referências aproximadas, não fronteiras universais entre fenômenos.</p></div>
+      <div class="scale-ruler">
+        <article class="scale-node"><strong>10⁻¹⁵ m</strong><span>Nuclear / subatômica</span><small>Núcleos e dimensões de partículas</small></article>
+        <article class="scale-node"><strong>10⁻¹⁰ m</strong><span>Atômica</span><small>Átomos e orbitais eletrônicos</small></article>
+        <article class="scale-node"><strong>10⁻⁹ m</strong><span>Molecular / nano</span><small>Moléculas e nanossistemas</small></article>
+        <article class="scale-node"><strong>10⁻⁶ m</strong><span>Microestrutural</span><small>Grãos, estruturas e dispositivos</small></article>
+        <article class="scale-node"><strong>10⁻³ m e maiores</strong><span>Macroscópica</span><small>Componentes, instrumentos e objetos</small></article>
+      </div>
+      <div class="scale-explorer">
+        <label for="scale-exponent">Explore uma ordem de grandeza (metros)</label>
+        <input id="scale-exponent" type="range" min="-15" max="-3" step="1" value="-10">
+        <output id="scale-readout" for="scale-exponent" aria-live="polite">10⁻¹⁰ m — escala atômica</output>
+        <p>O tamanho depende do objeto e da convenção de medida. Um átomo não é uma esfera rígida com uma borda definida; orbitais representam distribuições quânticas.</p>
+      </div>
+    </section>
+
+    <section class="applications-atlas" id="aplicacoes-quanticas" aria-labelledby="applications-title">
+      <div class="section-heading"><p class="eyebrow">CIÊNCIA EM AÇÃO</p><h2 id="applications-title">Aplicações quânticas e atômicas</h2><p>O conhecimento básico se conecta a tecnologias em uso, ferramentas de pesquisa e áreas ainda em desenvolvimento.</p></div>
+      <div class="applications-grid">
+        <article class="application-card"><h3>Espectroscopia</h3><p>Analisa a interação da luz com a matéria para identificar elementos, moléculas e condições físicas em laboratórios, indústria e astronomia.</p><span>Uso estabelecido</span></article>
+        <article class="application-card"><h3>Lasers e fotônica</h3><p>Transições de energia e emissão estimulada sustentam lasers, fibras ópticas, comunicações e instrumentos de medição.</p><span>Uso estabelecido</span></article>
+        <article class="application-card"><h3>Semicondutores</h3><p>Bandas de energia e controle dos portadores permitem transistores, LEDs, sensores, circuitos integrados e células solares.</p><span>Uso estabelecido</span></article>
+        <article class="application-card"><h3>Relógios atômicos</h3><p>Transições atômicas estáveis apoiam padrões de frequência, sincronização, navegação e experimentos de precisão.</p><span>Uso estabelecido</span></article>
+        <article class="application-card"><h3>Ressonância magnética</h3><p>O spin nuclear e a ressonância magnética sustentam técnicas de NMR e aplicações de imagem por MRI.</p><span>Uso estabelecido</span></article>
+        <article class="application-card"><h3>Sensores quânticos</h3><p>Átomos frios, centros de cor em sólidos e interferometria podem medir campos, aceleração, rotação e frequência.</p><span>Pesquisa e uso especializado</span></article>
+        <article class="application-card"><h3>Materiais quânticos</h3><p>Pontos quânticos, materiais 2D e supercondutores revelam propriedades exploradas em optoeletrônica e dispositivos avançados.</p><span>Pesquisa e aplicações</span></article>
+        <article class="application-card"><h3>Computação e comunicação quânticas</h3><p>Qubits, emaranhamento e protocolos quânticos são estudados para computação, simulação e comunicação especializada.</p><span>Tecnologia em desenvolvimento</span></article>
+      </div>
+      <p class="science-caveat">Um princípio físico não significa que toda tecnologia associada esteja madura, comercialmente disponível ou seja superior às soluções clássicas. A avaliação deve considerar demonstrações experimentais, condições de operação e limitações.</p>
+    </section>
+
+    <section class="study-calculators" id="bancada-quantica" aria-labelledby="calculators-title">
+      <div class="section-heading"><p class="eyebrow">BANCADA INTERATIVA</p><h2 id="calculators-title">Explore três relações fundamentais</h2><p>Altere as entradas e observe como as grandezas se relacionam. Os resultados são cálculos didáticos, não medições experimentais.</p></div>
+      <div class="calculator-grid">
+        <article class="calculator-card"><h3>Energia de um fóton</h3><p>Quanto menor o comprimento de onda, maior a energia do fóton.</p>
+          <label for="photon-wavelength">Comprimento de onda (nm)</label><input id="photon-wavelength" type="number" min="1" max="100000" step="1" value="500">
+          <output id="photon-result" aria-live="polite">2,480 eV</output><small>Relação: E = hc/λ. Resultado em elétron-volts.</small>
+        </article>
+        <article class="calculator-card"><h3>Comprimento de onda de de Broglie</h3><p>Uma partícula em movimento possui um comprimento de onda associado ao seu momento.</p>
+          <label for="electron-speed">Velocidade do elétron (m/s)</label><input id="electron-speed" type="number" min="1000" max="29979245" step="1000" value="1000000">
+          <output id="debroglie-result" aria-live="polite">0,728 nm</output><small>Elétron livre, aproximação não relativística; o calculador aceita somente v menor que 0,1 c.</small>
+        </article>
+        <article class="calculator-card"><h3>Limite de incerteza</h3><p>Uma posição mais localizada implica um limite inferior maior para a incerteza do momento.</p>
+          <label for="position-uncertainty">Incerteza de posição Δx (nm)</label><input id="position-uncertainty" type="number" min="0.0001" max="1000000" step="0.001" value="0.1">
+          <output id="uncertainty-result" aria-live="polite">5,273 × 10⁻²⁵ kg·m/s</output><small>Limite: Δp ≥ ℏ/(2Δx), para a relação entre posição e momento.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="study-references" id="fontes-de-estudo" aria-labelledby="study-references-title">
+      <div class="section-heading"><p class="eyebrow">FONTES PARA APROFUNDAR</p><h2 id="study-references-title">Consulte referências científicas</h2><p>Use estas fontes para conferir conceitos, estudar dados e aprofundar os módulos.</p></div>
+      <div class="reference-links">
+        <a href="https://openstax.org/details/books/university-physics-volume-3" target="_blank" rel="noopener noreferrer"><strong>OpenStax — University Physics, Volume 3</strong><span>Física moderna, quântica, átomos e matéria.</span></a>
+        <a href="https://physics.nist.gov/asd" target="_blank" rel="noopener noreferrer"><strong>NIST — Atomic Spectra Database</strong><span>Níveis de energia e linhas espectrais avaliadas.</span></a>
+        <a href="https://www.nist.gov/pml/time-and-frequency-division" target="_blank" rel="noopener noreferrer"><strong>NIST — Time and Frequency</strong><span>Padrões de frequência e relógios atômicos.</span></a>
+        <a href="https://learning.quantum.ibm.com/" target="_blank" rel="noopener noreferrer"><strong>IBM Quantum Learning</strong><span>Material educacional e exercícios de computação quântica.</span></a>
+        <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer"><strong>NIST Chemistry WebBook</strong><span>Dados de propriedades moleculares e termoquímicas.</span></a>
+      </div>
+    </section>
+
   </main>
 <footer class="site-footer">
-  <p><strong>GENIALIDADE Quântico &amp; Atômico</strong></p>
-  <p>© 2026 <strong>Adriano Gomes Da Silva</strong>. Todos os direitos reservados.</p>
-  <p>Ciência, conhecimento e descoberta — do núcleo atômico às tecnologias quânticas.</p>
-</footer>
-
-  <footer>
-    GENIALIDADE — GLOBAL TECHNOLOGY &amp; SECURITY SYSTEM
-    <small>Recurso educacional. Simulações são modelos com hipóteses e limites declarados; não constituem resultado experimental nem alegação de descoberta inédita.</small>
+    <p><strong>GENIALIDADE Quântico &amp; Atômico</strong></p>
+    <p>© 2026 <strong>Adriano Gomes Da Silva</strong>. Todos os direitos reservados.</p>
+    <p>GENIALIDADE — GLOBAL TECHNOLOGY &amp; SECURITY SYSTEM</p>
+    <p>Recurso educacional. Simulações são modelos com hipóteses e limites declarados; não constituem resultado experimental nem alegação de descoberta inédita.</p>
   </footer>
 </body>
 </html>
