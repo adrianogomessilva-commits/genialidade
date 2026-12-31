@@ -356,3 +356,18 @@ footer small { display: block; color: var(--muted); max-width: 800px; margin: 8p
 .reference-links strong { color: #a8eeff; }
 .reference-links span { color: #afc2d9; line-height: 1.5; }
 @media (max-width: 680px) { .reference-links { grid-template-columns: 1fr; } }
+
+/* Glossário pesquisável de fundamentos */
+.glossary-search { width: min(760px, 100%); margin: 0 auto 20px; padding: 18px; border: 1px solid rgba(86, 218, 250, .3); border-radius: 14px; background: rgba(7, 25, 55, .82); }
+.glossary-search label { display: block; margin-bottom: 8px; color: #e8f8ff; font-weight: 750; }
+.glossary-search input[type="search"] { width: 100%; min-height: 46px; box-sizing: border-box; padding: 10px 13px; border: 1px solid #4f7fae; border-radius: 9px; background: #07152d; color: #f5fbff; font: inherit; }
+.glossary-search input[type="search"]:focus-visible { outline: 3px solid #6ee3ff; outline-offset: 2px; }
+.glossary-search output { display: block; margin-top: 10px; color: #ffdb81; font-size: .9rem; font-weight: 700; }
+.glossary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.glossary-card { padding: 18px; border: 1px solid rgba(90, 187, 236, .27); border-radius: 13px; background: linear-gradient(145deg, rgba(11, 35, 72, .9), rgba(7, 18, 42, .96)); }
+.glossary-card[hidden] { display: none !important; }
+.glossary-card h3 { margin: 0 0 8px; color: #b6edff; font-size: 1.05rem; }
+.glossary-card p { margin: 0 0 10px; color: #c3d3e8; line-height: 1.58; }
+.glossary-card small { color: #ffdb81; line-height: 1.45; }
+@media (max-width: 900px) { .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .glossary-grid { grid-template-columns: 1fr; } .glossary-search { padding: 15px; } }
