@@ -94,3 +94,12 @@ test("calculadoras retornam somente resultados positivos e finitos", () => {
     assert.ok(value > 0);
   });
 });
+
+test("calculadoras rejeitam coerções implícitas de booleanos, arrays e texto vazio", () => {
+  for (const invalid of [true, false, [], [500], {}, "", "   "]) {
+    assert.throws(() => study.photonEnergyEv(invalid), RangeError);
+    assert.throws(() => study.deBroglieWavelengthNm(invalid), RangeError);
+    assert.throws(() => study.minimumMomentumUncertainty(invalid), RangeError);
+  }
+  assert.ok(study.photonEnergyEv("500") > 0);
+});
