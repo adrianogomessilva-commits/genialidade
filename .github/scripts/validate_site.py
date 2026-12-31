@@ -36,8 +36,10 @@ class PageParser(HTMLParser):
             self.has_main = True
         if tag == "a" and "skip-link" in (values.get("class") or "").split():
             self.has_skip_link = values.get("href") == "#main-content"
-        if tag == "link" and values.get("href") == "/acessibilidade.css":
-            self.has_accessibility_stylesheet = True
+        if tag == "link" and "stylesheet" in (values.get("rel") or "").lower().split():
+            stylesheet_path = unquote(urlsplit(values.get("href") or "").path)
+            if stylesheet_path in {"/acessibilidade.css", "acessibilidade.css"}:
+                self.has_accessibility_stylesheet = True
         for key in ("href", "src"):
             value = values.get(key)
             if value:
