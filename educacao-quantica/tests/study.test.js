@@ -36,3 +36,21 @@ test("explorador classifica escalas atômica, nuclear e nano", () => {
   assert.match(study.scaleDescription(-9).title, /molecular/);
   assert.throws(() => study.scaleDescription(-2), RangeError);
 });
+
+test("limites das escalas são coerentes com a ordem de grandeza", () => {
+  assert.match(study.scaleDescription(-13).title, /nuclear/);
+  assert.match(study.scaleDescription(-12).title, /atômica/);
+  assert.match(study.scaleDescription(-10).title, /atômica/);
+  assert.match(study.scaleDescription(-9).title, /molecular/);
+  assert.match(study.scaleDescription(-8).title, /molecular/);
+  assert.match(study.scaleDescription(-7).title, /microestrutural/);
+  assert.match(study.scaleDescription(-3).title, /macroscópica/);
+});
+
+test("calculadoras rejeitam entradas inválidas sem produzir números falsos", () => {
+  assert.throws(() => study.photonEnergyEv(0), RangeError);
+  assert.throws(() => study.photonEnergyEv(-500), RangeError);
+  assert.throws(() => study.photonEnergyEv("não é número"), RangeError);
+  assert.throws(() => study.minimumMomentumUncertainty(0), RangeError);
+  assert.throws(() => study.minimumMomentumUncertainty(-1), RangeError);
+});
