@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida links locais, acessibilidade essencial, cabeçalhos e sintaxe JavaScript."""
+"""Valida links locais, acessibilidade, cabeçalhos, sintaxe JavaScript e testes do app educacional."""
 from __future__ import annotations
 
 import re
@@ -36,8 +36,10 @@ class PageParser(HTMLParser):
             self.has_main = True
         if tag == "a" and "skip-link" in (values.get("class") or "").split():
             self.has_skip_link = values.get("href") == "#main-content"
-        if tag == "link" and values.get("href") == "/acessibilidade.css":
-            self.has_accessibility_stylesheet = True
+        if tag == "link" and "stylesheet" in (values.get("rel") or "").lower().split():
+            stylesheet_path = unquote(urlsplit(values.get("href") or "").path)
+            if stylesheet_path in {"/acessibilidade.css", "acessibilidade.css"}:
+                self.has_accessibility_stylesheet = True
         for key in ("href", "src"):
             value = values.get(key)
             if value:
@@ -155,6 +157,12 @@ else:
     for item in required:
         if item not in header_text:
             ERRORS.append(f"_headers: cabeçalho obrigatório ausente: {item}")
+
+standalone_headers_path = ROOT / "educacao-quantica" / "_headers"
+if not standalone_headers_path.is_file():
+    ERRORS.append("educacao-quantica/_headers ausente para publicação independente.")
+elif headers_path.is_file() and standalone_headers_path.read_text(encoding="utf-8") != headers_path.read_text(encoding="utf-8"):
+    ERRORS.append("educacao-quantica/_headers diverge dos cabeçalhos de segurança compartilhados.")
     csp = re.search(r"(?im)^\s*Content-Security-Policy:\s*(.+)$", header_text)
     if not csp:
         ERRORS.append("_headers: Content-Security-Policy inválida ou ausente.")
@@ -180,10 +188,26 @@ for js_file in js_files:
     if result.returncode:
         ERRORS.append(f"{js_file.relative_to(ROOT)}: sintaxe JavaScript inválida. {result.stderr.strip()}")
 
+test_directory = ROOT / "educacao-quantica" / "tests"
+test_file = test_directory / "physics.test.js"
+if test_file.is_file():
+    result = subprocess.run(
+        ["node", "--test", *[str(path) for path in sorted(test_directory.glob("*.test.js"))]],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        details = (result.stdout + result.stderr).strip()
+        ERRORS.append("Testes do Laboratório Quântico falharam: " + details)
+    else:
+        print(result.stdout.strip())
+
 if ERRORS:
     print("FALHAS NA VALIDACAO DO SITE:")
     for error in ERRORS:
         print(f"- {error}")
     raise SystemExit(1)
 
-print(f"Validação aprovada: {len(pages)} páginas HTML, {len(js_files)} arquivos JavaScript, links locais, acessibilidade básica e cabeçalhos de segurança.")
+print(f"Validação aprovada: {len(pages)} páginas HTML, {len(js_files)} arquivos JavaScript, links locais, acessibilidade básica, cabeçalhos e testes educacionais.")
