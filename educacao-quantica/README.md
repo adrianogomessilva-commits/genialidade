@@ -96,3 +96,11 @@ A experiência permanece em uma única aplicação, integrada ao portal e public
 - Autoria/crédito: **Adriano Gomes Da Silva**.
 - Ano: **2026**.
 - A arte do cabeçalho foi redesenhada em SVG vetorial para preservar nitidez em telas de diferentes tamanhos. O conteúdo visual conserva a composição científica de referência; não é uma cópia pixel a pixel do arquivo enviado.
+
+
+### Referências científicas adicionais no aplicativo
+- OpenStax, *University Physics, Volume 3*: https://openstax.org/details/books/university-physics-volume-3
+- NIST Atomic Spectra Database: https://physics.nist.gov/asd
+- NIST Time and Frequency Division: https://www.nist.gov/pml/time-and-frequency-division
+- IBM Quantum Learning: https://learning.quantum.ibm.com/
+- NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/
