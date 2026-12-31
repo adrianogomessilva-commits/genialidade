@@ -7,6 +7,7 @@ Aplicativo educacional web estático, responsivo e sem backend. A mesma aplicaç
 - A arte aprovada para o site e o aplicativo está em `assets/genialidade-quantico-atomico.svg`; ela preserva a imagem oficial fornecida para este projeto.
 - A página usa caminhos relativos para estilo, scripts e imagem, permitindo servir a pasta `educacao-quantica/` tanto em `/educacao-quantica/` no portal integrado quanto como raiz de uma publicação individual.
 - A pasta inclui uma cópia da folha de acessibilidade em `acessibilidade.css`; no portal integrado, a página continua usando a folha compartilhada da raiz. Assim, a publicação individual não depende de arquivos externos à pasta.
+- A pasta também contém uma cópia sincronizada de `_headers`; o validador exige que ela permaneça idêntica aos cabeçalhos compartilhados do portal, protegendo ambas as publicações com a mesma política.
 - A entrada integrada pode ser ligada ao portal GENIALIDADE System; a entrada individual abre diretamente esta aplicação, sem separar ou duplicar seus módulos científicos.
 - Para uma publicação individual no Cloudflare Pages, configure a pasta `educacao-quantica` como diretório de saída do site estático. A publicação integrada permanece no projeto existente, sob o caminho `/educacao-quantica/`.
 
