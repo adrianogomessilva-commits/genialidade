@@ -73,6 +73,21 @@
     };
   }
 
+
+  function normalizeSearch(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLocaleLowerCase("pt-BR")
+      .trim();
+  }
+
+  function matchesConcept(content, query) {
+    const normalizedQuery = normalizeSearch(query);
+    if (!normalizedQuery) return true;
+    return normalizeSearch(content).includes(normalizedQuery);
+  }
+
   function formatNumber(value, digits) {
     return new Intl.NumberFormat("pt-BR", {
       maximumSignificantDigits: digits || 4
@@ -104,6 +119,27 @@
     if (scale) {
       scale.addEventListener("input", updateScale);
       updateScale();
+    }
+
+    const conceptSearch = doc.getElementById("concept-search");
+    const conceptCount = doc.getElementById("concept-count");
+    const conceptCards = Array.from(doc.querySelectorAll("[data-concept]"));
+    const updateConcepts = () => {
+      if (!conceptSearch || !conceptCount) return;
+      const query = conceptSearch.value;
+      let visible = 0;
+      conceptCards.forEach(card => {
+        const matches = matchesConcept(card.textContent, query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      conceptCount.textContent = visible
+        ? visible + " de " + conceptCards.length + " conceitos exibidos"
+        : "Nenhum conceito encontrado. Experimente outra palavra.";
+    };
+    if (conceptSearch && conceptCount) {
+      conceptSearch.addEventListener("input", updateConcepts);
+      updateConcepts();
     }
 
     const photonInput = doc.getElementById("photon-wavelength");
@@ -166,6 +202,7 @@
     deBroglieWavelengthNm,
     minimumMomentumUncertainty,
     scaleDescription,
+    matchesConcept,
     attach
   };
 });
