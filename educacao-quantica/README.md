@@ -126,3 +126,7 @@ O arquivo `study.js` fornece três calculadoras com validação de entradas:
 - Explorador de escalas: classifica ordens de grandeza entre (10^{-15}) m e (10^{-3}) m, destacando que a classificação é aproximada.
 
 A página principal carrega `study.js` junto aos módulos de física e tabela periódica. Os testes verificam valores de referência, relações de proporcionalidade, limites do modelo e entradas inválidas.
+
+
+### Glossário interativo
+A página também possui um glossário pesquisável com dez conceitos: quantização, fóton, dualidade onda-partícula, função de onda, princípio da incerteza, spin, tunelamento, emaranhamento, efeito fotoelétrico e bandas de energia. A busca ignora diferenças entre maiúsculas/minúsculas e acentos e informa quantos conceitos correspondem ao filtro.
