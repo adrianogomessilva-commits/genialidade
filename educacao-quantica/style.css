@@ -333,3 +333,19 @@ footer small { display: block; color: var(--muted); max-width: 800px; margin: 8p
   .study-card, .application-card, .calculator-card, .scale-explorer { padding: 19px; }
   .site-footer { padding-bottom: 34px; }
 }
+
+.study-nav {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  width: min(1180px, calc(100% - 40px)); margin: 22px auto 0;
+}
+.study-nav a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+  padding: 9px 14px; border: 1px solid rgba(86, 218, 250, .42); border-radius: 999px;
+  background: rgba(7, 26, 56, .82); color: #dff7ff; text-decoration: none;
+  font-size: .9rem; font-weight: 700; transition: border-color .15s ease, background .15s ease;
+}
+.study-nav a:hover, .study-nav a:focus-visible { border-color: #f0cd72; background: rgba(25, 68, 103, .92); color: #fff5cf; }
+@media (max-width: 680px) {
+  .study-nav { width: calc(100% - 26px); justify-content: flex-start; gap: 8px; }
+  .study-nav a { flex: 1 1 calc(50% - 8px); padding: 9px 10px; font-size: .82rem; }
+}
