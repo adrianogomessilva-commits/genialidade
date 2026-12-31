@@ -20,9 +20,16 @@
     return number;
   }
 
+  function finiteResult(value, name) {
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new RangeError(name + " está fora da faixa numérica representável.");
+    }
+    return value;
+  }
+
   function photonEnergyEv(wavelengthNm) {
     const wavelength = positiveFinite(wavelengthNm, "O comprimento de onda");
-    return HC_EV_NM / wavelength;
+    return finiteResult(HC_EV_NM / wavelength, "A energia do fóton");
   }
 
   function deBroglieWavelengthNm(speedMetersPerSecond) {
@@ -30,12 +37,12 @@
     if (speed >= 0.1 * LIGHT_SPEED) {
       throw new RangeError("Esta calculadora usa a aproximação não relativística: velocidade abaixo de 0,1 c.");
     }
-    return (PLANCK / (ELECTRON_MASS * speed)) * 1e9;
+    return finiteResult((PLANCK / (ELECTRON_MASS * speed)) * 1e9, "O comprimento de onda de de Broglie");
   }
 
   function minimumMomentumUncertainty(positionNm) {
     const position = positiveFinite(positionNm, "A incerteza de posição");
-    return HBAR / (2 * position * 1e-9);
+    return finiteResult(HBAR / (2 * position * 1e-9), "A incerteza de momento");
   }
 
   function scaleDescription(exponent) {
