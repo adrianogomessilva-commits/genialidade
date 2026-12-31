@@ -54,3 +54,18 @@ test("calculadoras rejeitam entradas inválidas sem produzir números falsos", (
   assert.throws(() => study.minimumMomentumUncertainty(0), RangeError);
   assert.throws(() => study.minimumMomentumUncertainty(-1), RangeError);
 });
+
+test("pesquisa do glossário ignora acentos e diferenças entre maiúsculas e minúsculas", () => {
+  assert.equal(study.matchesConcept("Princípio da incerteza", "incerteza"), true);
+  assert.equal(study.matchesConcept("Espectroscopia e emissão", "EMISSAO"), true);
+});
+
+test("pesquisa do glossário aceita termos encontrados na explicação", () => {
+  assert.equal(study.matchesConcept("Spin: propriedade quântica intrínseca", "intrínseca"), true);
+  assert.equal(study.matchesConcept("Tunelamento quântico", "semicondutor"), false);
+});
+
+test("pesquisa vazia mantém todos os conceitos visíveis", () => {
+  assert.equal(study.matchesConcept("Energia de um fóton", ""), true);
+  assert.equal(study.matchesConcept("Energia de um fóton", "   "), true);
+});
