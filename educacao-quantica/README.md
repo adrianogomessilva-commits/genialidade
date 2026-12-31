@@ -73,3 +73,26 @@ A tabela interativa cobre os primeiros 20 elementos, em átomos neutros e no est
 
 Fonte didática:
 - OpenStax, Chemistry 2e, 6.4 — Electronic Structure of Atoms (Electron Configurations): https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations
+
+
+## Conteúdo científico ampliado
+A experiência permanece em uma única aplicação, integrada ao portal e publicável de forma autônoma. Além dos módulos já existentes — tabela periódica interativa dos 20 primeiros elementos, configurações eletrônicas, diagramas de orbitais, simulador espectral de H/He+/Li2+, quiz e oficina de hipóteses — a trilha agora organiza:
+
+- **Fundamentos quânticos:** quantização, fótons, dualidade, de Broglie, função de onda e interpretação de Born, equação de Schrödinger, incerteza, spin, superposição, interferência, tunelamento, emaranhamento e medição.
+- **Estrutura atômica:** núcleo, isótopos, números quânticos, orbitais, princípios de Pauli/Hund/Aufbau, íons, excitação, relaxação e espectros.
+- **Matéria em várias escalas:** nuclear/subatômica, atômica, molecular/nanométrica, microestrutural e macroscópica. As ordens de grandeza são educativas e aproximadas, não fronteiras rígidas.
+- **Aplicações:** espectroscopia, lasers e fotônica, semicondutores, relógios atômicos, NMR/MRI, sensores quânticos, materiais quânticos, pontos quânticos, computação e comunicação quânticas.
+- **Bancada de cálculos:** energia do fóton (E=hc/\lambda), comprimento de onda de de Broglie (\lambda=h/(mv)) e limite de incerteza (\Delta p\geq\hbar/(2\Delta x)), com validação dos valores de entrada.
+
+## Limites científicos das simulações
+- O simulador de transições de H, He+ e Li2+ aplica o modelo não relativístico de uma partícula em espécies hidrogenoides; não pretende calcular, por esse método, todos os átomos neutros multieletrônicos.
+- A tabela e os diagramas cobrem os primeiros 20 elementos neutros no estado fundamental e explicitam as limitações de regras de preenchimento simplificadas.
+- A relação de de Broglie nesta bancada usa aproximação não relativística e recusa velocidades iguais ou superiores a 0,1 c.
+- O explorador de escalas apresenta ordens de grandeza indicativas; dimensões dependem do sistema e da convenção de medida.
+- O conteúdo distingue tecnologia estabelecida de áreas ainda em investigação. Não afirma que aplicações experimentais em desenvolvimento já sejam produtos maduros.
+
+## Autoria e identidade
+- Nome do aplicativo: **Genialidade Quântico & Atômico**.
+- Autoria/crédito: **Adriano Gomes Da Silva**.
+- Ano: **2026**.
+- A arte do cabeçalho foi redesenhada em SVG vetorial para preservar nitidez em telas de diferentes tamanhos. O conteúdo visual conserva a composição científica de referência; não é uma cópia pixel a pixel do arquivo enviado.
