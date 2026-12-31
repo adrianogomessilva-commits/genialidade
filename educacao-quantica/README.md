@@ -10,6 +10,14 @@ Aplicativo educacional web estático, responsivo e sem backend. A mesma aplicaç
 - A entrada integrada pode ser ligada ao portal GENIALIDADE System; a entrada individual abre diretamente esta aplicação, sem separar ou duplicar seus módulos científicos.
 - Para uma publicação individual no Cloudflare Pages, configure a pasta `educacao-quantica` como diretório de saída do site estático. A publicação integrada permanece no projeto existente, sob o caminho `/educacao-quantica/`.
 
+## Hospedagem independente no Cloudflare Pages
+- Projeto: `genialidade-quantico-atomico` (subdomínio reservado: `genialidade-quantico-atomico.pages.dev`).
+- Repositório de origem: `adrianogomessilva-commits/genialidade`.
+- Diretório raiz do projeto Pages: `/educacao-quantica`; diretório de saída: `.`; sem etapa de build, pois o aplicativo é estático.
+- Filtro de alterações: `educacao-quantica/*`; somente a branch de desenvolvimento `feature/educacao-quantica-base-atomica` está habilitada para prévias.
+- Publicações de produção estão desativadas neste projeto enquanto o PR #11 estiver em revisão. A branch `main` do repositório não foi modificada.
+- A hospedagem integrada continua no projeto `genialidade-system`, em `/educacao-quantica/`; a hospedagem independente e a integrada compartilham o mesmo código-fonte.
+
 ## Conteúdo
 - Estrutura atômica, orbitais e estados quânticos.
 - Relação entre transições de energia, absorção/emissão e espectros.
