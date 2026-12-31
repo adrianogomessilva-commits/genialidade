@@ -349,3 +349,10 @@ footer small { display: block; color: var(--muted); max-width: 800px; margin: 8p
   .study-nav { width: calc(100% - 26px); justify-content: flex-start; gap: 8px; }
   .study-nav a { flex: 1 1 calc(50% - 8px); padding: 9px 10px; font-size: .82rem; }
 }
+
+.reference-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(920px, 100%); margin: 0 auto; }
+.reference-links a { display: flex; flex-direction: column; gap: 6px; padding: 17px; border: 1px solid rgba(86, 218, 250, .3); border-radius: 12px; background: rgba(7, 25, 55, .8); color: #e8f8ff; text-decoration: none; }
+.reference-links a:hover, .reference-links a:focus-visible { border-color: #f1ce73; background: rgba(15, 44, 81, .94); }
+.reference-links strong { color: #a8eeff; }
+.reference-links span { color: #afc2d9; line-height: 1.5; }
+@media (max-width: 680px) { .reference-links { grid-template-columns: 1fr; } }
