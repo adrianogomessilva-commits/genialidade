@@ -76,3 +76,21 @@ test("pesquisa remove marcas diacríticas sem alterar letras da palavra", () => 
   assert.equal(study.matchesConcept("Estrutura atômica", "ATOMICA"), true);
   assert.equal(study.matchesConcept("Ação e reação", "ACAO"), true);
 });
+
+test("calculadoras rejeitam resultados que transbordam ou subfluem a faixa numérica", () => {
+  assert.throws(() => study.photonEnergyEv(1e-320), RangeError);
+  assert.throws(() => study.deBroglieWavelengthNm(1e-320), RangeError);
+  assert.throws(() => study.minimumMomentumUncertainty(1e308), RangeError);
+});
+
+test("calculadoras retornam somente resultados positivos e finitos", () => {
+  const values = [
+    study.photonEnergyEv(500),
+    study.deBroglieWavelengthNm(1e6),
+    study.minimumMomentumUncertainty(0.1)
+  ];
+  values.forEach(value => {
+    assert.equal(Number.isFinite(value), true);
+    assert.ok(value > 0);
+  });
+});
